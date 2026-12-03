@@ -13,3 +13,7 @@ test-results/
 artifacts/
 docs/design/stitch-2026/stitch-export.zip
 docs/design/stitch-me-2026/*.zip
+
+# Local résumé source documents, answers, exports and transfer bundle.
+/resume-private/
+/Resume_Context.zip
