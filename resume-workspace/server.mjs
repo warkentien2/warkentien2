@@ -34,10 +34,10 @@ async function seed() {
         else if (next && bullets.length) bullets[bullets.length - 1] += ' ' + next;
       }
       const roleId = id(name + details);
-      roles.push({id: roleId, name, details, stack: '', bullets: bullets.map((value, index) => ({id: id(roleId + ':' + index), original: value, text: value, archived: false, reviewed: false, answers: '', evidence: 'unresolved', scope: 'team', impact: 'qualitative', profiles: profiles.slice(), question: ''}))});
+      roles.push({id: roleId, name, details, stack: '', bullets: bullets.map((value, index) => ({id: id(roleId + ':' + index), original: value, text: value, archived: false, reviewed: false, answers: '', evidence: 'unresolved', scope: 'unknown', impact: 'unknown', profiles: [], question: ''}))});
     }
   }
-  if (!roles.length) roles.push({id:'sample-role', name:'Example employer', details:'Example role | 2020 – Present', stack:'', bullets:[{id:'sample-bullet', original:'Built a reusable interface for a product team.', text:'Built a reusable interface for a product team.', archived:false, reviewed:false, answers:'', evidence:'unresolved', scope:'team', impact:'qualitative', profiles:profiles.slice(), question:''}]});
+  if (!roles.length) roles.push({id:'sample-role', name:'Example employer', details:'Example role | 2020 – Present', stack:'', bullets:[{id:'sample-bullet', original:'Built a reusable interface for a product team.', text:'Built a reusable interface for a product team.', archived:false, reviewed:false, answers:'', evidence:'unresolved', scope:'unknown', impact:'unknown', profiles:[], question:''}]});
   for (const role of roles) {
     const sectionName = role.name.split(' / ')[0].split(' (')[0];
     const auditSection = audit.split(/^### /m).find(s => s.toLowerCase().startsWith(sectionName.toLowerCase()));
@@ -57,7 +57,9 @@ async function seed() {
   ];
   const selections = (role, index) => role.bullets.map((b, i) => ({b, i, score: keywords[index].test(b.text) ? 1 : 0})).sort((a,b) => b.score-a.score || a.i-b.i).slice(0, role.bullets.length > 4 ? 3 : 2).sort((a,b)=>a.i-b.i).map(x=>x.b.id);
   const education = text.split('EDUCATION & SELECTED TRAINING')[1]?.split('SELECTED CREATIVE & TECHNICAL WORK')[0]?.replace(/\s+/g,' ').trim() || '';
-  const state = {version:1, education, owner:contact[0] || 'Your name', contact:contact.slice(2).join(' | '), summary, roles, profiles:profiles.map((name, index) => ({name, headline:name, summary, overrides:{}, selections:Object.fromEntries(roles.map(r => [r.id, selections(r,index)])), stacks:Object.fromEntries(roles.map(r => [r.id, [...new Set((r.bullets.map(b=>b.text).join(' ').match(/React|TypeScript|JavaScript|Node\.js|CSS|SVG|D3\.js|Storybook|Figma|GraphQL|Socket\.IO/gi)||[]))].slice(0,4).join(', ')])), pins:[]})), auditCursor:null, discovery:{}, createdAt:new Date().toISOString(), baselinePending:!original};
+  const privateSeed = await exists(join(input, 'profiles.json')) ? JSON.parse(await readFile(join(input, 'profiles.json'), 'utf8')) : {};
+  const state = {version:1, education, owner:contact[0] || 'Your name', contact:contact.slice(2).join(' | '), summary, roles, profiles:profiles.map((name, index) => ({name, headline:name, summary:privateSeed[index]?.summary || summary, overrides:{}, selections:Object.fromEntries(roles.map(r => [r.id, privateSeed[index]?.selections?.[r.name]?.map(i => r.bullets[i]?.id).filter(Boolean) || selections(r,index)])), stacks:Object.fromEntries(roles.map(r => [r.id, [...new Set((r.bullets.map(b=>b.text.replace(/\bwithout\s+D3\.js\b/gi, '')).join(' ').match(/React|TypeScript|JavaScript|Node\.js|CSS|SVG|D3\.js|Storybook|Figma|GraphQL|Socket\.IO/gi)||[]))].slice(0,4).join(', ')])), pins:[]})), auditCursor:null, discovery:{}, createdAt:new Date().toISOString(), baselinePending:!original};
+  for (const role of roles) for (const bullet of role.bullets) bullet.profiles = state.profiles.filter(p => p.selections[role.id].includes(bullet.id)).map(p => p.name);
   return {state, original};
 }
 await mkdir(backup, {recursive:true});
@@ -75,7 +77,28 @@ http.createServer(async (req,res) => {
   res.setHeader('X-Content-Type-Options','nosniff');
   const path = new URL(req.url, 'http://localhost').pathname;
   try {
-    if (path === '/api/state' && req.method === 'GET') { res.setHeader('Content-Type','application/json'); return res.end(await readFile(dataFile)); }
+    if (path === '/api/state' && req.method === 'GET') { const state = JSON.parse(await readFile(dataFile)); state.importAvailable = state.baselinePending && await exists(join(input, 'day-0.txt')); res.setHeader('Content-Type','application/json'); return res.end(JSON.stringify(state)); }
+    if (path === '/api/import' && req.method === 'POST') {
+      const current = JSON.parse(await readFile(dataFile));
+      if (!current.baselinePending) { res.writeHead(409); return res.end('Already imported'); }
+      const {state: incoming, original} = await seed();
+      if (!original || incoming.baselinePending || incoming.roles[0]?.id === 'sample-role') { res.writeHead(400); return res.end('No valid input'); }
+      await copyFile(dataFile, join(backup, `before-import-${Date.now()}.json`));
+      const sample = current.roles.find(r => r.id === 'sample-role');
+      if (sample) for (const b of sample.bullets) b.original = '';
+      if (current.owner === 'Your name') current.owner = incoming.owner;
+      if (!current.contact) current.contact = incoming.contact;
+      if (!current.education) current.education = incoming.education;
+      current.profiles.forEach((p,i) => { if (p.summary === 'An experienced engineer building useful interfaces.') p.summary = incoming.profiles[i].summary; });
+      const existingIds = new Set(current.roles.map(r => r.id));
+      const newRoles = incoming.roles.filter(r => !existingIds.has(r.id));
+      current.roles.push(...newRoles);
+      current.profiles.forEach((p,i) => { for (const r of newRoles) { p.selections[r.id] = incoming.profiles[i].selections[r.id]; p.stacks[r.id] = incoming.profiles[i].stacks[r.id]; } });
+      current.baselinePending = false; current.createdAt = incoming.createdAt;
+      await writeFile(baselineFile, JSON.stringify({createdAt:incoming.createdAt,pending:false,sourceText:original,roles:incoming.roles},null,2));
+      await writeFile(dataFile, JSON.stringify(current,null,2));
+      res.setHeader('Content-Type','application/json'); return res.end(JSON.stringify(current));
+    }
     if (path === '/api/state' && req.method === 'PUT') {
       let body = ''; for await (const chunk of req) { body += chunk; if (body.length > 5_000_000) throw Error('Too large'); }
       const state = JSON.parse(body); if (state.version !== 1 || !Array.isArray(state.roles) || !Array.isArray(state.profiles)) throw Error('Invalid state');
