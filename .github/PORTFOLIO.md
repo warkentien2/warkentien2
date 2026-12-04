@@ -16,7 +16,7 @@ npm run dev          # new portfolio alone, http://localhost:3000/2026/
 npm run dev:legacy   # old portfolio alone, http://127.0.0.1:5173/
 ```
 
-The unified development workspace starts the archive, the modern portfolio, and the private résumé editor behind one loopback address. Use its floating **Dev pages** menu to switch between them, including `/projects/`, `/me/`, `/2026/`, and `/resume`. The menu and gateway are development-only and are never published. The underlying apps use ports 5174, 3001, and 4319; stop existing processes on those ports if needed. Override them with `DEV_LEGACY_PORT`, `DEV_WEB_PORT`, and `DEV_RESUME_PORT`, or change the gateway port with `DEV_PORT`. Stop the workspace with Ctrl+C. The individual commands remain available when working on one app.
+The unified development workspace starts the archive, the modern portfolio, and the private résumé editor behind one loopback address. Use its floating **Dev pages** menu to switch between them, including `/projects/`, `/me/`, `/2026/`, and `/resume`. The menu and gateway are development-only and are never published. Stop a separately running `npm run dev` for this checkout first, because Next.js permits only one development instance per build directory. The underlying apps use ports 5174, 3001, and 4319; stop existing processes on those ports if needed. Override them with `DEV_LEGACY_PORT`, `DEV_WEB_PORT`, and `DEV_RESUME_PORT`, or change the gateway port with `DEV_PORT`. Stop the workspace with Ctrl+C. The individual commands remain available when working on one app.
 
 ```sh
 npx playwright install chromium
