@@ -34,7 +34,7 @@ Spend more reasoning on architecture, new subsystems, state/data ownership, comp
 | Component rendering / E2E | Existing Playwright Chromium desktop/mobile tests against the combined static output; no separate component-test framework |
 | Accessibility | Existing axe WCAG A/AA scans plus keyboard, focus, locale, and no-JavaScript navigation assertions |
 | Browser diagnostics | Existing HTML report and failure traces; now failure screenshots and opt-in media through the same config |
-| Visual review | Curated images in `docs/review/`; new paired capture/report workflow. No automated pixel-diff regression baseline |
+| Visual review | Existing paired capture/report workflow and historical images in `docs/review/`. No automated pixel-diff regression baseline |
 | Lint/performance | No configured linter or performance benchmark. Do not report these as passed or add a duplicate system just to tick a box |
 | CI | Existing Validate workflow runs the full suite; records existing navigation stories and uploads reports/media on success and failure |
 | CD | Manual, master-only Pages artifact workflow and source preflight; a development PR does not deploy |
@@ -48,7 +48,7 @@ Spend more reasoning on architecture, new subsystems, state/data ownership, comp
 5. Report relevant automated accessibility results and manual limits. Axe does not replace screen-reader, real-device, or visual inspection. Preserve separate archive expectations.
 6. Review the final diff and ensure docs/evidence stay outside `dist/`. Commit logically scoped work, push the task branch, and create/update one PR against `master`. Follow existing reviews through valid fixes and clear validation replies. Verify CI when available; distinguish a pending/external failure from local results.
 
-The PR should explain what changed and why, commands/results, relevant UI/UX evidence, performance impact, accessibility findings, and only actual risks/deferred work. Use the repository PR template as a guide; omit irrelevant evidence headings. Link a workflow artifact or commit-pinned curated image, not an inaccessible local path. Keep raw media out of Git unless a small curated sample improves review. A PR request does not authorize merging or deployment.
+The PR should explain what changed and why, commands/results, relevant UI/UX evidence, performance impact, accessibility findings, and only actual risks/deferred work. Use the repository PR template as a guide; omit irrelevant evidence headings. Attach optimized PR-only media directly to GitHub using `pr-evidence policy`; workflow artifacts are supplements. Keep PR-only media out of Git. A PR request does not authorize merging or deployment.
 
 ## Genuine blockers
 

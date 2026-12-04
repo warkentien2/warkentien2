@@ -27,7 +27,7 @@ Ask only when a necessary answer cannot be inferred or when an action requires a
 - Target `master`. Update the existing task branch and PR when one is already open; do not create a duplicate PR for the same work.
 - Include appropriate tests and report the actual results. Explain what changed, why it matters, and material limitations.
 - Add screenshots when they help review visible changes. Include desktop and mobile views when relevant, label locale and viewport, and distinguish foundation previews from completed design work.
-- Generate capture reports with the existing [Playwright evidence workflow](evidence.md); keep raw screenshots, video, and traces in ignored `artifacts/evidence/`. Keep selectively curated review images in `docs/review/`, outside the deployed artifact. Embed images in the PR description using commit-pinned URLs. Reuse existing images for changes that do not alter their appearance; refresh them when the visible result changes.
+- Generate capture reports with the existing [Playwright evidence workflow](evidence.md). Keep PR-only screenshots, video and traces in ignored `artifacts/evidence/`, optimize selected media and attach it directly to GitHub under the shared `pr-evidence policy`.
 - Read inline findings as well as the review summary. Fix valid issues and add a focused regression check when warranted. For a finding that does not apply, explain the evidence instead of making an unrelated change.
 - Reply to addressed findings with the fix and validation, then resolve completed threads. Keep the PR description current and preserve relevant visual evidence.
 - Finish by linking the PR and stating validation status. Do not merge or deploy as part of an ordinary PR update.

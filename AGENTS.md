@@ -35,3 +35,7 @@ See [AI development](docs/ai-development.md) for the inspected stack and validat
 Repository skills:
 - `.agents/skills/portfolio-content/SKILL.md`: localized sections, articles, and interactive components.
 - `.agents/skills/portfolio-release/SKILL.md`: build composition and static release verification.
+
+## Shared PR evidence
+
+For PR evidence, run `pr-evidence policy` and use `pr-evidence optimize <file> --out-dir <dir>`; see the shared utility README for setup. Keep PR-only media out of Git. If the utility or CLI upload is unavailable, use GitHub’s drag-and-drop PR attachment editor; if no upload surface is available, report prepared paths and mark attachment pending.
