@@ -70,3 +70,11 @@ test('modern assets and navigation stay under /2026 while original routes remain
   const files = await readdir('dist');
   for (const misplaced of ['en', 'pt-BR', '_next']) assert.ok(!files.includes(misplaced));
 });
+
+test('local development gateway and private résumé stay out of the production artifact', async () => {
+  const files = await walk('dist');
+  assert.ok(!files.some(file => /(?:^|\/)(?:__dev|resume)(?:\/|$)/.test(file)));
+  for (const file of ['dist/index.html', 'dist/projects/index.html', 'dist/me/index.html', 'dist/2026/index.html']) {
+    assert.doesNotMatch(await readFile(file, 'utf8'), /__dev\/switcher|portfolio-dev-switcher/);
+  }
+});
