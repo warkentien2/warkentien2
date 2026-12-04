@@ -9,3 +9,9 @@ The server listens only on loopback, checks the request host and origin, and doe
 Use Timeline & audit to restore hidden bullets, adjust relevance and evidence, review one question at a time, or add a discovery story. Timeline edits affect shared facts; profile overrides are flagged when the shared wording changes. Day 0 comparison counts timeline changes, not profile selections or overrides. Original wording is retained in the snapshot and in each imported record. The audit is a prompt for investigation, not evidence of a claim.
 
 Audit notes and proposed wording save as drafts as you type. Continue audit returns to the unfinished item; only the approval actions mark it reviewed, and only approving wording changes shared text. Timeline profile relevance and scope, impact, and evidence judgments are editable suggestions; unknown is distinct from a confirmed judgment.
+
+### Audit first, formatting second
+
+The first audit pass captures factual scope, ownership, evidence, and outcomes for every employment bullet. The timeline shows the full list, with consistent, named color markers showing the actual selections of all six résumé variants. Relevance judgments are separate from those selections. Archived bullets are excluded from exports and have no inclusion markers until restored.
+
+When preparing an application, use a prominent name, a targeted professional headline, readable contact information (city/state, phone, professional email), and relevant clickable portfolio, GitHub or LinkedIn links. Keep the profile summary below that header and use concise, factual wording. See the [Harvard College résumé guide](https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/) and [University of Washington contact and résumé section guidance](https://careers.uw.edu/videos/how-to-fill-out-common-resume-sections/). Header presentation can be refined after the initial fact capture; no audit answer is required to export.

@@ -3,3 +3,11 @@
 
 .profile-color{border:1px solid currentColor}.color-0{background:#d8edf8;color:#164e70}.color-1{background:#fbe5cf;color:#713c10}.color-2{background:#e9def9;color:#522d75}.color-3{background:#d7f1e0;color:#165839}.color-4{background:#fae0e9;color:#792c4b}.color-5{background:#f4edc7;color:#615000}
 @media print{:root{background:white}.paper section{break-inside:avoid}}
+
+.profile-legend{background:white;border:1px solid #d5dfe1;border-radius:8px;padding:.85rem 1rem;margin:1rem 0}
+.profile-legend p{margin:.4rem 0 0}
+.profile-markers{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;margin:.35rem 0 .6rem}
+.profile-markers .badge{margin:0}
+.marker-label{font-weight:600;font-size:.78rem;color:#536575;margin-right:.2rem}
+.no-profile{background:#eef1f3;color:#4b5966;border:1px solid #b9c5cb}
+button:disabled{cursor:not-allowed;opacity:.65}
