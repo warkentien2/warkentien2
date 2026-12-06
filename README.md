@@ -14,34 +14,40 @@ Pushing CSS beyond what was thought possible. No JavaScript, no checkboxes.
 <kbd>
   <strong>Curious Geckos</strong><br />
   <a href="https://codepen.io/warkentien2/full/jOJJwEp">
-  <picture>
-      <source media="(min-width: 1280px) and (prefers-reduced-motion: no-preference)" width="344" srcset="assets/profile/curious-geckos.webp" />
-      <source media="(min-width: 1280px)" width="344" srcset="assets/profile/curious-geckos.jpg" />
-      <source media="(min-width: 1050px) and (prefers-reduced-motion: no-preference)" width="282" srcset="assets/profile/curious-geckos.webp" />
-      <source media="(min-width: 1050px)" width="282" srcset="assets/profile/curious-geckos.jpg" />
-      <source media="(min-width: 720px) and (prefers-reduced-motion: no-preference)" width="200" srcset="assets/profile/curious-geckos.webp" />
-      <source media="(min-width: 720px)" width="200" srcset="assets/profile/curious-geckos.jpg" />
+    <picture>
+      <source media="(min-width: 1280px) and (prefers-reduced-motion: no-preference)" width="405" srcset="assets/profile/curious-geckos.webp" />
+      <source media="(min-width: 1280px)" width="405" srcset="assets/profile/curious-geckos.jpg" />
+      <source media="(min-width: 1050px) and (prefers-reduced-motion: no-preference)" width="285" srcset="assets/profile/curious-geckos.webp" />
+      <source media="(min-width: 1050px)" width="285" srcset="assets/profile/curious-geckos.jpg" />
+      <source media="(min-width: 768px) and (prefers-reduced-motion: no-preference)" width="184" srcset="assets/profile/curious-geckos.webp" />
+      <source media="(min-width: 768px)" width="184" srcset="assets/profile/curious-geckos.jpg" />
+      <source media="(min-width: 720px) and (prefers-reduced-motion: no-preference)" width="302" srcset="assets/profile/curious-geckos.webp" />
+      <source media="(min-width: 720px)" width="302" srcset="assets/profile/curious-geckos.jpg" />
       <source media="(prefers-reduced-motion: no-preference)" srcset="assets/profile/curious-geckos.webp" />
-    <img src="assets/profile/curious-geckos.jpg" alt="Play Curious Geckos on CodePen. Three geckos watch a fly cross the screen." width="880" />
-  </picture>
-</a>
-  <br /><a href="https://codepen.io/warkentien2/full/jOJJwEp">Play</a> · <a href="https://codepen.io/warkentien2/pen/jOJJwEp">CodePen</a> · <a href="https://dev.to/warkentien2/curious-geckos-the-most-precise-css-only-position-aware-mini-game-16i2">Breakdown</a>
+      <img src="assets/profile/curious-geckos.jpg" alt="Play Curious Geckos on CodePen. Three geckos watch a fly cross the screen." width="880" />
+    </picture>
+  </a>
+  <br />Lure geckos with a fly.<br />
+  <a href="https://codepen.io/warkentien2/full/jOJJwEp">Play</a> · <a href="https://codepen.io/warkentien2/pen/jOJJwEp">CodePen</a> · <a href="https://dev.to/warkentien2/curious-geckos-the-most-precise-css-only-position-aware-mini-game-16i2">Breakdown</a>
 </kbd>
 <kbd>
   <strong>Desert Racer</strong><br />
   <a href="https://000699350.deployed.codepen.website/pages/home/home.html#color-1">
-  <picture>
-      <source media="(min-width: 1280px) and (prefers-reduced-motion: no-preference)" width="344" srcset="assets/profile/desert-racer.webp" />
-      <source media="(min-width: 1280px)" width="344" srcset="assets/profile/desert-racer.jpg" />
-      <source media="(min-width: 1050px) and (prefers-reduced-motion: no-preference)" width="282" srcset="assets/profile/desert-racer.webp" />
-      <source media="(min-width: 1050px)" width="282" srcset="assets/profile/desert-racer.jpg" />
-      <source media="(min-width: 720px) and (prefers-reduced-motion: no-preference)" width="200" srcset="assets/profile/desert-racer.webp" />
-      <source media="(min-width: 720px)" width="200" srcset="assets/profile/desert-racer.jpg" />
+    <picture>
+      <source media="(min-width: 1280px) and (prefers-reduced-motion: no-preference)" width="405" srcset="assets/profile/desert-racer.webp" />
+      <source media="(min-width: 1280px)" width="405" srcset="assets/profile/desert-racer.jpg" />
+      <source media="(min-width: 1050px) and (prefers-reduced-motion: no-preference)" width="285" srcset="assets/profile/desert-racer.webp" />
+      <source media="(min-width: 1050px)" width="285" srcset="assets/profile/desert-racer.jpg" />
+      <source media="(min-width: 768px) and (prefers-reduced-motion: no-preference)" width="184" srcset="assets/profile/desert-racer.webp" />
+      <source media="(min-width: 768px)" width="184" srcset="assets/profile/desert-racer.jpg" />
+      <source media="(min-width: 720px) and (prefers-reduced-motion: no-preference)" width="302" srcset="assets/profile/desert-racer.webp" />
+      <source media="(min-width: 720px)" width="302" srcset="assets/profile/desert-racer.jpg" />
       <source media="(prefers-reduced-motion: no-preference)" srcset="assets/profile/desert-racer.webp" />
-    <img src="assets/profile/desert-racer.jpg" alt="Play Desert Racer. A car races across the sand toward the setting sun." width="880" />
-  </picture>
-</a>
-  <br /><a href="https://000699350.deployed.codepen.website/pages/home/home.html#color-1">Play</a> · <a href="https://codepen.io/warkentien2/pen/RNNMpVp">CodePen</a> · <a href="https://dev.to/warkentien2/desert-racer-worlds-first-css-only-swipe-aware-game-4j0h">Breakdown</a>
+      <img src="assets/profile/desert-racer.jpg" alt="Play Desert Racer. A car races across the sand toward the setting sun." width="880" />
+    </picture>
+  </a>
+  <br />Swipe to steer the car.<br />
+  <a href="https://000699350.deployed.codepen.website/pages/home/home.html#color-1">Play</a> · <a href="https://codepen.io/warkentien2/pen/RNNMpVp">CodePen</a> · <a href="https://dev.to/warkentien2/desert-racer-worlds-first-css-only-swipe-aware-game-4j0h">Breakdown</a>
 </kbd>
 </p>
 
