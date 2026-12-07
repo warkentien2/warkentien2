@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "../content/site";
+import { usePreferences } from "./Preferences";
 import styles from "./CreatureSpecimen.module.css";
 
 export type CreatureKind = "tarantula" | "moth";
@@ -33,7 +34,7 @@ const labels = {
   },
 } satisfies Record<Locale, Record<string, string>>;
 
-/** The archive keeps its React 16 runtime; the modern page only controls playback. */
+/** The artwork keeps its React 16 runtime; the modern page controls playback and palette. */
 export function CreatureSpecimen({
   kind,
   locale = "en",
@@ -46,12 +47,14 @@ export function CreatureSpecimen({
 }: CreatureSpecimenProps) {
   const container = useRef<HTMLElement>(null);
   const iframe = useRef<HTMLIFrameElement>(null);
-  const [ready, setReady] = useState(false);
+  const { palette } = usePreferences();
+  const [readyRevision, setReadyRevision] = useState(0);
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(true);
   const [userPaused, setUserPaused] = useState(false);
   const [progress, setProgress] = useState(1);
+  const ready = readyRevision > 0;
   const playing = ready && inView && pageVisible && !reducedMotion && !paused && !userPaused;
   const t = labels[locale];
   const name = t[kind];
@@ -65,7 +68,7 @@ export function CreatureSpecimen({
     const updateVisibility = () => setPageVisible(!document.hidden);
     const receiveReady = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== iframe.current?.contentWindow) return;
-      if (event.data?.type === "portfolio-creature:ready" && event.data.kind === kind) setReady(true);
+      if (event.data?.type === "portfolio-creature:ready" && event.data.kind === kind) setReadyRevision(revision => revision + 1);
     };
     updatePreference();
     updateVisibility();
@@ -111,7 +114,23 @@ export function CreatureSpecimen({
 
   useEffect(() => {
     iframe.current?.contentWindow?.postMessage({ type: "portfolio-creature:state", kind, playing, progress }, window.location.origin);
-  }, [kind, playing, progress, ready]);
+  }, [kind, playing, progress, readyRevision]);
+
+  useEffect(() => {
+    if (kind !== "tarantula" || !container.current || !ready) return;
+    const style = getComputedStyle(container.current);
+    const colors = {
+      background: style.getPropertyValue("--creature-background").trim(),
+      body: style.getPropertyValue("--creature-body").trim(),
+      highlight: style.getPropertyValue("--creature-highlight").trim(),
+    };
+    // Match the iframe's scheme as well as its colors: mismatched UA canvases
+    // can paint an opaque rectangle even when both CSS backgrounds are clear.
+    if (iframe.current) iframe.current.style.colorScheme = style.colorScheme;
+    iframe.current?.contentWindow?.postMessage({
+      type: "portfolio-creature:palette", kind, colors, colorScheme: style.colorScheme,
+    }, window.location.origin);
+  }, [kind, palette, ready, readyRevision]);
 
   return (
     <figure ref={container} className={`${styles.specimen} ${className}`} data-creature={kind} data-playing={playing}>

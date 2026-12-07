@@ -114,13 +114,14 @@ test("narrow layouts and reduced motion remain usable", async ({ page }) => {
   await page.keyboard.press("Escape");
 });
 
-test("homepage presents identity and teaching while résumé remains an email request", async ({ page }) => {
+test("homepage presents identity and teaching while résumé remains a private request", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".hero")).toContainText("Staff UI Engineer");
   await expect(page.locator(".hero")).toContainText("Bridging Design and Engineering.");
   for (const text of ["250+", "5,000+", "mathematics, statistics and English"]) await expect(page.locator("#teaching")).toContainText(text);
   await expect(page.locator(".philosophy-section")).toContainText("design’s intended value");
-  await expect(page.locator("header").getByRole("link", { name: "Request résumé", exact: false })).toHaveAttribute("href", "mailto:philip@warkentien2.com?subject=R%C3%A9sum%C3%A9%20request");
+  await expect(page.locator("header").getByRole("button", { name: "Request résumé" })).toBeVisible();
+  await expect(page.locator('[popover] a[href="mailto:philip@warkentien2.com?subject=R%C3%A9sum%C3%A9%20request"]')).toHaveCount(2);
   await expect(page.locator('a[href$=".pdf"], a[href="/projects/"], a[download]')).toHaveCount(0);
   await expect(page.locator(".story-experience")).toContainText("12+");
 });

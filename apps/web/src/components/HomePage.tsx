@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { home } from "../content/home";
 import { ui } from "../content/interface";
-import { mailRequests } from "../content/contact";
 import type { Locale } from "../content/site";
 import { CreatureSpecimen } from "./CreatureSpecimen";
 import { Gallery } from "./Gallery";
 import { ArrowIcon } from "./ArrowIcon";
+import { ResumeRequest } from "./ResumeRequest";
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = home[locale];
@@ -26,7 +26,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <p className="hero-description">{t.hero.body}</p>
           <div className="hero-actions">
             <a className="action-button solid" href="#selected-work">{t.hero.primaryAction} <ArrowIcon direction="down" /></a>
-            <a className="text-link" href={mailRequests.resume}>{t.hero.resumeAction} <ArrowIcon /></a>
+            <ResumeRequest locale={locale} label={t.hero.resumeAction} placement="hero" />
           </div>
         </div>
         <div className="hero-specimen">

@@ -1,0 +1,1196 @@
+// Isolated copy of the 2019 artwork: geometry, opacity, and layering preserved.
+// Semantic colors and a separate pulse name keep palette changes out of /2019/.
+.specimen-canvas--tarantula {
+  --specimen-fill: color-mix(in srgb, var(--specimen-body) 62.5%, transparent);
+  color: var(--specimen-body);
+
+  $border: 1px dashed var(--specimen-body);
+  $body-angle: 0;
+
+  .tarantula-wrapper {
+    position: absolute;
+    width: 90vh;
+    height: 90vh;
+    left: calc(100vw - 95vh);
+    top: auto;
+    bottom: -21vh;
+    font-size: 1.08vh;
+    box-sizing: border-box;
+    transform-origin: 0 100%;
+    z-index: 1;
+    visibility: hidden;
+
+    .tarantula__info {
+      position: absolute;
+      top: 35%;
+      right: 10%;
+      font-size: 3.5em;
+      text-align: center;
+      opacity: 0.75;
+
+      &__description {
+        color: var(--specimen-body);
+        transform: rotate(30deg);
+        display: block;
+        line-height: 1.4em;
+        margin: 1em 0;
+      }
+
+      &__arrow {
+        position: absolute;
+        width: 1.5em;
+        height: 1.5em;
+        right: 59%;
+        top: 73%;
+      }
+    }
+
+    .tarantula__wait {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      color: var(--specimen-body) !important;
+      font-size: 3.5em;
+
+      span {
+        position: absolute;
+        left: 40%;
+        top: 50%;
+        visibility: hidden;
+        opacity: 0;
+      }
+    }
+
+    @media screen and (max-aspect-ratio: 41/30) and (min-aspect-ratio: 101/100) {
+      left: calc(100vw - 85vh);
+
+      .tarantula__info {
+        right: 12%;
+      }
+    }
+
+    &.tarantula-wrapper--mobile {
+      top: calc(100vh - 200vw);
+      left: -12.5vw;
+      font-size: 1.2vw;
+      width: 100vw;
+      height: 100vw;
+
+      .tarantula__info {
+        top: -16%;
+        right: 10%;
+        font-size: 5.5em;
+
+        &__description {
+          transform: rotate(-130deg);
+
+          br {
+            line-height: inherit;
+            font-size: inherit;
+          }
+        }
+
+        &__arrow {
+          right: 80%;
+          transform: rotateY(180deg) rotateZ(-90deg);
+          top: 45%;
+        }
+      }
+
+      .tarantula__wait {
+        transform: rotate(-90deg);
+      }
+
+      @media screen and (min-aspect-ratio: 30/41) and (max-aspect-ratio: 100/101) {
+        top: calc(100vh - 180vw);
+        font-size: 1vw;
+        left: -27.5vw;
+
+        .tarantula__info {
+          font-size: 4em;
+          top: -12.5%;
+          right: 25%;
+
+          &__arrow {
+            right: 69%;
+            top: 63%;
+          }
+        }
+      }
+    }
+  }
+
+  .tarantula {
+    position: absolute;
+    width: 88em;
+    overflow: hidden;
+    height: 72.25em;
+    left: 0;
+    top: 0;
+    font-size: inherit;
+    box-sizing: border-box;
+
+    * {
+      box-sizing: border-box;
+      position: absolute;
+    }
+  }
+
+  .x-body {
+    font-size: inherit;
+    left: 34%;
+    top: 70%;
+    width: 10%;
+    height: 10%;
+    will-change: transform;
+
+    -webkit-backface-visibility: hidden;
+    -moz-backface-visibility: hidden;
+    -ms-backface-visibility: hidden;
+    backface-visibility: hidden;
+
+    -webkit-perspective: 1000;
+    -moz-perspective: 1000;
+    -ms-perspective: 1000;
+    perspective: 1000;
+
+    -webkit-transform: rotate($body-angle + 0deg) translateZ(0);
+    -moz-transform: rotate($body-angle + 0deg) translateZ(0);
+    -ms-transform: rotate($body-angle + 0deg) translateZ(0);
+    -o-transform: rotate($body-angle + 0deg) translateZ(0);
+    transform: rotate($body-angle + 0deg) translateZ(0);
+    transform-origin: 7.5% 8%;
+
+    * {
+      font-size: inherit;
+    }
+
+    *::after {
+      content: '';
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--specimen-fill);
+      border: 1px solid var(--specimen-body);
+      border-radius: 50%;
+      left: calc(5% + 1px);
+      opacity: 0.5;
+      top: calc(50% + 1px);
+      transform: translate(-50%, -50%);
+    }
+
+    .x-body-part::before,
+    .x-body-part::after,
+    .x-chelicera-pattern::before,
+    .x-chelicera-pattern::after,
+    .x-body-part .x-coxa-pattern,
+    .x-body-part .x-chelicerae,
+    .x-body-part .x-fang,
+    .x-body-part .x-leg-parts,
+    .x-body-part .x-spinnerets-parts,
+    .x-body-part .x-leg--background .x-leg-parts::before,
+    .x-body-part .x-leg--background .x-leg-parts::before {
+      transition: background 1s ease-out;
+    }
+
+    .x-body-part:hover::before,
+    .x-body-part:hover::after,
+    .x-cephalothorax:hover .x-chelicera-pattern::after,
+    .x-chelicera-pattern:hover::before,
+    .x-body-part .x-coxa-pattern:hover,
+    .x-body-part .x-chelicerae:hover,
+    .x-body-part .x-fang:hover,
+    .x-body-part .x-leg-parts:hover,
+    .x-body-part .x-spinnerets-parts:hover,
+    .x-body-part .x-leg--background .x-leg-parts:hover::before,
+    .x-body-part .x-spinnerets--background .x-spinnerets-parts:hover::before {
+      background: var(--specimen-highlight) !important;
+      transition: background 0.125s ease-in;
+    }
+
+    &.glow {
+      .x-coxa-pattern,
+      .x-abdomen::before,
+      .x-cephalothorax::after,
+      .x-chelicera-pattern::after,
+      .x-chelicera-pattern::before,
+      .x-chelicerae,
+      .x-fang,
+      .x-spinnerets-parts.x-coxa,
+      .x-spinnerets-parts.x-femur,
+      .x-spinnerets-parts.x-patella,
+      .x-spinnerets-parts.x-tibia,
+      .x-leg--foreground .x-coxa,
+      .x-leg--foreground .x-femur,
+      .x-leg--foreground .x-patella,
+      .x-leg--foreground .x-tibia,
+      .x-leg--foreground .x-metatarsus,
+      .x-leg--foreground .x-tarsus,
+      .x-leg--background .x-coxa::before,
+      .x-leg--background .x-femur::before,
+      .x-leg--background .x-patella::before,
+      .x-leg--background .x-tibia::before,
+      .x-leg--background .x-metatarsus::before,
+      .x-leg--background .x-tarsus::before {
+        will-change: background;
+        animation: specimen-pulse 1.375s ease-in-out;
+      }
+
+      .x-abdomen::before,
+      .x-coxa-pattern,
+      .x-chelicera-pattern::before {
+        animation-delay: 0.125s;
+      }
+
+      .x-leg--foreground .x-coxa,
+      .x-leg--background .x-coxa::before,
+      .x-spinnerets-parts.x-coxa,
+      .x-chelicerae {
+        animation-delay: 0.25s;
+      }
+
+      .x-leg--foreground .x-femur,
+      .x-leg--background .x-femur::before,
+      .x-spinnerets-parts.x-femur,
+      .x-fang {
+        animation-delay: 0.375s;
+      }
+
+      .x-leg--foreground .x-patella,
+      .x-leg--background .x-patella::before,
+      .x-spinnerets-parts.x-patella {
+        animation-delay: 0.5s;
+      }
+
+      .x-leg--foreground .x-tibia,
+      .x-leg--background .x-tibia::before,
+      .x-spinnerets-parts.x-tibia {
+        animation-delay: 0.625s;
+      }
+
+      .x-leg--foreground .x-metatarsus,
+      .x-leg--background .x-metatarsus::before {
+        animation-delay: 0.75s;
+      }
+
+      .x-leg--foreground .x-tarsus,
+      .x-leg--background .x-tarsus::before {
+        animation-delay: 0.875s;
+      }
+    }
+  }
+
+  @keyframes specimen-pulse {
+    0% {
+      background: var(--specimen-fill);
+    }
+    30% {
+      background: var(--specimen-highlight);
+    }
+    40% {
+      background: var(--specimen-highlight);
+    }
+    100% {
+      background: var(--specimen-fill);
+    }
+  }
+
+  .x-body-part {
+    border: $border;
+    transform-origin: 5% 50%;
+    background: var(--specimen-fill);
+    box-shadow: none;
+    cursor: pointer;
+
+    &.x-abdomen {
+      left: -120.75%;
+      top: -36.45%;
+      width: calc(20.4em + 2px);
+      height: calc(14.4em + 2px);
+      border-radius: 60% 50% 35% 50%;
+      transform-origin: 97.5% 60.5%;
+      transform: rotate(10deg);
+      z-index: 1;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--specimen-fill);
+        z-index: 2;
+      }
+
+      &::after {
+        left: 97.5%;
+        top: 60.5%;
+      }
+    }
+
+    &.x-cephalothorax {
+      transform: rotate(0);
+      width: calc(16em + 2px);
+      height: calc(8.88em + 2px);
+      border-radius: 20%;
+      border-top-left-radius: 100%;
+      border-bottom-right-radius: 30%;
+      background: none !important;
+      box-shadow: none !important;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        border: inherit;
+        border-radius: inherit;
+        z-index: 4;
+      }
+
+      * {
+        z-index: 3;
+      }
+
+      &::after {
+        content: '';
+        width: inherit;
+        height: inherit;
+        z-index: 4;
+        top: 0;
+        left: 0;
+        border-radius: inherit;
+        transform: none;
+        border: none;
+        opacity: 1;
+      }
+
+      .x-coxa-pattern {
+        background: var(--specimen-fill);
+        display: inline-block;
+        left: 48%;
+        top: 0;
+        width: calc(24% + 2px);
+        height: calc(80% + 2px);
+        transform-origin: 50% 0;
+        border-radius: 80% 80% 20% 20%;
+        z-index: 5;
+        border-bottom: $border;
+        border-left: $border;
+
+        &::after {
+          content: none;
+        }
+      }
+
+      .x-cp1 {
+        transform: translate(-90%, 30%) rotate(30deg);
+        border-bottom-right-radius: 2em;
+      }
+
+      .x-cp2 {
+        transform: translate(-35%, 20%) rotate(15deg);
+      }
+
+      .x-cp3 {
+        transform: translate(7%, 15%) rotate(7deg);
+      }
+
+      .x-cp4 {
+        transform: translate(40%, 12.5%) rotate(-10deg);
+      }
+
+      .x-cp5 {
+        transform: translate(70%, 25%) rotate(-32.5deg) scale(0.8);
+      }
+
+      .x-chelicera-pattern {
+        width: calc(52.5% + 2px);
+        height: calc(100% + 2px);
+        left: 24%;
+        top: 18%;
+        border: none !important;
+        border-radius: 0 155% 4em 7.5em;
+        transform-origin: 50% 0;
+        transform: rotate(-80deg);
+        background: none !important;
+        box-shadow: none !important;
+        z-index: 4;
+
+        &::after {
+          content: '';
+          position: absolute;
+          left: 47%;
+          top: 48%;
+          width: 100%;
+          height: 100%;
+          box-sizing: border-box;
+          border-radius: inherit;
+          z-index: 1;
+          border: none;
+          border-right: $border;
+          border-bottom: $border;
+          opacity: 1;
+        }
+
+        &::before {
+          content: '';
+          z-index: -1;
+          position: absolute;
+          top: 77%;
+          left: -3.5%;
+          width: 90%;
+          height: 23%;
+          border-radius: 0 0 0.5em 100%;
+          transform: rotate(8deg);
+          background: var(--specimen-fill);
+          border: $border;
+        }
+      }
+    }
+
+    &.x-chelicerae {
+      width: calc(8.75em + 2px);
+      height: calc(5.25em + 2px);
+      left: 97%;
+      top: 8%;
+      transform-origin: 25% 50%;
+      will-change: transform;
+
+      -webkit-backface-visibility: hidden;
+      -moz-backface-visibility: hidden;
+      -ms-backface-visibility: hidden;
+      backface-visibility: hidden;
+
+      -webkit-perspective: 1000;
+      -moz-perspective: 1000;
+      -ms-perspective: 1000;
+      perspective: 1000;
+      -webkit-transform: rotate(60deg) translateZ(0);
+      -moz-transform: rotate(60deg) translateZ(0);
+      -ms-transform: rotate(60deg) translateZ(0);
+      -o-transform: rotate(60deg) translateZ(0);
+      transform: rotate(60deg) translateZ(0);
+      border-radius: 30% 70% 10% 0%;
+      background: var(--specimen-fill);
+      border: $border;
+      border-bottom: none;
+
+      &.x-chelicerae--background {
+        top: 4%;
+        left: 99%;
+        transform: scale(0.95) rotate(50deg);
+
+        .x-fang {
+          transform: rotate(135deg);
+          bottom: -7%;
+        }
+      }
+
+      .x-fang {
+        background: var(--specimen-fill);
+        border-radius: 20% 250% 0 2em;
+        width: calc(35.5% + 2px);
+        height: calc(10.5% + 2px);
+        right: -32%;
+        bottom: -3.5%;
+        will-change: transform;
+
+        -webkit-backface-visibility: hidden;
+        -moz-backface-visibility: hidden;
+        -ms-backface-visibility: hidden;
+        backface-visibility: hidden;
+
+        -webkit-perspective: 1000;
+        -moz-perspective: 1000;
+        -ms-perspective: 1000;
+        perspective: 1000;
+        -webkit-transform: rotate(140.5deg) translateZ(0);
+        -moz-transform: rotate(140.5deg) translateZ(0);
+        -ms-transform: rotate(140.5deg) translateZ(0);
+        -o-transform: rotate(140.5deg) translateZ(0);
+        transform: rotate(140.5deg) translateZ(0);
+        transform-origin: 5% 50%;
+
+        &::after {
+          content: none;
+          left: 5%;
+          top: 50%;
+        }
+      }
+
+      &::after {
+        left: 25%;
+        top: 50%;
+      }
+    }
+
+    .x-leg {
+      width: calc(15.46em + 2px);
+      height: calc(3.04em + 2px);
+      left: 70%;
+      top: 55%;
+      transform-origin: 10% 55%;
+      z-index: 5;
+
+      &.x-leg--small {
+        transform: rotateY(180deg);
+
+        .x-femur {
+          width: calc(14.378em + 2px);
+          transform: rotate(-67.5deg);
+        }
+
+        .x-patella {
+          width: calc(6.47em + 2px);
+          transform: rotate(67.5deg);
+        }
+
+        .x-tibia {
+          width: calc(9.7em + 2px);
+        }
+
+        .x-metatarsus {
+          width: calc(9.22em + 2px);
+          transform: rotate(30deg);
+        }
+
+        .x-tarsus {
+          width: calc(5.53em + 2px);
+        }
+      }
+
+      &.x-leg--background {
+        font-size: 0.9875em;
+        z-index: -1;
+
+        * {
+          background: none !important;
+          position: absolute !important;
+          box-shadow: none !important;
+          z-index: -1;
+
+          &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--specimen-fill);
+            box-sizing: border-box;
+            border-radius: inherit;
+            border-bottom: none;
+          }
+
+          *::after {
+            position: absolute;
+            opacity: 0.25;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            transform: none;
+            border-radius: inherit;
+            border: none;
+            background: transparent;
+          }
+        }
+      }
+    }
+
+    .x-spinnerets {
+      top: auto;
+      bottom: 0;
+      left: 22%;
+      width: 3.876em;
+      height: 1.368em;
+      transform: rotate(-100deg);
+      transform-origin: 20% 50%;
+      z-index: 1;
+
+      .x-coxa {
+        width: 0.75em !important;
+        height: 1.33em;
+      }
+
+      .x-femur {
+        width: 3.876em;
+        height: 1.3em;
+        transform: rotate(-85deg);
+      }
+
+      .x-patella {
+        transform: rotate(20deg);
+        width: 3.1em;
+        height: 1.17em;
+      }
+
+      .x-tibia {
+        transform: rotate(20deg);
+        width: 2.48em;
+        height: 1.05em;
+      }
+
+      &.x-spinnerets--background {
+        font-size: 0.974em;
+        z-index: 0;
+
+        .x-femur {
+          transform: rotate(-70deg);
+        }
+      }
+    }
+
+    .x-leg-parts,
+    .x-spinnerets-parts {
+      background: var(--specimen-fill);
+      border: $border;
+      border-radius: 50% 60% 45% 1.75em;
+      left: 95%;
+      top: 10%;
+      transform-origin: 5% 50%;
+      border-bottom: none;
+      will-change: transform;
+
+      -webkit-backface-visibility: hidden;
+      -moz-backface-visibility: hidden;
+      -ms-backface-visibility: hidden;
+      backface-visibility: hidden;
+
+      -webkit-perspective: 1000;
+      -moz-perspective: 1000;
+      -ms-perspective: 1000;
+      perspective: 1000;
+
+      &::before {
+        background: var(--specimen-fill);
+        border: $border;
+        box-shadow: none !important;
+        box-sizing: content-box;
+        width: calc(100% - 2px);
+        height: calc(100% - 2px);
+      }
+
+      *::after {
+        content: none;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        transform: none;
+        border-radius: inherit;
+        border: none;
+        background: transparent;
+      }
+    }
+
+    .x-coxa {
+      left: 0;
+      top: 0;
+      width: calc(4.623em + 2px);
+      height: calc(3.76em + 2px);
+      border-radius: 50% 30% 50% 60%;
+      background: var(--specimen-fill);
+
+      &::before {
+        background: var(--specimen-fill);
+      }
+
+      &::after {
+        content: none;
+      }
+    }
+
+    .x-femur {
+      height: calc(3.76em + 2px);
+      left: 55%;
+      top: 0;
+      -webkit-transform: rotate(-80deg) translateZ(0);
+      -moz-transform: rotate(-80deg) translateZ(0);
+      -ms-transform: rotate(-80deg) translateZ(0);
+      -o-transform: rotate(-80deg) translateZ(0);
+      transform: rotate(-80deg) translateZ(0);
+      transform-origin: 5% 50%;
+      width: calc(16.18em + 2px);
+      border-radius: 50% 60% 2em 3em;
+      will-change: width;
+    }
+
+    .x-patella {
+      -webkit-transform: rotate(100deg) translateZ(0);
+      -moz-transform: rotate(100deg) translateZ(0);
+      -ms-transform: rotate(100deg) translateZ(0);
+      -o-transform: rotate(100deg) translateZ(0);
+      transform: rotate(100deg) translateZ(0);
+      width: calc(7.28em + 2px);
+      height: calc(3.668em + 2px);
+      will-change: width;
+    }
+
+    .x-tibia {
+      background: var(--specimen-fill);
+      height: calc(3.668em + 2px);
+      top: 2.5%;
+      left: 80%;
+      -webkit-transform: rotate(15deg) translateZ(0);
+      -moz-transform: rotate(15deg) translateZ(0);
+      -ms-transform: rotate(15deg) translateZ(0);
+      -o-transform: rotate(15deg) translateZ(0);
+      transform: rotate(15deg) translateZ(0);
+      width: calc(10.92em + 2px);
+      will-change: width;
+    }
+
+    .x-metatarsus {
+      left: 92.5%;
+      height: calc(2.972em + 2px);
+      -webkit-transform: rotate(25deg) translateZ(0);
+      -moz-transform: rotate(25deg) translateZ(0);
+      -ms-transform: rotate(25deg) translateZ(0);
+      -o-transform: rotate(25deg) translateZ(0);
+      transform: rotate(25deg) translateZ(0);
+      width: calc(10.38em + 2px);
+    }
+
+    .x-tarsus {
+      border-radius: 2em 0.25em 100% 1em;
+      height: calc(1.934em + 2px);
+      left: 95%;
+      top: 20%;
+      -webkit-transform: rotate(-10deg) translateZ(0);
+      -moz-transform: rotate(-10deg) translateZ(0);
+      -ms-transform: rotate(-10deg) translateZ(0);
+      -o-transform: rotate(-10deg) translateZ(0);
+      transform: rotate(-10deg) translateZ(0);
+      width: calc(6.22em + 2px);
+    }
+
+    .x-leg.leg-1,
+    .x-leg.leg-5 {
+      -webkit-transform: rotate(20deg - 1.2 * $body-angle + 0deg) translateZ(0);
+      -moz-transform: rotate(20deg - 1.2 * $body-angle + 0deg) translateZ(0);
+      -ms-transform: rotate(20deg - 1.2 * $body-angle + 0deg) translateZ(0);
+      -o-transform: rotate(20deg - 1.2 * $body-angle + 0deg) translateZ(0);
+      transform: rotate(20deg - 1.2 * $body-angle + 0deg) translateZ(0);
+
+      .x-femur {
+        -webkit-transform: rotate(-80deg) translateZ(0);
+        -moz-transform: rotate(-80deg) translateZ(0);
+        -ms-transform: rotate(-80deg) translateZ(0);
+        -o-transform: rotate(-80deg) translateZ(0);
+        transform: rotate(-80deg) translateZ(0);
+      }
+
+      .x-patella {
+        -webkit-transform: rotate(71deg) translateZ(0);
+        -moz-transform: rotate(71deg) translateZ(0);
+        -ms-transform: rotate(71deg) translateZ(0);
+        -o-transform: rotate(71deg) translateZ(0);
+        transform: rotate(71deg) translateZ(0);
+      }
+
+      .x-metatarsus {
+        -webkit-transform: rotate(60deg) translateZ(0);
+        -moz-transform: rotate(60deg) translateZ(0);
+        -ms-transform: rotate(60deg) translateZ(0);
+        -o-transform: rotate(60deg) translateZ(0);
+        transform: rotate(60deg) translateZ(0);
+      }
+
+      .x-tarsus {
+        -webkit-transform: rotate(-20deg) translateZ(0);
+        -moz-transform: rotate(-20deg) translateZ(0);
+        -ms-transform: rotate(-20deg) translateZ(0);
+        -o-transform: rotate(-20deg) translateZ(0);
+        transform: rotate(-20deg) translateZ(0);
+      }
+    }
+
+    .x-leg.leg-5 {
+      -webkit-transform: rotate(21.5deg - 1.42 * $body-angle + 0deg) translateZ(0);
+      -moz-transform: rotate(21.5deg - 1.42 * $body-angle + 0deg) translateZ(0);
+      -ms-transform: rotate(21.5deg - 1.42 * $body-angle + 0deg) translateZ(0);
+      -o-transform: rotate(21.5deg - 1.42 * $body-angle + 0deg) translateZ(0);
+      transform: rotate(21.5deg - 1.42 * $body-angle + 0deg) translateZ(0);
+
+      .x-femur {
+        -webkit-transform: rotate(-77.5deg) translateZ(0);
+        -moz-transform: rotate(-77.5deg) translateZ(0);
+        -ms-transform: rotate(-77.5deg) translateZ(0);
+        -o-transform: rotate(-77.5deg) translateZ(0);
+        transform: rotate(-77.5deg) translateZ(0);
+      }
+
+      .x-patella {
+        -webkit-transform: rotate(65deg) translateZ(0);
+        -moz-transform: rotate(65deg) translateZ(0);
+        -ms-transform: rotate(65deg) translateZ(0);
+        -o-transform: rotate(65deg) translateZ(0);
+        transform: rotate(65deg) translateZ(0);
+      }
+
+      .x-metatarsus {
+        -webkit-transform: rotate(55deg) translateZ(0);
+        -moz-transform: rotate(55deg) translateZ(0);
+        -ms-transform: rotate(55deg) translateZ(0);
+        -o-transform: rotate(55deg) translateZ(0);
+        transform: rotate(55deg) translateZ(0);
+      }
+
+      .x-tarsus {
+        -webkit-transform: rotate(-25deg) translateZ(0);
+        -moz-transform: rotate(-25deg) translateZ(0);
+        -ms-transform: rotate(-25deg) translateZ(0);
+        -o-transform: rotate(-25deg) translateZ(0);
+        transform: rotate(-25deg) translateZ(0);
+      }
+    }
+
+    .x-leg.leg-2,
+    .x-leg.leg-6 {
+      top: 62.5%;
+      left: 45%;
+      -webkit-transform: rotate(5deg - 1.7 * $body-angle + 0deg) translateZ(0);
+      -moz-transform: rotate(5deg - 1.7 * $body-angle + 0deg) translateZ(0);
+      -ms-transform: rotate(5deg - 1.7 * $body-angle + 0deg) translateZ(0);
+      -o-transform: rotate(5deg - 1.7 * $body-angle + 0deg) translateZ(0);
+      transform: rotate(5deg - 1.7 * $body-angle + 0deg) translateZ(0);
+
+      .x-femur {
+        -webkit-transform: rotate(-80deg) translateZ(0);
+        -moz-transform: rotate(-80deg) translateZ(0);
+        -ms-transform: rotate(-80deg) translateZ(0);
+        -o-transform: rotate(-80deg) translateZ(0);
+        transform: rotate(-80deg) translateZ(0);
+      }
+
+      .x-patella {
+        -webkit-transform: rotate(95deg) translateZ(0);
+        -moz-transform: rotate(95deg) translateZ(0);
+        -ms-transform: rotate(95deg) translateZ(0);
+        -o-transform: rotate(95deg) translateZ(0);
+        transform: rotate(95deg) translateZ(0);
+      }
+
+      .x-metatarsus {
+        -webkit-transform: rotate(60deg) translateZ(0);
+        -moz-transform: rotate(60deg) translateZ(0);
+        -ms-transform: rotate(60deg) translateZ(0);
+        -o-transform: rotate(60deg) translateZ(0);
+        transform: rotate(60deg) translateZ(0);
+      }
+
+      .x-tarsus {
+        -webkit-transform: rotate(-30deg) translateZ(0);
+        -moz-transform: rotate(-30deg) translateZ(0);
+        -ms-transform: rotate(-30deg) translateZ(0);
+        -o-transform: rotate(-30deg) translateZ(0);
+        transform: rotate(-30deg) translateZ(0);
+      }
+    }
+
+    .x-leg.leg-6 {
+      -webkit-transform: rotate(5deg - 1.15 * $body-angle + 0deg) translateZ(0);
+      -moz-transform: rotate(5deg - 1.15 * $body-angle + 0deg) translateZ(0);
+      -ms-transform: rotate(5deg - 1.15 * $body-angle + 0deg) translateZ(0);
+      -o-transform: rotate(5deg - 1.15 * $body-angle + 0deg) translateZ(0);
+      transform: rotate(5deg - 1.15 * $body-angle + 0deg) translateZ(0);
+
+      .x-femur {
+        -webkit-transform: rotate(-75.5deg) translateZ(0);
+        -moz-transform: rotate(-75.5deg) translateZ(0);
+        -ms-transform: rotate(-75.5deg) translateZ(0);
+        -o-transform: rotate(-75.5deg) translateZ(0);
+        transform: rotate(-75.5deg) translateZ(0);
+      }
+
+      .x-patella {
+        -webkit-transform: rotate(80.5deg) translateZ(0);
+        -moz-transform: rotate(80.5deg) translateZ(0);
+        -ms-transform: rotate(80.5deg) translateZ(0);
+        -o-transform: rotate(80.5deg) translateZ(0);
+        transform: rotate(80.5deg) translateZ(0);
+      }
+
+      .x-metatarsus {
+        -webkit-transform: rotate(65deg) translateZ(0);
+        -moz-transform: rotate(65deg) translateZ(0);
+        -ms-transform: rotate(65deg) translateZ(0);
+        -o-transform: rotate(65deg) translateZ(0);
+        transform: rotate(65deg) translateZ(0);
+      }
+
+      .x-tarsus {
+        -webkit-transform: rotate(-25deg) translateZ(0);
+        -moz-transform: rotate(-25deg) translateZ(0);
+        -ms-transform: rotate(-25deg) translateZ(0);
+        -o-transform: rotate(-25deg) translateZ(0);
+        transform: rotate(-25deg) translateZ(0);
+      }
+    }
+
+    .x-leg.leg-3,
+    .x-leg.leg-7 {
+      top: 65%;
+      left: 22.5%;
+      -webkit-transform: rotateY(180deg) rotateZ(20deg + 1.3 * $body-angle + 0deg) translateZ(0);
+      -moz-transform: rotateY(180deg) rotateZ(20deg + 1.3 * $body-angle + 0deg) translateZ(0);
+      -ms-transform: rotateY(180deg) rotateZ(20deg + 1.3 * $body-angle + 0deg) translateZ(0);
+      -o-transform: rotateY(180deg) rotateZ(20deg + 1.3 * $body-angle + 0deg) translateZ(0);
+      transform: rotateY(180deg) rotateZ(20deg + 1.3 * $body-angle + 0deg) translateZ(0);
+
+      .x-femur {
+        -webkit-transform: rotate(-115deg) translateZ(0);
+        -moz-transform: rotate(-115deg) translateZ(0);
+        -ms-transform: rotate(-115deg) translateZ(0);
+        -o-transform: rotate(-115deg) translateZ(0);
+        transform: rotate(-115deg) translateZ(0);
+      }
+
+      .x-patella {
+        -webkit-transform: rotate(120deg) translateZ(0);
+        -moz-transform: rotate(120deg) translateZ(0);
+        -ms-transform: rotate(120deg) translateZ(0);
+        -o-transform: rotate(120deg) translateZ(0);
+        transform: rotate(120deg) translateZ(0);
+      }
+
+      .x-metatarsus {
+        -webkit-transform: rotate(60deg) translateZ(0);
+        -moz-transform: rotate(60deg) translateZ(0);
+        -ms-transform: rotate(60deg) translateZ(0);
+        -o-transform: rotate(60deg) translateZ(0);
+        transform: rotate(60deg) translateZ(0);
+      }
+
+      .x-tarsus {
+        -webkit-transform: rotate(-35deg) translateZ(0);
+        -moz-transform: rotate(-35deg) translateZ(0);
+        -ms-transform: rotate(-35deg) translateZ(0);
+        -o-transform: rotate(-35deg) translateZ(0);
+        transform: rotate(-35deg) translateZ(0);
+      }
+    }
+
+    .x-leg.leg-7 {
+      -webkit-transform: rotateY(180deg) rotateZ(15deg + 0.85 * $body-angle + 0deg) translateZ(0);
+      -moz-transform: rotateY(180deg) rotateZ(15deg + 0.85 * $body-angle + 0deg) translateZ(0);
+      -ms-transform: rotateY(180deg) rotateZ(15deg + 0.85 * $body-angle + 0deg) translateZ(0);
+      -o-transform: rotateY(180deg) rotateZ(15deg + 0.85 * $body-angle + 0deg) translateZ(0);
+      transform: rotateY(180deg) rotateZ(15deg + 0.85 * $body-angle + 0deg) translateZ(0);
+
+      .x-femur {
+        -webkit-transform: rotate(-124deg) translateZ(0);
+        -moz-transform: rotate(-124deg) translateZ(0);
+        -ms-transform: rotate(-124deg) translateZ(0);
+        -o-transform: rotate(-124deg) translateZ(0);
+        transform: rotate(-124deg) translateZ(0);
+      }
+
+      .x-patella {
+        -webkit-transform: rotate(122deg) translateZ(0);
+        -moz-transform: rotate(122deg) translateZ(0);
+        -ms-transform: rotate(122deg) translateZ(0);
+        -o-transform: rotate(122deg) translateZ(0);
+        transform: rotate(122deg) translateZ(0);
+      }
+
+      .x-metatarsus {
+        -webkit-transform: rotate(75deg) translateZ(0);
+        -moz-transform: rotate(75deg) translateZ(0);
+        -ms-transform: rotate(75deg) translateZ(0);
+        -o-transform: rotate(75deg) translateZ(0);
+        transform: rotate(75deg) translateZ(0);
+      }
+
+      .x-tarsus {
+        -webkit-transform: rotate(-40deg) translateZ(0);
+        -moz-transform: rotate(-40deg) translateZ(0);
+        -ms-transform: rotate(-40deg) translateZ(0);
+        -o-transform: rotate(-40deg) translateZ(0);
+        transform: rotate(-40deg) translateZ(0);
+      }
+    }
+
+    .x-leg.leg-4,
+    .x-leg.leg-8 {
+      top: 70%;
+      left: 5%;
+      -webkit-transform: rotateY(180deg) rotateZ(2deg + 1.12 * $body-angle + 0deg) translateZ(0);
+      -moz-transform: rotateY(180deg) rotateZ(2deg + 1.12 * $body-angle + 0deg) translateZ(0);
+      -ms-transform: rotateY(180deg) rotateZ(2deg + 1.12 * $body-angle + 0deg) translateZ(0);
+      -o-transform: rotateY(180deg) rotateZ(2deg + 1.12 * $body-angle + 0deg) translateZ(0);
+      transform: rotateY(180deg) rotateZ(2deg + 1.12 * $body-angle + 0deg) translateZ(0);
+
+      .x-patella {
+        -webkit-transform: rotate(82.5deg) translateZ(0);
+        -moz-transform: rotate(82.5deg) translateZ(0);
+        -ms-transform: rotate(82.5deg) translateZ(0);
+        -o-transform: rotate(82.5deg) translateZ(0);
+        transform: rotate(82.5deg) translateZ(0);
+      }
+
+      .x-metatarsus {
+        -webkit-transform: rotate(50.5deg) translateZ(0);
+        -moz-transform: rotate(50.5deg) translateZ(0);
+        -ms-transform: rotate(50.5deg) translateZ(0);
+        -o-transform: rotate(50.5deg) translateZ(0);
+        transform: rotate(50.5deg) translateZ(0);
+      }
+
+      .x-tarsus {
+        -webkit-transform: rotate(-22.5deg) translateZ(0);
+        -moz-transform: rotate(-22.5deg) translateZ(0);
+        -ms-transform: rotate(-22.5deg) translateZ(0);
+        -o-transform: rotate(-22.5deg) translateZ(0);
+        transform: rotate(-22.5deg) translateZ(0);
+      }
+    }
+
+    .x-leg.leg-8 {
+      -webkit-transform: rotateY(180deg) rotate(1.35 * $body-angle + 0deg) translateZ(0);
+      -moz-transform: rotateY(180deg) rotate(1.35 * $body-angle + 0deg) translateZ(0);
+      -ms-transform: rotateY(180deg) rotate(1.35 * $body-angle + 0deg) translateZ(0);
+      -o-transform: rotateY(180deg) rotate(1.35 * $body-angle + 0deg) translateZ(0);
+      transform: rotateY(180deg) rotate(1.35 * $body-angle + 0deg) translateZ(0);
+
+      .x-femur {
+        -webkit-transform: rotate(-75deg) translateZ(0);
+        -moz-transform: rotate(-75deg) translateZ(0);
+        -ms-transform: rotate(-75deg) translateZ(0);
+        -o-transform: rotate(-75deg) translateZ(0);
+        transform: rotate(-75deg) translateZ(0);
+      }
+
+      .x-patella {
+        -webkit-transform: rotate(87.5deg) translateZ(0);
+        -moz-transform: rotate(87.5deg) translateZ(0);
+        -ms-transform: rotate(87.5deg) translateZ(0);
+        -o-transform: rotate(87.5deg) translateZ(0);
+        transform: rotate(87.5deg) translateZ(0);
+      }
+
+      .x-metatarsus {
+        -webkit-transform: rotate(70.5deg) translateZ(0);
+        -moz-transform: rotate(70.5deg) translateZ(0);
+        -ms-transform: rotate(70.5deg) translateZ(0);
+        -o-transform: rotate(70.5deg) translateZ(0);
+        transform: rotate(70.5deg) translateZ(0);
+      }
+
+      .x-tarsus {
+        -webkit-transform: rotate(-30deg) translateZ(0);
+        -moz-transform: rotate(-30deg) translateZ(0);
+        -ms-transform: rotate(-30deg) translateZ(0);
+        -o-transform: rotate(-30deg) translateZ(0);
+        transform: rotate(-30deg) translateZ(0);
+      }
+    }
+
+    .x-pedipalp {
+      left: 92%;
+      top: 55%;
+      -webkit-transform: rotate(-17deg - 1.52 * $body-angle + 0deg) translateZ(0);
+      -moz-transform: rotate(-17deg - 1.52 * $body-angle + 0deg) translateZ(0);
+      -ms-transform: rotate(-17deg - 1.52 * $body-angle + 0deg) translateZ(0);
+      -o-transform: rotate(-17deg - 1.52 * $body-angle + 0deg) translateZ(0);
+      transform: rotate(-17deg - 1.52 * $body-angle + 0deg) translateZ(0);
+      width: calc(12.14em + 2px);
+      height: calc(2.78em + 2px);
+      z-index: 5;
+
+      .x-leg-parts {
+        border-radius: 40% 50% 35% 25%;
+      }
+
+      .x-coxa {
+        width: calc(3.642em + 2px);
+        height: calc(2.723em + 2px);
+        border-radius: 50%;
+      }
+
+      .x-femur {
+        width: calc(12.747em + 2px);
+        height: calc(2.723em + 2px);
+        -webkit-transform: rotate(-15deg) translateZ(0);
+        -moz-transform: rotate(-15deg) translateZ(0);
+        -ms-transform: rotate(-15deg) translateZ(0);
+        -o-transform: rotate(-15deg) translateZ(0);
+        transform: rotate(-15deg) translateZ(0);
+      }
+
+      .x-patella {
+        width: calc(5.636em + 2px);
+        -webkit-transform: rotate(100.5deg) translateZ(0);
+        -moz-transform: rotate(100.5deg) translateZ(0);
+        -ms-transform: rotate(100.5deg) translateZ(0);
+        -o-transform: rotate(100.5deg) translateZ(0);
+        transform: rotate(100.5deg) translateZ(0);
+        height: calc(2.612em + 2px);
+      }
+
+      .x-tibia {
+        width: calc(8.4em + 2px);
+        height: calc(2.512em + 2px);
+        -webkit-transform: rotate(11.5deg) translateZ(0);
+        -moz-transform: rotate(11.5deg) translateZ(0);
+        -ms-transform: rotate(11.5deg) translateZ(0);
+        -o-transform: rotate(11.5deg) translateZ(0);
+        transform: rotate(11.5deg) translateZ(0);
+        top: -5%;
+      }
+
+      .x-metatarsus {
+        -webkit-transform: rotate(-30deg) translateZ(0);
+        -moz-transform: rotate(-30deg) translateZ(0);
+        -ms-transform: rotate(-30deg) translateZ(0);
+        -o-transform: rotate(-30deg) translateZ(0);
+        transform: rotate(-30deg) translateZ(0);
+        width: calc(5.29em + 2px);
+        height: calc(1.778em + 2px);
+        border-radius: 1em 50% 80% 30%;
+      }
+
+      &.pedipalp-2 {
+        font-size: 0.99em;
+        left: 100%;
+        -webkit-transform: rotate(-17deg - 1.95 * $body-angle + 0deg) translateZ(0);
+        -moz-transform: rotate(-17deg - 1.95 * $body-angle + 0deg) translateZ(0);
+        -ms-transform: rotate(-17deg - 1.95 * $body-angle + 0deg) translateZ(0);
+        -o-transform: rotate(-17deg - 1.95 * $body-angle + 0deg) translateZ(0);
+        transform: rotate(-17deg - 1.95 * $body-angle + 0deg) translateZ(0);
+
+        .x-femur {
+          -webkit-transform: rotate(-22.5deg) translateZ(0);
+          -moz-transform: rotate(-22.5deg) translateZ(0);
+          -ms-transform: rotate(-22.5deg) translateZ(0);
+          -o-transform: rotate(-22.5deg) translateZ(0);
+          transform: rotate(-22.5deg) translateZ(0);
+        }
+
+        .x-patella {
+          -webkit-transform: rotate(120deg) translateZ(0);
+          -moz-transform: rotate(120deg) translateZ(0);
+          -ms-transform: rotate(120deg) translateZ(0);
+          -o-transform: rotate(120deg) translateZ(0);
+          transform: rotate(120deg) translateZ(0);
+        }
+
+        .x-metatarsus {
+          -webkit-transform: rotate(-30deg) translateZ(0);
+          -moz-transform: rotate(-30deg) translateZ(0);
+          -ms-transform: rotate(-30deg) translateZ(0);
+          -o-transform: rotate(-30deg) translateZ(0);
+          transform: rotate(-30deg) translateZ(0);
+        }
+      }
+    }
+  }
+}

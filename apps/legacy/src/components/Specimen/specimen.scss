@@ -1,3 +1,5 @@
+@use './tarantula-artwork';
+
 .creature-specimen-page,
 .creature-specimen-page body,
 .creature-specimen-page #root {
@@ -6,6 +8,17 @@
   margin: 0;
   overflow: hidden;
   background: transparent;
+  color-scheme: inherit;
+}
+
+.creature-specimen-page {
+  --specimen-background: #faf8f2;
+  --specimen-body: #17171c;
+  --specimen-highlight: #123ae4;
+  color-scheme: light;
+}
+
+.creature-specimen-page--moth {
   color-scheme: dark;
 }
 
@@ -22,7 +35,7 @@
   height: 72.25em;
   font-size: min(1.1vw, 1.25vh);
   inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-62.5%, -25%) scale(1.25);
   visibility: visible;
 }
 

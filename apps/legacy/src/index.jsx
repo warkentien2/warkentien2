@@ -9,7 +9,7 @@ const Archive = React.lazy(() => import('./App'));
 const Creature = React.lazy(() => import('./components/Specimen'));
 const Page = isSpecimen ? Creature : Archive;
 
-if (isSpecimen) document.documentElement.classList.add('creature-specimen-page');
+if (isSpecimen) document.documentElement.classList.add('creature-specimen-page', `creature-specimen-page--${specimen}`);
 
 ReactDOM.render(
   <React.Suspense fallback={null}>

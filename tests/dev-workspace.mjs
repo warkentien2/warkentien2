@@ -105,9 +105,9 @@ try {
       const inspect=async origin=>{
         await page.goto(origin+route);
         await page.waitForURL(origin+destination);
-        await page.locator('h1,h2').first().waitFor();
+        await page.getByRole('heading').first().waitFor();
         const url=new URL(page.url());
-        return {path:url.pathname+url.search+url.hash,lang:await page.locator('html').getAttribute('lang'),heading:(await page.locator('h1,h2').first().innerText()).replace(/\s+/g,' ').trim()};
+        return {path:url.pathname+url.search+url.hash,lang:await page.locator('html').getAttribute('lang'),heading:(await page.getByRole('heading').first().innerText()).replace(/\s+/g,' ').trim()};
       };
       const development=await inspect(base);
       const production=await inspect(productionBase);

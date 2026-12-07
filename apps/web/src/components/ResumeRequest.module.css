@@ -1,0 +1,91 @@
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  background: transparent;
+}
+
+.trigger.plainTrigger {
+  border: 0;
+  padding-inline: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.panel {
+  position: fixed;
+  inset: 0;
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: var(--hard-shadow);
+  font: 1rem/1.5 var(--font-body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.panel::backdrop {
+  background: rgb(0 0 0 / 0.22);
+}
+
+.heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.panel h2 {
+  font-size: clamp(1.5rem, 5vw, 1.9rem);
+  line-height: 1.1;
+}
+
+.panel p {
+  color: var(--muted);
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  flex-shrink: 0;
+  padding: 0.25rem 0.4rem;
+  border: 0;
+  background: transparent;
+  font: 500 0.65rem/1.4 var(--font-mono);
+}
+
+.close span {
+  font-size: 1.35rem;
+}
+
+.actions {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.option:hover {
+  border-color: var(--link);
+  background: var(--surface);
+  color: var(--link);
+}

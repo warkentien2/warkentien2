@@ -42,7 +42,7 @@ Outputs go to `artifacts/evidence/<name>/ux/`. The top-level HTML report links e
 
 ## CI and PR delivery
 
-The existing Validate workflow runs `npm run check`, then `npm run evidence:ux -- --name ci-navigation`. It uploads the existing `playwright-report` artifact on success/failure, now containing `playwright-report/`, `test-results/`, and `artifacts/evidence/`. Download/extract the artifact from the workflow run to inspect `artifacts/evidence/ci-navigation/index.html` and all media. Retention is 14 days. Normal E2E still uses its standard HTML report/failure traces; successful video/trace collection is opt-in to evidence mode.
+The existing Validate workflow runs `npm run check`, then `npm run evidence:ux -- --name ci-navigation`. It also records the spider's crawl, palette changes and résumé contact choices as `ci-final-polish`, selecting the `@spider-motion`, `@spider-palette` and `@resume-contact` stories. It uploads the existing `playwright-report` artifact on success/failure, containing `playwright-report/`, `test-results/`, and `artifacts/evidence/`. Download/extract the artifact from the workflow run to inspect each evidence directory's `index.html` and media. Retention is 14 days. Normal E2E still uses its standard HTML report/failure traces; successful video/trace collection is opt-in to evidence mode.
 
 The shared utility is maintained separately from this repository. Add its directory to `PATH` (for example, `export PATH="$HOME/Documents/projects/pr-evidence:$PATH"`) or invoke its `pr-evidence` executable by path; see its `README.md` for prerequisites and setup. If the utility is not present in your environment, use the fallback below.
 

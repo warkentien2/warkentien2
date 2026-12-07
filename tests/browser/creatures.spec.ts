@@ -90,3 +90,90 @@ test('home specimen controls pause and resume the embedded original artwork', as
     return bounds.right > 0 && bounds.left < window.innerWidth;
   })).toBe(true);
 });
+
+test('homepage tarantula visibly crawls before standing', { tag: '@spider-motion' }, async ({ page }, testInfo) => {
+  // Start still so navigation and iframe loading cannot consume the entrance.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const specimen = page.locator('[data-creature="tarantula"]');
+  await specimen.scrollIntoViewIfNeeded();
+  const frame = specimen.frameLocator('iframe');
+  const body = frame.locator('.x-body');
+  const angle = () => body.evaluate(element => {
+    const matrix = new DOMMatrix(getComputedStyle(element).transform);
+    return Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
+  });
+  const legs = () => frame.locator('.x-leg-parts').evaluateAll(parts => parts.map(part => getComputedStyle(part).transform).join('|'));
+
+  await test.step('show a moving low crawl before the standing transition', async () => {
+    await expect(body).toBeVisible();
+    // Observe inside the iframe before enabling motion. Measuring between
+    // separate automation commands would count their variable transport delays.
+    const observation = frame.locator('html').evaluate(html => new Promise<{
+      crawlMilliseconds: number;
+      initialTravel: number;
+      initialLegs: string;
+      crawl: { angle: number; travel: number; legs: string; visible: boolean };
+    }>((resolve, reject) => {
+      let start: number | undefined;
+      let transition: number | undefined;
+      let initialTravel = 0;
+      let initialLegs = '';
+      let crawl: { angle: number; travel: number; legs: string; visible: boolean } | undefined;
+      const deadline = performance.now() + 15000;
+      const legPose = () => Array.from(document.querySelectorAll('.x-leg-parts')).map(part => getComputedStyle(part).transform).join('|');
+      const travel = () => new DOMMatrix(getComputedStyle(document.querySelector('.tarantula')!).transform).m41;
+      const sample = () => {
+        const now = performance.now();
+        const element = document.querySelector('.x-body');
+        const matrix = element ? new DOMMatrix(getComputedStyle(element).transform) : null;
+        const angle = matrix ? Math.atan2(matrix.b, matrix.a) * 180 / Math.PI : -60;
+        if (start === undefined && html.getAttribute('data-creature-motion') === 'playing' && Math.abs(angle) < 0.05) {
+          start = now;
+          initialTravel = travel();
+          initialLegs = legPose();
+        }
+        if (start !== undefined) {
+          if (transition === undefined && angle < -1) transition = now - start;
+          if (!crawl && now - start >= 5000) {
+            const bounds = element!.getBoundingClientRect();
+            crawl = { angle, travel: travel(), legs: legPose(), visible: bounds.right > 0 && bounds.left < innerWidth && bounds.bottom > 0 && bounds.top < innerHeight };
+          }
+          if (crawl && transition !== undefined && angle < -50) {
+            resolve({ crawlMilliseconds: transition, initialTravel, initialLegs, crawl });
+            return;
+          }
+        }
+        if (now > deadline) { reject(new Error('The crawl did not progress into its standing pose')); return; }
+        requestAnimationFrame(sample);
+      };
+      requestAnimationFrame(sample);
+    }));
+    // Attach the rejection handler immediately while browser motion runs.
+    const observed = observation.then(result => ({ result }), error => ({ error }));
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(frame.locator('html')).toHaveAttribute('data-creature-motion', 'playing');
+    await expect.poll(angle).toBeCloseTo(0, 1);
+    if (process.env.PORTFOLIO_EVIDENCE_MODE === 'ux') {
+      await page.waitForTimeout(2000);
+      await testInfo.attach('Visible crawl before standing', { body: await page.screenshot(), contentType: 'image/png' });
+    }
+    const result = await observed;
+    if ('error' in result) throw result.error;
+    expect(result.result.crawlMilliseconds).toBeGreaterThanOrEqual(5000);
+    expect(result.result.crawl.angle).toBeCloseTo(0, 1);
+    expect(result.result.crawl.travel).toBeGreaterThan(result.result.initialTravel);
+    expect(result.result.crawl.legs).not.toBe(result.result.initialLegs);
+    expect(result.result.crawl.visible).toBe(true);
+  });
+
+  await test.step('continue into the original standing pose and pause it', async () => {
+    await expect.poll(angle, { timeout: 6000 }).toBeLessThan(-50);
+    await specimen.getByRole('button', { name: 'Pause tarantula animation' }).click();
+    await expect(frame.locator('html')).toHaveAttribute('data-creature-motion', 'paused');
+    const paused = await legs();
+    await page.waitForTimeout(250);
+    expect(await legs()).toBe(paused);
+    if (process.env.PORTFOLIO_EVIDENCE_MODE === 'ux') await testInfo.attach('Standing pose with animation paused', { body: await page.screenshot(), contentType: 'image/png' });
+  });
+});

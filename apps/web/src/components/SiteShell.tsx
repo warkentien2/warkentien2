@@ -5,6 +5,7 @@ import { home } from "../content/home";
 import { mailRequests } from "../content/contact";
 import { ArrowIcon } from "./ArrowIcon";
 import { PaletteSelect, PreferencesProvider } from "./Preferences";
+import { ResumeRequest } from "./ResumeRequest";
 
 export function SiteShell({
   locale,
@@ -43,7 +44,7 @@ export function SiteShell({
               {locale === "en" ? "PT" : "EN"}
             </Link>
           </nav>
-          <a className="header-resume" href={mailRequests.resume}>{labels.resume} <ArrowIcon /></a>
+          <ResumeRequest locale={locale} label={labels.resume} placement="header" />
         </div>
       </header>
       <main id="main" tabIndex={-1}>

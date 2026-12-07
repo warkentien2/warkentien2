@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import Tarantula from '../Tarantula';
+import SpecimenTarantula from './Tarantula';
 import Moth from '../Moth';
 import './specimen.scss';
 
 // A dedicated document preserves the original React 16 artwork and GSAP runtime.
-// Only a same-origin parent can control playback; it cannot inject content or URLs.
+// Only a same-origin parent can control playback and the three palette colors.
+// It cannot inject content, URLs, or arbitrary CSS declarations.
 export default function Specimen({ kind }) {
   const [motion, setMotion] = useState({ playing: false, progress: 1 });
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -23,6 +24,16 @@ export default function Specimen({ kind }) {
       const next = event.data;
       if (next?.type === 'portfolio-creature:hello' && next.kind === kind) {
         window.parent.postMessage({ type: 'portfolio-creature:ready', kind }, window.location.origin);
+        return;
+      }
+      if (next?.type === 'portfolio-creature:palette' && next.kind === kind && kind === 'tarantula') {
+        const colors = next.colors;
+        const tones = ['background', 'body', 'highlight'];
+        if (!colors || !tones.every((tone) => typeof colors[tone] === 'string' && CSS.supports('color', colors[tone]))) return;
+        tones.forEach((tone) => document.documentElement.style.setProperty(`--specimen-${tone}`, colors[tone]));
+        if (['light', 'dark', 'normal'].includes(next.colorScheme)) {
+          document.documentElement.style.colorScheme = next.colorScheme;
+        }
         return;
       }
       if (!next || next.type !== 'portfolio-creature:state' || next.kind !== kind || typeof next.playing !== 'boolean') return;
@@ -71,7 +82,7 @@ export default function Specimen({ kind }) {
   const progress = reducedMotion ? 1 : motion.progress;
   return (
     <main className={`specimen-canvas specimen-canvas--${kind}`} aria-label={`${kind === 'moth' ? 'Moth' : 'Tarantula'} built with HTML and CSS`}>
-      {kind === 'tarantula' ? <Tarantula key={canvasSize} isMobile={false} specimen /> : (
+      {kind === 'tarantula' ? <SpecimenTarantula key={`${canvasSize}-${reducedMotion}`} reducedMotion={reducedMotion} /> : (
         <Moth
           bottomAnchorSection={mothAnchor}
           windowSize={{ width: 1, height: 1 }}

@@ -6,6 +6,18 @@
   overflow: hidden;
 }
 
+.specimen[data-creature="tarantula"] {
+  --creature-background: var(--surface);
+  --creature-body: var(--ink);
+  --creature-highlight: var(--link);
+  color: var(--creature-body);
+  background: transparent;
+}
+
+.specimen[data-creature="moth"] {
+  color-scheme: dark;
+}
+
 .canvas {
   position: relative;
   width: 100%;
@@ -48,7 +60,7 @@
 }
 
 .control:hover {
-  background: rgb(255 255 255 / 10%);
+  background: color-mix(in srgb, currentColor 10%, transparent);
 }
 
 .control:focus-visible {
