@@ -177,3 +177,30 @@ test('homepage tarantula visibly crawls before standing', { tag: '@spider-motion
     if (process.env.PORTFOLIO_EVIDENCE_MODE === 'ux') await testInfo.attach('Standing pose with animation paused', { body: await page.screenshot(), contentType: 'image/png' });
   });
 });
+
+const safariDesktop = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15';
+const safariPhone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
+const chromePhone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/137.0.0.0 Mobile/15E148 Safari/604.1';
+
+test('production hides the tarantula only in Safari', async ({ browser, baseURL }) => {
+  for (const [userAgent, hidden] of [[safariDesktop, true], [safariPhone, true], [chromePhone, false]] as const) {
+    const context = await browser.newContext({ baseURL, userAgent });
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto('/');
+    const specimen = page.locator('.hero-specimen [data-creature="tarantula"]');
+    await expect(page.locator('.hero-specimen a')).toHaveAttribute('href', '/2019/');
+    if (hidden) await expect(specimen).toBeHidden();
+    else await expect(specimen).toBeVisible();
+    await expect(page.locator('[data-creature="moth"]')).toBeVisible();
+    await expect(page.locator('h1')).toBeVisible();
+    await page.goto('/2019/');
+    const archive = page.locator('.tarantula-wrapper').first();
+    await expect(archive).toBeAttached();
+    if (hidden) await expect(archive).toHaveCSS('display', 'none');
+    else await expect(archive).not.toHaveCSS('display', 'none');
+    expect(errors).toEqual([]);
+    await context.close();
+  }
+});
