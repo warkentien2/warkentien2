@@ -5,7 +5,7 @@ for (const locale of ['en', 'pt-BR']) {
     test(`${locale}/${section} loads directly, fits the viewport, and passes axe`, async ({ page }) => {
       const errors: string[] = [];
       page.on('pageerror', (error) => errors.push(error.message));
-      const response = await page.goto(`/2026/${locale}/${section}`);
+      const response = await page.goto(`/${locale}/${section}`);
       expect(response?.status()).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -16,19 +16,20 @@ for (const locale of ['en', 'pt-BR']) {
   }
 }
 test('keyboard skip link moves focus to content and locale navigation works', { tag: '@journey' }, async ({ page }) => {
-  await page.goto('/2026/en/');
+  await page.goto('/en/');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeFocused();
   await page.getByRole('link', { name: 'Português', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Engenharia');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
 test('legacy React page renders its lazy creature and assets', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/2019/');
+  await expect(page.locator('.archive-banner')).toContainText('2019 portfolio');
   await expect(page.locator('h1')).toContainText('Philip');
   await expect(page.locator('.tarantula').first()).toBeAttached();
   expect(await page.locator('img').first().evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
@@ -43,57 +44,48 @@ test('original projects path loads styles and all 27 banners remain available', 
   expect((await request.get('/projects/styles.css')).status()).toBe(200);
 });
 test('missing URLs return 404', async ({ page }) => {
-  for (const url of ['/missing-page/', '/2026/missing-page/', '/en/']) {
+  for (const url of ['/missing-page/', '/2026/missing-page/', '/unknown-locale/']) {
     expect((await page.goto(url))?.status()).toBe(404);
   }
 });
 
-test('language chooser is accessible and content works without JavaScript', async ({ browser }) => {
+test('English homepage and detail navigation work without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await page.goto('/2026/');
-  const portuguesePrompt = page.getByRole('heading', { level: 1 }).getByText('Escolha seu idioma', { exact: true });
-  expect(await portuguesePrompt.evaluate((element) => element.closest('[lang]')?.getAttribute('lang'))).toBe('pt-BR');
-  await expect(page.getByRole('link', { name: 'English', exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'English', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('UI engineering');
-  await page.getByRole('navigation', { name: 'Home', exact: true }).getByRole('link', { name: 'About', exact: true }).click();
-  await expect(page).toHaveURL(/\/2026\/en\/about\//);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('About');
-  await context.close();
+  try {
+    const page = await context.newPage();
+    await page.goto(`${baseURL}/`);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByText('Choose your language', { exact: true })).toHaveCount(0);
+    await page.getByRole('navigation', { name: 'Home', exact: true }).getByRole('link', { name: 'Career overview', exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/about\//);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('About');
+  } finally { await context.close(); }
 });
-test('language chooser passes axe', async ({ page }) => {
-  await page.goto('/2026/');
+
+test('root homepage passes axe', async ({ page }) => {
+  await page.goto('/');
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
 });
 
-test('modern links and assets stay under /2026 and footer returns to original URLs', { tag: '@journey' }, async ({ page, baseURL }, testInfo) => {
+test('modern deep links refresh and the archive remains separate', { tag: '@journey' }, async ({ page, baseURL }) => {
   const badResponses: string[] = [];
-  page.on('response', (response) => {
+  page.on('response', response => {
     if (response.url().startsWith(`${baseURL}/`) && response.status() >= 400) badResponses.push(response.url());
   });
-  await test.step('Open and refresh the localized work page', async () => {
-    await page.goto('/2026/en/work/');
-    await page.reload();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Work');
-  });
+  await page.goto('/en/work/');
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Work');
   await page.getByRole('link', { name: 'Português', exact: true }).click();
-  await expect(page).toHaveURL(/\/2026\/pt-BR\//);
+  await expect(page).toHaveURL(/\/pt-BR\//);
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  if (process.env.PORTFOLIO_EVIDENCE_MODE === 'ux') {
-    await testInfo.attach('Portuguese home after switching locale', { body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
-  }
-  await expect(page.locator('footer a').nth(0)).toHaveAttribute('href', '/');
-  await expect(page.locator('footer a').nth(1)).toHaveAttribute('href', '/projects/');
-  await page.locator('footer a').nth(1).click();
-  await expect(page).toHaveURL(/\/projects\//);
-  await expect(page.locator('h1')).toContainText('Philip');
-  if (process.env.PORTFOLIO_EVIDENCE_MODE === 'ux') {
-    await testInfo.attach('Original projects reached from the footer', { body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
-  }
-  await page.goto('/2026/en/');
-  await page.getByRole('link', { name: '2019 portfolio', exact: true }).click();
-  await expect(page).toHaveURL(`${baseURL}/`);
+  await expect(page.locator('a[href="/projects/"], a[href="https://warkentien2.com/projects/"]')).toHaveCount(0);
+  await page.goto('/2019/');
+  await expect(page.locator('.archive-banner')).toContainText('2019 portfolio');
   await expect(page.locator('.tarantula').first()).toBeAttached();
+  await expect(page.locator('footer')).toContainText('© Copyright 2019');
+  await page.locator('.archive-banner a').click();
+  await expect(page).toHaveURL(`${baseURL}/`);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   expect(badResponses).toEqual([]);
 });

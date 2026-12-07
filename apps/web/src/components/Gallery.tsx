@@ -15,8 +15,11 @@ import {
 } from "../content/portfolio";
 import type { Locale } from "../content/site";
 import { ui } from "../content/interface";
-import { Artwork, RaceArtwork } from "./Artwork";
-import { CaseStudy, CreativeLinks } from "./CaseStudy";
+import { imageAssets } from "../content/assets";
+import { Artwork } from "./Artwork";
+import { CaseStudy } from "./CaseStudy";
+import { Workbench } from "./Workbench";
+import { ArrowIcon } from "./ArrowIcon";
 
 function destination(tile: TileDefinition, locale: Locale) {
   return tile.caseStudy
@@ -117,9 +120,6 @@ export function Gallery({ locale }: { locale: Locale }) {
               {tile.image && (
                 <Artwork name={tile.image} locale={locale} caption={false} />
               )}
-              {tile.variant === "interactive" && (
-                <RaceArtwork locale={locale} />
-              )}
               <div className="tile-copy">
                 <h2>
                   <Link
@@ -132,15 +132,20 @@ export function Gallery({ locale }: { locale: Locale }) {
                 </h2>
                 <p>{content.description}</p>
               </div>
+              {content.actions && (
+                <div className="tile-actions">
+                  {content.actions.map((action) => (
+                    <a key={action.href} href={action.href}>{action.label} <ArrowIcon /></a>
+                  ))}
+                </div>
+              )}
               <div className="tile-footer">
                 <span>
                   {tile.image
-                    ? locale === "en"
-                      ? "Conceptual artwork"
-                      : "Arte conceitual"
+                    ? imageAssets[tile.image].kind === "work" ? t.originalWork : t.conceptual
                     : content.label}
                 </span>
-                <span aria-hidden="true">↗</span>
+                <span>{t.open} <ArrowIcon /></span>
               </div>
             </article>
           );
@@ -170,7 +175,7 @@ export function Gallery({ locale }: { locale: Locale }) {
               </button>
             </div>
             <div className="dialog-content">
-              {selected.caseStudy ? (
+              {selected.caseStudy && selected.category !== "visual" ? (
                 <>
                   <CaseStudy
                     slug={selected.caseStudy}
@@ -181,7 +186,7 @@ export function Gallery({ locale }: { locale: Locale }) {
                     className="action-button"
                     href={destination(selected, locale)}
                   >
-                    {t.fullCase} ↗
+                    {t.fullCase} <ArrowIcon />
                   </Link>
                 </>
               ) : (
@@ -191,17 +196,24 @@ export function Gallery({ locale }: { locale: Locale }) {
                   </p>
                   <h2>{tileCopy[locale][selected.id].title}</h2>
                   <p>{tileCopy[locale][selected.id].detail}</p>
-                  {selected.image && (
+                  {selected.image && selected.id !== "architecture" && (
                     <Artwork name={selected.image} locale={locale} />
                   )}
-                  {selected.id === "exploration" && (
-                    <CreativeLinks locale={locale} />
+                  {selected.id === "architecture" && (
+                    <Workbench locale={locale} sectionId="expanded-workbench" />
+                  )}
+                  {tileCopy[locale][selected.id].actions && (
+                    <div className="exhibit-actions">
+                      {tileCopy[locale][selected.id].actions?.map((action) => (
+                        <a className="action-button solid" key={action.href} href={action.href}>{action.label} <ArrowIcon /></a>
+                      ))}
+                    </div>
                   )}
                   <Link
                     className="text-link"
-                    href={`/${locale}/about/#${selected.id}`}
+                    href={destination(selected, locale)}
                   >
-                    {t.career} ↗
+                    {selected.caseStudy ? t.fullCase : t.career} <ArrowIcon />
                   </Link>
                 </article>
               )}

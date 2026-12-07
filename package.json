@@ -10,14 +10,16 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "dev": "npm run dev -w @portfolio/web",
+    "dev": "node scripts/dev/start.mjs --portfolio",
+    "dev:web": "npm run dev -w @portfolio/web",
     "dev:legacy": "npm run dev -w @portfolio/legacy",
     "build": "npm run build -w @portfolio/web && npm run build -w @portfolio/legacy && node scripts/assemble.mjs",
     "typecheck": "npm run typecheck -w @portfolio/web",
     "test": "node --test tests/*.test.mjs",
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm run build && npm test && npm run test:e2e && npm run test:resume && npm run test:dev",
-    "preview": "node scripts/preview.mjs",
+    "preview": "npm run build && npm run preview:built",
+    "preview:built": "node scripts/preview.mjs",
     "deploy": "npm run deploy:production",
     "deploy:production": "gh workflow run deploy.yml --repo warkentien2/warkentien2 --ref master",
     "deploy:status": "gh run list --repo warkentien2/warkentien2 --workflow deploy.yml --branch master --limit 5",
@@ -26,12 +28,14 @@
     "resume": "node resume-workspace/server.mjs",
     "test:resume": "node tests/resume-browser.mjs && node tests/resume-import.mjs",
     "start": "node scripts/dev/start.mjs",
-    "test:dev": "node tests/dev-workspace.mjs"
+    "test:dev": "node tests/dev-workspace.mjs && node tests/dev-workspace.mjs --portfolio"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
     "@axe-core/playwright": "^4.14.0",
-    "serve": "^14.2.6"
+    "@playwright/test": "^1.64.1",
+    "compression": "^1.8.2",
+    "serve": "^14.2.6",
+    "serve-handler": "6.1.7"
   },
   "overrides": {
     "compression": "^1.8.2"

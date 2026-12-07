@@ -5,6 +5,7 @@ import Moth from './components/Moth'
 import ReviewSlider from './components/ReviewSlider'
 import { TweenMax, Power2 } from 'gsap'
 import tools from './tools'
+import './styles/archive.css'
 let Tarantula = React.lazy(() => import("./components/Tarantula"))
 
 function App() {
@@ -30,6 +31,10 @@ function App() {
 
   return (
     <div ref={app} className="App">
+      <aside className="archive-banner" aria-label="Portfolio archive">
+        <strong>2019 portfolio</strong>
+        <a href="/">Visit the current portfolio <span aria-hidden="true">↗</span></a>
+      </aside>
       <header className="main-header">
         <nav className="navbar">
           <li><a className="navigation" href="#home" onClick={navigationHandler}><i class="fas fa-home"></i></a></li>
@@ -91,7 +96,7 @@ function App() {
               It is common knowledge amongst designers that developers will ruin your dreams:
             </p>
             <figure className="art-direction">
-              <img className="responsive-image" src="./awwwards.png" alt="Design versus Development" />
+              <img className="responsive-image" src="/awwwards.png" alt="Design versus Development" />
               <figcaption>Awwwards Conference. <a className="highlight" href="https://www.youtube.com/watch?v=bEg5ySTUGxE"
                 target="_blank"
                 rel="noopener noreferrer"

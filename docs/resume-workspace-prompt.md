@@ -4,7 +4,7 @@ Build the smallest useful end-to-end version of a single-user résumé editor an
 
 ## Context and access
 
-This public repository assembles a legacy site at the root and a Next.js static export under `/2026/`. GitHub Pages serves the assembled `dist/`. For v1 provide a single npm command that opens or serves the workspace at a loopback URL ending in `/resume`. Keep the private app and data out of the public artifact, sitemap, menus, client bundles, and service worker caches. Keep the existing public site and manual deployment flow intact. If a hosted version is requested later, it needs authenticated server-side reads, edits, and downloads through a suitable host. A password field in a static page cannot protect its files.
+This public repository assembles a Next.js static export at the root and a legacy archive at `/2019/`, with preserved `/projects/` assets. GitHub Pages serves the assembled `dist/`. For v1 provide a single npm command that opens or serves the workspace at a loopback URL ending in `/resume`. Keep the private app and data out of the public artifact, sitemap, menus, client bundles, and service worker caches. Keep the existing public site and manual deployment flow intact. If a hosted version is requested later, it needs authenticated server-side reads, edits, and downloads through a suitable host. A password field in a static page cannot protect its files.
 
 Extract the owner's private context bundle at the repository root or accept its files directly from the task attachments. Paths are relative to the repo root:
 

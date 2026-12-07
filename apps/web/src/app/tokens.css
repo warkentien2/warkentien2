@@ -1,20 +1,20 @@
 @font-face {
   font-family: Syne;
-  src: url("/2026/fonts/syne.woff2") format("woff2");
+  src: url("/fonts/syne.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
 }
 @font-face {
   font-family: "Hanken Grotesk";
-  src: url("/2026/fonts/hanken-grotesk.woff2") format("woff2");
+  src: url("/fonts/hanken-grotesk.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 900;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("/2026/fonts/jetbrains-mono.woff2") format("woff2");
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;

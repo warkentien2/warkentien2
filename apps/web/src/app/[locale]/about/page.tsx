@@ -44,7 +44,7 @@ export default async function Page({
           {career[locale].map((item, index) => (
             <li key={item.company}>
               <span className="technical">0{index + 1}</span>
-              <h3>{item.company}</h3>
+              <div><h3>{item.company}</h3><span className="career-role">{item.role}</span><span className="career-period">{item.period}</span></div>
               <p>{item.description}</p>
             </li>
           ))}

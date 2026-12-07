@@ -6,6 +6,13 @@ test("capture requested UI state", async ({ page }, testInfo) => {
   expect(response?.status()).toBe(200);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
+  // New homepage studies render in the preserved legacy runtime. Wait for the
+  // requested reduced-motion pose, including the lazy lower-page specimen.
+  for (const frame of await page.locator('[data-creature] iframe').all()) {
+    await frame.scrollIntoViewIfNeeded();
+    await expect(frame.contentFrame().locator('.specimen-canvas')).toBeVisible();
+    await expect(frame.contentFrame().locator('html')).toHaveAttribute('data-creature-motion', 'paused');
+  }
   // A full-page screenshot does not itself trigger every below-fold lazy image.
   // Scroll real visible images into view, then restore the requested top state.
   for (const image of await page.locator('img[loading="lazy"]:visible').all()) {

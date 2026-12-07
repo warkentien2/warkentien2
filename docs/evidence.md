@@ -1,6 +1,6 @@
 # Review evidence with the existing Playwright stack
 
-Use Node 22.13+, `npm ci`, `npx playwright install chromium`, and a current **`npm run build`**. Evidence commands start the existing static preview themselves and fail if its port is occupied, unless `PORTFOLIO_REUSE_SERVER=1` is deliberately set for a verified server from the same checkout. Set `PORTFOLIO_PORT` for concurrent worktrees. No second browser framework or production server is introduced.
+Use Node 22.13+, `npm ci`, `npx playwright install chromium`, and a current **`npm run build`**. Evidence commands start the existing static preview with `preview:built` themselves and fail if its port is occupied, unless `PORTFOLIO_REUSE_SERVER=1` is deliberately set for a verified server from the same checkout. Set `PORTFOLIO_PORT` for concurrent worktrees. The interactive `npm run preview` command rebuilds before serving; automated evidence intentionally inspects the already-built artifact. No second browser framework or production server is introduced.
 
 ## Static UI: same route/state, before and after
 
@@ -8,14 +8,14 @@ Before editing application UI, build and capture the baseline:
 
 ```sh
 npm run build
-npm run evidence:ui -- --name hero-layout --phase before --route /2026/en/
+npm run evidence:ui -- --name hero-layout --phase before --route /
 ```
 
 After implementing and rebuilding:
 
 ```sh
 npm run build
-npm run evidence:ui -- --name hero-layout --phase after --route /2026/en/
+npm run evidence:ui -- --name hero-layout --phase after --route /
 ```
 
 Both commands use the existing desktop (1440 × 900) and mobile (375 × 812) projects. Use `--project desktop` or `--project mobile` on both sides to select one. Protocol-relative and external routes are rejected against the configured preview origin. Their route and selected viewports must match; an AFTER run cannot silently invent BEFORE or trust a manifest without every selected project’s nonempty screenshot file. Capture labels are lowercase slugs. Existing run directories are never overwritten: use a new name for a retry/comparison.
@@ -42,7 +42,7 @@ Outputs go to `artifacts/evidence/<name>/ux/`. The top-level HTML report links e
 
 ## CI and PR delivery
 
-The existing Validate workflow runs `npm run check`, then `npm run evidence:ux -- --name ci-navigation`. It uploads the existing `playwright-report` artifact on success/failure, now containing `playwright-report/`, `test-results/`, and `artifacts/evidence/`. Download/extract the artifact from the workflow run to inspect `artifacts/evidence/ci-navigation/index.html` and all media. Retention is 14 days. Normal E2E still uses its standard HTML report/failure traces; successful video/trace collection is opt-in to evidence mode.
+The existing Validate workflow runs `npm run check`, then `npm run evidence:ux -- --name ci-navigation`. It also records the spider's crawl, palette changes and résumé contact choices as `ci-final-polish`, selecting the `@spider-motion`, `@spider-palette` and `@resume-contact` stories. It uploads the existing `playwright-report` artifact on success/failure, containing `playwright-report/`, `test-results/`, and `artifacts/evidence/`. Download/extract the artifact from the workflow run to inspect each evidence directory's `index.html` and media. Retention is 14 days. Normal E2E still uses its standard HTML report/failure traces; successful video/trace collection is opt-in to evidence mode.
 
 The shared utility is maintained separately from this repository. Add its directory to `PATH` (for example, `export PATH="$HOME/Documents/projects/pr-evidence:$PATH"`) or invoke its `pr-evidence` executable by path; see its `README.md` for prerequisites and setup. If the utility is not present in your environment, use the fallback below.
 
