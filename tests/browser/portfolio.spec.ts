@@ -65,6 +65,33 @@ test("six selected work cards show actual projects, filter, and expand by keyboa
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Keep charts and numbers together.");
 });
 
+test("workbench starts in After hours and keeps a chosen palette", async ({ page, browser, baseURL }) => {
+  // With JavaScript disabled this verifies the actual initial exported HTML and CSS,
+  // before hydration or the effect that restores a saved preference.
+  const initial = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  const unhydrated = await initial.newPage();
+  await unhydrated.goto("/en/workbench/");
+  await expect(unhydrated.locator(".portfolio-app")).toHaveAttribute("data-palette", "night");
+  const initialWorkbench = unhydrated.locator("#workbench");
+  await expect(initialWorkbench.getByLabel("Color palette")).toHaveValue("night");
+  await expect(initialWorkbench.locator("pre")).toContainText('[data-palette="night"]');
+  await expect(initialWorkbench.locator(".workbench-grid")).toHaveCSS("background-color", "rgb(36, 36, 48)");
+  await initial.close();
+
+  await page.goto("/");
+  await page.getByRole("link", { name: "Help the next engineer.", exact: true }).click();
+  const workbench = page.locator("#expanded-workbench");
+  await expect(workbench.getByLabel("Color palette")).toHaveValue("night");
+  await expect(workbench.locator("pre")).toContainText('[data-palette="night"]');
+  await workbench.getByLabel("Color palette").selectOption("paper");
+  await expect(page.locator(".portfolio-app")).toHaveAttribute("data-palette", "paper");
+  await expect(workbench.locator("pre")).toContainText('[data-palette="paper"]');
+  await page.reload();
+  await expect(page.locator(".portfolio-app")).toHaveAttribute("data-palette", "paper");
+  await page.getByRole("link", { name: "Help the next engineer.", exact: true }).click();
+  await expect(page.locator("#expanded-workbench").getByLabel("Color palette")).toHaveValue("paper");
+});
+
 test("palettes preserve card layouts and workbench controls update real components", { tag: "@journey" }, async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "reduce" }); await page.goto("/");
   await page.evaluate(() => document.fonts.ready);

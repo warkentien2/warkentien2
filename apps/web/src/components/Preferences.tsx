@@ -4,16 +4,18 @@ import { isPalette, palettes, type Palette } from "../content/portfolio";
 import { ui } from "../content/interface";
 import type { Locale } from "../content/site";
 
+const defaultPalette: Palette = "night";
+
 const Preferences = createContext<{
   palette: Palette;
   setPalette: (palette: Palette) => void;
-}>({ palette: "swiss", setPalette: () => {} });
+}>({ palette: defaultPalette, setPalette: () => {} });
 export function PreferencesProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [palette, updatePalette] = useState<Palette>("swiss");
+  const [palette, updatePalette] = useState<Palette>(defaultPalette);
   useEffect(() => {
     try {
       const saved = localStorage.getItem("portfolio-palette");
