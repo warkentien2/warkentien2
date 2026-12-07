@@ -7,7 +7,7 @@ export function localizedMetadata(
   description?: string,
 ): Metadata {
   const url = (language: Locale) =>
-    `https://warkentien2.com/2026/${language}/${route}`;
+    `https://warkentien2.com/${language === "en" && !route ? "" : `${language}/${route}`}`;
   return {
     title,
     description,

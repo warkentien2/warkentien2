@@ -4,17 +4,19 @@ import { cases } from "../content/cases";
 import { experimentLinks, type CaseSlug } from "../content/portfolio";
 import { ui } from "../content/interface";
 import { Artwork, RaceArtwork } from "./Artwork";
-import { GaugeDemo } from "./GaugeDemo";
+import { ChartDemo } from "./ChartDemo";
+import { chartCopy } from "../content/chart-demo";
 import { Workbench } from "./Workbench";
+import { ArrowIcon } from "./ArrowIcon";
 
 export function CreativeLinks({ locale }: { locale: Locale }) {
   return (
     <div className="experiment-links">
-      <a href={experimentLinks.racer}>Desert Racer ↗</a>
-      <a href={experimentLinks.geckos}>Curious Geckos ↗</a>
-      <a href="/">{ui[locale].tarantula} ↗</a>
-      <a href="/projects/">{ui[locale].archive} ↗</a>
-      <a href={experimentLinks.articles}>{ui[locale].readArticles} ↗</a>
+      <a href={experimentLinks.racer}>Desert Racer <ArrowIcon /></a>
+      <a href={experimentLinks.geckos}>Curious Geckos <ArrowIcon /></a>
+      <a href="/2019/">{ui[locale].tarantula} <ArrowIcon /></a>
+      <a href="mailto:philip@warkentien2.com?subject=Private%20animation%20walkthrough">{chartCopy[locale].walkthrough} <ArrowIcon /></a>
+      <a href={experimentLinks.articles}>{ui[locale].readArticles} <ArrowIcon /></a>
     </div>
   );
 }
@@ -58,7 +60,7 @@ export function CaseStudy({
           <p>{section.text}</p>
         </section>
       ))}
-      {slug === "data-visualization" && <GaugeDemo locale={locale} />}
+      {slug === "data-visualization" && <ChartDemo locale={locale} />}
       {slug === "design-systems" && <Workbench locale={locale} sectionId="case-workbench" />}
       {slug === "creative-engineering" && (
         <>

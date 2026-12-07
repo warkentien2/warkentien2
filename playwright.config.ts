@@ -16,6 +16,9 @@ export default defineConfig({
   ] : [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL,
+    ...(process.env.PORTFOLIO_CHROMIUM_EXECUTABLE ? {
+      launchOptions: { executablePath: process.env.PORTFOLIO_CHROMIUM_EXECUTABLE, args: ['--no-sandbox', '--disable-dev-shm-usage'] },
+    } : {}),
     trace: evidenceDir ? 'on' : 'retain-on-failure',
     video: process.env.PORTFOLIO_EVIDENCE_MODE === 'ux' ? 'on' : 'off',
     screenshot: 'only-on-failure',

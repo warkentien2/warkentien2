@@ -1,6 +1,7 @@
 import type { Locale } from "./site";
 import type { CaseSlug } from "./portfolio";
 import type { ImageId } from "./assets";
+
 export const caseSlugs: CaseSlug[] = [
   "design-systems",
   "frontend-performance",
@@ -21,248 +22,238 @@ export interface CaseStudyContent {
 export const cases: Record<Locale, Record<CaseSlug, CaseStudyContent>> = {
   en: {
     "design-systems": {
-      title: "Systems That Scale",
-      organization: "Pipefy / Design Systems",
+      title: "A new system. A running product.",
+      organization: "Pipefy · Pipestyle 2.0 · 2020–2021",
       image: "systems",
-      summary:
-        "Modernizing an established SaaS Design System while a product finds a new visual identity.",
+      summary: "A rebrand becomes useful when product teams can adopt it. I led Pipestyle 2.0 implementation and designed a migration that let teams keep shipping.",
       metrics: [
-        {
-          value: "80%",
-          label: "Reported reduction in custom component implementations",
-        },
-        {
-          value: "45 days",
-          label: "Initial rebrand prototype presented within this period",
-        },
+        { value: "5+", label: "Frontend squads adopting the system" },
+        { value: "45 days", label: "Working React rebrand prototype" },
       ],
       sections: [
         {
-          title: "A rebrand, and a foundation",
-          text: "At Pipefy, I helped lead Design System engineering and modernization during an established SaaS product rebrand. The work connected a changing visual identity to the reusable components behind the product.",
+          title: "Make the design tangible",
+          text: "As the sole engineer hired directly by Design, I partnered with the Design Director on typography, tokens, spacing, motion and responsive behavior. A working React prototype in 45 days let us try the navigation, card layouts and home-to-board transition together. Implementation and rollout followed that prototype.",
         },
         {
-          title: "APIs that support reuse",
-          text: "The contribution included modernizing component APIs and reuse. Pipefy reported an 80% reduction in custom component implementations during this modernization.",
+          title: "Migrate one feature at a time",
+          text: "I scoped legacy styles under a wrapper: around complete old pages, or smaller sections where old and new components shared a page. This kept styles from bleeding between generations while squads adopted the new system and continued delivering features. I also moved presentation logic from Rails to React.",
         },
         {
-          title: "Make the idea tangible",
-          text: "An initial rebrand prototype was presented within 45 days. A concrete interface gives design and engineering something shared to examine and refine.",
+          title: "Consolidate real usage patterns",
+          text: "The system audit included about 78 dropdown implementations. I identified roughly 20 API usage patterns and consolidated them into four variants. The aim was to make the intended implementation easier to find and use.",
         },
         {
-          title: "Explore the principles",
-          text: "The workbench below is an original public demonstration of theme, density, and component-state choices.",
+          title: "Help other engineers adopt it",
+          text: "Live Storybook examples included copyable code, edge cases and layout variations. I onboarded developers, paired on pull requests and worked through bugs with the Design Director using feedback from QA, designers and users.",
+        },
+        {
+          title: "Explore a public specimen",
+          text: "The workbench below is an independent demonstration of theme, density and component states. It uses original portfolio components to make those choices inspectable.",
         },
       ],
     },
     "frontend-performance": {
-      title: "0.8s Faster",
-      organization: "Anywhere Real Estate / Frontend Performance",
+      title: "The right image for the screen.",
+      organization: "Anywhere Real Estate / Compass · 2025–2026",
       image: "performance",
-      summary:
-        "Frontend performance work that connects loading behavior, image payloads, and a more reliable interface.",
+      summary: "Responsive image tooling and shared React components for ERA, Better Homes and Gardens Real Estate, and Century 21.",
       metrics: [
-        { value: "≈ 0.8s", label: "LCP reduction" },
-        {
-          value: "124 MB → ≈ 1 MB",
-          label: "One image-payload optimization example",
-        },
+        { value: "124 MB → 1 MB", label: "Image downloads in one listing-gallery benchmark" },
+        { value: "0.8s", label: "LCP improvement in a separate homepage measurement" },
       ],
       sections: [
         {
-          title: "Loading is part of the experience",
-          text: "At Anywhere Real Estate, frontend performance improvements included an approximately 0.8-second LCP reduction and improvements to FCP and CLS.",
+          title: "Measure the space the image will occupy",
+          text: "I built a Node.js, Puppeteer and Sharp pipeline that measured rendered image spaces across brands, breakpoints and screen densities, then generated manageable responsive variants. Native picture and srcset let the browser select an asset without runtime JavaScript measurements.",
         },
         {
-          title: "Pay attention to the images",
-          text: "In one image-payload optimization example at Anywhere, 124 MB was reduced to approximately 1 MB.",
+          title: "Connect the UI to the image service",
+          text: "I defined the frontend sizing behavior and built the shared React component requesting appropriate dimensions and quality from a Lambda-backed CDN. Dynamic image files were four times smaller on desktop and sixteen times smaller on mobile in the measured comparisons.",
         },
         {
-          title: "Reliability beyond a single metric",
-          text: "The work also included frontend reliability, SEO, and image optimization tooling. These areas shape whether an interface is dependable and discoverable as well as fast.",
+          title: "Load the gallery when it is needed",
+          text: "Deferring gallery downloads until navigation and reusing preview images contributed to one listing-gallery benchmark dropping from 124 MB to 1 MB. This is a scoped comparison, separate from the homepage LCP result.",
         },
         {
-          title: "Keep the evidence honest",
-          text: "The conceptual illustration introduces the topic. The reported LCP improvement and image-payload example come from my work at Anywhere Real Estate.",
+          title: "Preserve what makes the image useful",
+          text: "Hero crops kept subjects and brand signage visible within asymmetric layouts. Reserved space and failure fallbacks helped the surrounding interface stay dependable. Visual quality and loading behavior were decisions within the same component.",
         },
       ],
     },
     "data-visualization": {
-      title: "Data, Beautifully Engineered",
-      organization: "Anywhere Real Estate / SVG & Data Visualization",
+      title: "Keep charts and numbers together.",
+      organization: "Apple · Sales360 · 2024–2025",
       image: "visualization",
-      summary:
-        "Custom SVG gauges and lightweight charting components that give data a clear visual form.",
+      summary: "A reusable React/SVG charting library, with interaction details that keep the chart understandable as data and layouts change.",
       metrics: [
-        { value: "SVG", label: "Custom gauges" },
-        { value: "UI", label: "Lightweight charting components" },
+        { value: "4 projects", label: "Sales360 projects using the library" },
+        { value: "2 teams", label: "Additional engineering teams using the library" },
+        { value: "20+", label: "Working chart configurations documented in Storybook" },
       ],
       sections: [
         {
-          title: "The interface is the explanation",
-          text: "At Anywhere, I built custom SVG gauges and lightweight charting components. The goal of this craft is to make data legible through shape, hierarchy, and interaction.",
+          title: "Keep each number with its bar",
+          text: "Charts and the sales tables beneath them needed to stay aligned through scrolling, filtering and resizing. I used shared native scrolling for adjacent views and a bidirectional synchronization hook when charts and tables lived in separate cards.",
         },
         {
-          title: "A small, inspectable demonstration",
-          text: "Move the control below to change an SVG gauge and chart. This original demonstration uses local illustrative values, accessible text, and ordinary React.",
+          title: "Separate calculations from rendering",
+          text: "D3 handled calculations and React rendered the SVG. Separating dataset shape, options and rendering let engineers combine bars with year-over-year lines through a shared API, including negative values and gaps in incomplete series.",
         },
         {
-          title: "Motion with a purpose",
-          text: "The demonstration animates the transition between values and respects reduced-motion preferences. The numeric value and table remain readable without relying on color or motion.",
+          title: "Make the next chart easier to build",
+          text: "Four Sales360 projects and two additional engineering teams used the library. I published more than 20 working Storybook configurations and helped establish component API and documentation standards, including React wrappers for Bricks Web Components.",
+        },
+        {
+          title: "Try an independent demonstration",
+          text: "The public diagram and interactive specimen use sample data and original portfolio code. They illustrate the interaction principles behind the work, with readable values alongside the visual representation.",
         },
       ],
     },
     "creative-engineering": {
-      title: "Impossible? Challenge Accepted",
-      organization: "Personal Experiments / Creative Engineering",
-      image: "tarantula",
-      summary:
-        "Small experiments that ask a useful question: what else can the browser do?",
+      title: "What else can the browser do?",
+      organization: "Independent work · HTML, CSS and motion",
+      image: "racer",
+      summary: "Playable experiments, technical articles and original artwork make room for curiosity alongside product engineering.",
       metrics: [
-        { value: "CSS", label: "Desert Racer & Curious Geckos" },
-        { value: "2024", label: "Desert Racer featured at CSS Day" },
+        { value: "HTML + CSS", label: "Desert Racer and Curious Geckos" },
+        { value: "CSS Day 2024", label: "Desert Racer showcased by Carmen Ansio" },
       ],
       sections: [
         {
           title: "Desert Racer",
-          text: "A CSS-only interaction experiment exploring swipe input and collision detection, featured at CSS Day 2024. The playable experience and technical articles show the experiment and its reasoning.",
+          text: "A swipe-aware racing game built with HTML and CSS. Its input and collision experiments were showcased by Carmen Ansio at CSS Day 2024. The playable experience and article explain how it works.",
         },
         {
           title: "Curious Geckos",
-          text: "A CSS-only position-awareness experiment. A playful interaction becomes a way to investigate what selectors and CSS state can express without JavaScript.",
+          text: "Three geckos follow a fly in a position-aware mini-game built entirely with HTML and CSS. The article documents the investigation and techniques behind the interaction.",
         },
         {
-          title: "A creature made of interfaces",
-          text: "The original portfolio’s animated tarantula is built with HTML, CSS, and GSAP. Personal work also includes an interactive crossword, motion experiments, technical articles, and digital artwork.",
+          title: "Creatures made of web interfaces",
+          text: "The tarantula and moth come from my original portfolio. HTML, CSS and GSAP turn shapes into moving creatures. They carry forward the same interest in visual problem solving that I bring to product interfaces.",
         },
         {
           title: "Creative work, together",
-          text: "At ArcTouch / Grey, my work included creative engineering and animation for major agency clients, and leading a studio team of 14 people. The public archive preserves a selection of that animation work.",
+          text: "At Grey’s ArcTouch studio, I led three developers, a designer and a QA engineer, and coached animation across the studio. My time there, July 2016–December 2018, included a two-month production handover in New York. The animation archive preserves that earlier work.",
         },
       ],
     },
   },
   "pt-BR": {
     "design-systems": {
-      title: "Sistemas que Crescem",
-      organization: "Pipefy / Design Systems",
+      title: "Um novo sistema. O produto em movimento.",
+      organization: "Pipefy · Pipestyle 2.0 · 2020–2021",
       image: "systems",
-      summary:
-        "Modernizar um Design System de SaaS estabelecido enquanto o produto encontra uma nova identidade visual.",
+      summary: "Um rebranding ganha valor quando as equipes conseguem adotá-lo. Liderei a implementação do Pipestyle 2.0 e uma migração que permitiu continuar entregando.",
       metrics: [
-        {
-          value: "80%",
-          label:
-            "Redução reportada nas implementações de componentes personalizados",
-        },
-        {
-          value: "45 dias",
-          label:
-            "Protótipo inicial do rebranding apresentado dentro desse período",
-        },
+        { value: "5+", label: "Squads frontend adotando o sistema" },
+        { value: "45 dias", label: "Protótipo funcional do rebranding em React" },
       ],
       sections: [
         {
-          title: "Um rebranding e uma base",
-          text: "Na Pipefy, ajudei a liderar a engenharia e modernização do Design System durante o rebranding de um produto SaaS estabelecido. O trabalho conectou a nova identidade visual aos componentes reutilizáveis do produto.",
+          title: "Tornar o design tangível",
+          text: "Como único engenheiro contratado diretamente por Design, trabalhei com o diretor de Design em tipografia, tokens, espaçamento, movimento e comportamento responsivo. Um protótipo React funcional em 45 dias permitiu experimentar navegação, cards e a transição da página inicial para o quadro. A implementação e a adoção vieram depois do protótipo.",
         },
         {
-          title: "APIs que apoiam a reutilização",
-          text: "A contribuição incluiu modernização de APIs de componentes e reutilização. A Pipefy reportou redução de 80% nas implementações de componentes personalizados durante essa modernização.",
+          title: "Migrar uma funcionalidade por vez",
+          text: "Isolei os estilos legados em um wrapper, envolvendo páginas antigas completas ou trechos menores em páginas com componentes antigos e novos. Assim, os estilos não interferiam entre gerações enquanto os squads adotavam o sistema e entregavam funcionalidades. Também migrei lógica de apresentação de Rails para React.",
         },
         {
-          title: "Tornar a ideia tangível",
-          text: "Um protótipo inicial do rebranding foi apresentado em até 45 dias. Uma interface concreta oferece a design e engenharia algo compartilhado para avaliar e refinar.",
+          title: "Consolidar padrões reais de uso",
+          text: "A auditoria incluiu cerca de 78 implementações de dropdowns. Identifiquei aproximadamente 20 padrões de uso da API e os consolidei em quatro variantes. O objetivo era facilitar a escolha e o uso da implementação pretendida.",
         },
         {
-          title: "Explorar os princípios",
-          text: "A bancada abaixo é uma demonstração pública original de temas, densidade e estados de componentes.",
+          title: "Apoiar a adoção por outros engenheiros",
+          text: "Exemplos no Storybook incluíam código copiável, casos de borda e variações de layout. Fiz onboarding, trabalhei em dupla nos pull requests e resolvi problemas com o diretor de Design a partir do feedback de QA, designers e usuários.",
+        },
+        {
+          title: "Explorar uma demonstração pública",
+          text: "A bancada abaixo é uma demonstração independente de temas, densidade e estados. Ela usa componentes originais do portfólio para tornar essas decisões inspecionáveis.",
         },
       ],
     },
     "frontend-performance": {
-      title: "0,8s Mais Rápido",
-      organization: "Anywhere Real Estate / Performance Frontend",
+      title: "A imagem certa para a tela.",
+      organization: "Anywhere Real Estate / Compass · 2025–2026",
       image: "performance",
-      summary:
-        "Performance frontend que conecta carregamento, volume de imagens e uma interface mais confiável.",
+      summary: "Ferramentas de imagens responsivas e componentes React compartilhados para ERA, Better Homes and Gardens Real Estate e Century 21.",
       metrics: [
-        { value: "≈ 0,8s", label: "Redução no LCP" },
-        {
-          value: "124 MB → ≈ 1 MB",
-          label: "Um exemplo de otimização do volume de imagens",
-        },
+        { value: "124 MB → 1 MB", label: "Imagens baixadas em um benchmark de galeria de imóveis" },
+        { value: "0,8s", label: "Melhoria de LCP em uma medição separada da página inicial" },
       ],
       sections: [
         {
-          title: "Carregamento faz parte da experiência",
-          text: "Na Anywhere Real Estate, as melhorias de performance frontend incluíram redução de aproximadamente 0,8 segundo no LCP e melhorias em FCP e CLS.",
+          title: "Medir o espaço que a imagem ocupa",
+          text: "Criei um pipeline com Node.js, Puppeteer e Sharp para medir espaços renderizados entre marcas, breakpoints e densidades de tela, gerando variantes responsivas. Os recursos nativos picture e srcset permitem ao navegador selecionar o arquivo sem medições JavaScript durante o uso.",
         },
         {
-          title: "Atenção às imagens",
-          text: "Em um exemplo de otimização na Anywhere, o volume de imagens foi reduzido de 124 MB para aproximadamente 1 MB.",
+          title: "Conectar a UI ao serviço de imagens",
+          text: "Defini o comportamento de dimensionamento no frontend e construí o componente React que solicita dimensões e qualidade adequadas a uma CDN com AWS Lambda. Nas comparações medidas, os arquivos dinâmicos ficaram quatro vezes menores no desktop e dezesseis vezes menores no celular.",
         },
         {
-          title: "Confiabilidade além de uma métrica",
-          text: "O trabalho também incluiu confiabilidade frontend, SEO e ferramentas de otimização de imagens. Essas áreas ajudam a tornar a interface confiável, encontrável e rápida.",
+          title: "Carregar a galeria quando necessária",
+          text: "Adiar o download da galeria até a navegação e reutilizar prévias contribuiu para um benchmark de galeria passar de 124 MB para 1 MB. É uma comparação específica, separada do resultado de LCP da página inicial.",
         },
         {
-          title: "Respeitar as evidências",
-          text: "A ilustração conceitual apresenta o tema. A melhoria reportada no LCP e o exemplo de otimização de imagens vêm do meu trabalho na Anywhere Real Estate.",
+          title: "Preservar o que torna a imagem útil",
+          text: "Os recortes mantinham pessoas e marcas visíveis em layouts assimétricos. Espaço reservado e alternativas em caso de falha ajudavam a manter a interface estável. Qualidade visual e carregamento eram decisões dentro do mesmo componente.",
         },
       ],
     },
     "data-visualization": {
-      title: "Dados, Bem Desenhados",
-      organization: "Anywhere Real Estate / SVG e Visualização de Dados",
+      title: "Gráficos e números juntos.",
+      organization: "Apple · Sales360 · 2024–2025",
       image: "visualization",
-      summary:
-        "Indicadores SVG e componentes leves de gráficos que dão uma forma visual clara aos dados.",
+      summary: "Uma biblioteca reutilizável de gráficos React/SVG, com interações que preservam a clareza quando dados e layouts mudam.",
       metrics: [
-        { value: "SVG", label: "Indicadores personalizados" },
-        { value: "UI", label: "Componentes leves de gráficos" },
+        { value: "4 projetos", label: "Projetos Sales360 usando a biblioteca" },
+        { value: "2 equipes", label: "Outras equipes de engenharia usando a biblioteca" },
+        { value: "20+", label: "Configurações funcionais documentadas no Storybook" },
       ],
       sections: [
         {
-          title: "A interface é a explicação",
-          text: "Na Anywhere, construí indicadores SVG e componentes leves de gráficos. Esse cuidado busca tornar dados compreensíveis por meio de forma, hierarquia e interação.",
+          title: "Manter cada número com sua barra",
+          text: "Gráficos e tabelas de vendas precisavam permanecer alinhados durante rolagem, filtragem e redimensionamento. Usei rolagem nativa compartilhada para visualizações adjacentes e um hook de sincronização bidirecional quando estavam em cards separados.",
         },
         {
-          title: "Uma demonstração pequena e inspecionável",
-          text: "Mova o controle abaixo para alterar um indicador SVG e um gráfico. A demonstração original usa valores ilustrativos locais, texto acessível e React.",
+          title: "Separar cálculos e renderização",
+          text: "D3 fazia os cálculos, e React renderizava o SVG. A separação entre dados, opções e renderização permitia combinar barras e linhas de comparação anual em uma API compartilhada, incluindo valores negativos e lacunas nas séries incompletas.",
         },
         {
-          title: "Movimento com propósito",
-          text: "A demonstração anima a transição entre valores e respeita a preferência por movimento reduzido. O valor numérico e a tabela continuam legíveis sem depender de cor ou movimento.",
+          title: "Facilitar o próximo gráfico",
+          text: "Quatro projetos Sales360 e duas outras equipes de engenharia usaram a biblioteca. Publiquei mais de 20 configurações funcionais no Storybook e ajudei a estabelecer padrões de API e documentação, incluindo wrappers React para os Web Components do Bricks.",
+        },
+        {
+          title: "Experimentar uma demonstração independente",
+          text: "O diagrama público e o exemplo interativo usam dados de exemplo e código original do portfólio. Eles ilustram princípios de interação do trabalho, com valores legíveis junto à representação visual.",
         },
       ],
     },
     "creative-engineering": {
-      title: "Impossível? Desafio Aceito",
-      organization: "Experimentos Pessoais / Engenharia Criativa",
-      image: "tarantula",
-      summary:
-        "Pequenos experimentos que fazem uma pergunta útil: o que mais o navegador pode fazer?",
+      title: "O que mais o navegador pode fazer?",
+      organization: "Trabalho independente · HTML, CSS e movimento",
+      image: "racer",
+      summary: "Experimentos jogáveis, artigos técnicos e arte original abrem espaço para a curiosidade junto da engenharia de produto.",
       metrics: [
-        { value: "CSS", label: "Desert Racer e Curious Geckos" },
-        { value: "2024", label: "Desert Racer apresentado no CSS Day" },
+        { value: "HTML + CSS", label: "Desert Racer e Curious Geckos" },
+        { value: "CSS Day 2024", label: "Desert Racer apresentado por Carmen Ansio" },
       ],
       sections: [
         {
           title: "Desert Racer",
-          text: "Experimento de interação apenas com CSS que explora gestos e detecção de colisões, apresentado no CSS Day 2024. A experiência jogável e os artigos técnicos mostram o experimento e seu raciocínio.",
+          text: "Um jogo de corrida sensível a gestos, construído com HTML e CSS. Seus experimentos com gestos e colisões foram apresentados por Carmen Ansio no CSS Day 2024. O jogo e o artigo explicam como funciona.",
         },
         {
           title: "Curious Geckos",
-          text: "Experimento de percepção de posição apenas com CSS. Uma interação lúdica vira uma forma de investigar o que seletores e estados CSS conseguem expressar sem JavaScript.",
+          text: "Três lagartixas acompanham uma mosca em um minijogo com percepção de posição, inteiramente em HTML e CSS. O artigo documenta a investigação e as técnicas por trás da interação.",
         },
         {
-          title: "Uma criatura feita de interfaces",
-          text: "A tarântula animada do portfólio original usa HTML, CSS e GSAP. O trabalho pessoal também inclui palavras cruzadas interativas, experimentos de movimento, artigos técnicos e arte digital.",
+          title: "Criaturas feitas de interfaces web",
+          text: "A tarântula e a mariposa vêm do meu portfólio original. HTML, CSS e GSAP transformam formas em criaturas em movimento. Elas preservam o interesse por resolver problemas visuais que também levo às interfaces de produto.",
         },
         {
           title: "Criação em equipe",
-          text: "Na ArcTouch / Grey, trabalhei com engenharia criativa e animação para grandes clientes de agência e liderei um estúdio de 14 pessoas. O arquivo público preserva uma seleção desse trabalho de animação.",
+          text: "No estúdio ArcTouch da Grey, liderei três desenvolvedores, uma pessoa de design e uma de QA, e ensinei animação em todo o estúdio. Minha passagem, de julho de 2016 a dezembro de 2018, incluiu dois meses de transferência de produção em Nova York. O arquivo de animações preserva esse trabalho anterior.",
         },
       ],
     },

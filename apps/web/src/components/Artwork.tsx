@@ -13,22 +13,22 @@ export function Artwork({
   caption?: boolean;
 }) {
   const asset = imageAssets[name];
-  const original = name === "tarantula";
+  const original = asset.kind === "work";
   return (
-    <figure className="artwork">
+    <figure className="artwork" data-artwork={asset.kind}>
       <img
-        src={`/2026/images/${asset.src}-512.webp`}
-        srcSet={`/2026/images/${asset.src}-256.webp 256w, /2026/images/${asset.src}-512.webp 512w`}
+        src={asset.src}
+        srcSet={asset.srcSet}
         sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"
         width={asset.width}
         height={asset.height}
-        alt={original ? ui[locale].tarantula : ""}
+        alt={asset.alt[locale]}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
       />
       {caption && (
         <figcaption>
-          {original ? ui[locale].tarantula : ui[locale].conceptual}
+          {original ? ui[locale].originalWork : ui[locale].conceptual}
         </figcaption>
       )}
     </figure>

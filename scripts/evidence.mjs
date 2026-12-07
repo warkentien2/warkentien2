@@ -18,7 +18,7 @@ export function evidenceOptions(args) {
   if (mode === 'ui' && !['before', 'after'].includes(values.phase)) throw new Error('UI capture requires --phase before or after');
   if (mode === 'ux' && (values.phase || values.route)) throw new Error('UX evidence runs a story test: use --grep, not --phase or --route');
   if (mode === 'ui' && values.grep) throw new Error('Use --route for UI capture; --grep is for UX stories');
-  const route = values.route ?? '/2026/en/';
+  const route = values.route ?? '/';
   const { baseURL } = browserAddress();
   if (!route.startsWith('/') || route.startsWith('//') || route.includes('\\') || new URL(route, baseURL).origin !== baseURL) throw new Error('--route must stay on the local preview server');
   return { mode, ...values, route, grep: values.grep ?? '@journey' };

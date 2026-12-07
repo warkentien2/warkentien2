@@ -14,7 +14,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return {
-    metadataBase: new URL("https://warkentien2.com/2026/"),
+    metadataBase: new URL("https://warkentien2.com/"),
     title: {
       default: "Philip Warkentien II · Staff UI Engineer",
       template: "%s · Philip Warkentien II",

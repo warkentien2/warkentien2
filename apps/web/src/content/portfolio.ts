@@ -36,113 +36,20 @@ export interface TileDefinition {
 }
 
 // Layout, imagery, order, and color are independent editing choices.
+// Six public work cards lead the page; the remaining ideas stay available for editing.
 export const tiles: readonly TileDefinition[] = [
-  {
-    id: "identity",
-    order: 1,
-    visible: true,
-    variant: "typography",
-    tone: "cobalt",
-    category: "architecture",
-  },
-  {
-    id: "systems",
-    order: 2,
-    visible: true,
-    variant: "featured",
-    tone: "paper",
-    category: "case-study",
-    image: "systems",
-    caseStudy: "design-systems",
-  },
-  {
-    id: "performance",
-    order: 3,
-    visible: true,
-    variant: "featured",
-    tone: "ink",
-    category: "case-study",
-    image: "performance",
-    caseStudy: "frontend-performance",
-  },
-  {
-    id: "product",
-    order: 4,
-    visible: true,
-    variant: "typography",
-    tone: "paper",
-    category: "architecture",
-  },
-  {
-    id: "data",
-    order: 5,
-    visible: true,
-    variant: "illustration",
-    tone: "ink",
-    category: "case-study",
-    image: "visualization",
-    caseStudy: "data-visualization",
-  },
-  {
-    id: "architecture",
-    order: 6,
-    visible: true,
-    variant: "typography",
-    tone: "orange",
-    category: "architecture",
-  },
-  {
-    id: "enterprise",
-    order: 7,
-    visible: true,
-    variant: "illustration",
-    tone: "paper",
-    category: "visual",
-    image: "enterprise",
-  },
-  {
-    id: "impossible",
-    order: 8,
-    visible: true,
-    variant: "interactive",
-    tone: "cobalt",
-    category: "case-study",
-    caseStudy: "creative-engineering",
-  },
-  {
-    id: "impact",
-    order: 9,
-    visible: true,
-    variant: "metric",
-    tone: "mist",
-    category: "architecture",
-  },
-  {
-    id: "details",
-    order: 10,
-    visible: true,
-    variant: "illustration",
-    tone: "paper",
-    category: "visual",
-    image: "craft",
-  },
-  {
-    id: "leadership",
-    order: 11,
-    visible: true,
-    variant: "typography",
-    tone: "violet",
-    category: "architecture",
-  },
-  {
-    id: "exploration",
-    order: 12,
-    visible: true,
-    variant: "illustration",
-    tone: "ink",
-    category: "visual",
-    image: "exploration",
-  },
+  { id: "systems", order: 1, visible: true, variant: "featured", tone: "paper", category: "case-study", image: "systems", caseStudy: "design-systems" },
+  { id: "data", order: 2, visible: true, variant: "illustration", tone: "ink", category: "case-study", image: "visualization", caseStudy: "data-visualization" },
+  { id: "impossible", order: 3, visible: true, variant: "illustration", tone: "cobalt", category: "visual", image: "racer", caseStudy: "creative-engineering" },
+  { id: "performance", order: 4, visible: true, variant: "featured", tone: "mist", category: "case-study", image: "performance", caseStudy: "frontend-performance" },
+  { id: "architecture", order: 5, visible: true, variant: "illustration", tone: "orange", category: "architecture", image: "enterprise" },
+  { id: "exploration", order: 6, visible: true, variant: "illustration", tone: "violet", category: "visual", image: "geckos" },
+  { id: "identity", order: 7, visible: false, variant: "typography", tone: "cobalt", category: "architecture", image: "craft" },
+  { id: "product", order: 8, visible: false, variant: "typography", tone: "paper", category: "architecture", image: "enterprise" },
+  { id: "enterprise", order: 9, visible: false, variant: "illustration", tone: "paper", category: "visual", image: "enterprise" },
+  { id: "impact", order: 10, visible: false, variant: "metric", tone: "mist", category: "architecture", image: "systems" },
+  { id: "details", order: 11, visible: false, variant: "illustration", tone: "paper", category: "visual", image: "craft" },
+  { id: "leadership", order: 12, visible: false, variant: "typography", tone: "violet", category: "architecture", image: "exploration" },
 ];
 
 export interface TileCopy {
@@ -150,192 +57,173 @@ export interface TileCopy {
   description: string;
   detail: string;
   label: string;
+  actions?: { label: string; href: string }[];
 }
 export const tileCopy: Record<Locale, Record<TileId, TileCopy>> = {
   en: {
     identity: {
-      title: "Design × Engineering",
-      description:
-        "The space between an ambitious idea and an interface you can feel.",
-      detail:
-        "I bring visual problem-solving to frontend architecture. React, TypeScript, advanced CSS, and motion are tools for making complex interfaces intuitive and enjoyable.",
-      label: "Core practice",
+      title: "Bridging Design and Engineering",
+      description: "Make complex interfaces clear, then make that quality easier to reuse.",
+      detail: "I work with designers and engineers on enterprise UI, design systems, data visualization and animation. My focus is the person using the interface and the next engineer building on it.",
+      label: "Staff UI Engineer",
     },
     systems: {
-      title: "Systems That Scale",
-      description:
-        "Pipefy · Design System modernization through a product rebrand.",
-      detail:
-        "Helped lead Design System engineering and modernization, with clearer component APIs and greater reuse. An initial rebrand prototype was presented within 45 days.",
-      label: "Pipefy",
+      title: "A new system. A running product.",
+      description: "Led Pipestyle 2.0 implementation and an incremental rollout across 5+ frontend squads while they kept shipping.",
+      detail: "As the sole engineer hired by Design at Pipefy, I partnered with the Design Director, built a working rebrand prototype in 45 days, then led implementation and adoption. Scoping legacy CSS let teams migrate one feature at a time.",
+      label: "Pipefy · Design Systems",
     },
     performance: {
-      title: "0.8s Faster",
-      description: "Anywhere · Approximately 0.8 seconds less LCP.",
-      detail:
-        "Frontend performance work at Anywhere included improvements to LCP, FCP, and CLS, alongside image optimization, reliability, and SEO tooling.",
-      label: "Anywhere Real Estate",
+      title: "The right image for the screen.",
+      description: "Built responsive image tooling across real-estate brands. One listing-gallery benchmark: 124 MB → 1 MB in image downloads.",
+      detail: "I built tooling and React components for ERA, BHGRE and Century 21, measuring rendered sizes, selecting responsive assets and preserving useful crops. The gallery benchmark is one scoped result; a separate homepage measurement showed a 0.8-second LCP improvement.",
+      label: "Anywhere Real Estate · Performance",
     },
     product: {
-      title: "Beyond the Mockup",
-      description:
-        "Think through the experience. Prototype the interaction. Make it real.",
-      detail:
-        "A working prototype makes an interaction tangible. My practice connects product thinking, direct UX prototyping, and the engineering decisions that carry an idea into a usable interface.",
-      label: "Product × UX",
+      title: "Design beyond the mockup.",
+      description: "Make the next step clear, on any screen.",
+      detail: "A static mockup leaves questions open: what happens when data is missing, how a form recovers from an error, or how an interaction works on a phone. I work through those decisions with design and product in the browser.",
+      label: "Design engineering",
     },
     data: {
-      title: "Data, Beautifully Engineered",
-      description: "Custom SVG gauges and lightweight charting at Anywhere.",
-      detail:
-        "Purpose-built SVG gauges and charting components made data part of the interface. The interactive example here is an original demonstration, not a screenshot of an employer product.",
-      label: "SVG / interaction",
+      title: "Keep charts and numbers together.",
+      description: "Built a React/SVG charting library used by four Sales360 projects and two additional engineering teams.",
+      detail: "At Apple, I separated D3 calculations from React rendering, kept charts aligned with sales tables through scrolling and resizing, and documented 20+ working configurations. Public demonstrations use sample data.",
+      label: "Apple Sales360 · Data Visualization",
     },
     architecture: {
-      title: "Built to Last",
-      description: "React. TypeScript. Reusable architecture.",
-      detail:
-        "Clear component boundaries and understandable APIs make visual craft easier to sustain. Reuse should support a product’s real needs, with room for accessible behavior, localization, and change.",
-      label: "Shared foundations",
+      title: "Help the next engineer.",
+      description: "Component APIs and working examples that make the intended implementation easier to reuse.",
+      detail: "At Anywhere, I led component quality and API design for seven developers and shared the roadmap with the Engineering Manager. Across design systems, I make behavior, composition and examples part of the component contract. The workbench is an independent public demonstration.",
+      label: "UI Architecture · Developer Experience",
+      actions: [{ label: "Try the workbench", href: "/en/workbench/" }],
     },
     enterprise: {
-      title: "Complexity, Simplified",
-      description: "Enterprise interfaces with a clear path through the data.",
-      detail:
-        "My work includes data-intensive enterprise interfaces and senior UI consulting at Apple, as well as complex UI and localization on PayPal Checkout as a Staff Software Engineer.",
+      title: "A clear path through the task.",
+      description: "Enterprise interfaces built around the person using them.",
+      detail: "My work includes sales charting at Apple, responsive payments UI at Forward, localized checkout at PayPal and reusable product foundations at Pipefy and Medallia.",
       label: "Enterprise UI",
     },
     impossible: {
-      title: "Impossible? Challenge Accepted",
-      description: "Desert Racer. Curious Geckos. HTML and CSS, taken further.",
-      detail:
-        "Desert Racer explores CSS-only swipe input and collision detection, and was featured at CSS Day 2024. Curious Geckos explores position awareness without JavaScript.",
-      label: "Creative engineering",
+      title: "Desert Racer",
+      description: "A swipe-aware racing game built with HTML and CSS. Showcased by Carmen Ansio at CSS Day 2024.",
+      detail: "A playful investigation into CSS-only swipe input and collision detection. Play the game, then read the breakdown of how its interactions work.",
+      label: "CSS-only game",
+      actions: [
+        { label: "Play Desert Racer", href: "https://000699350.deployed.codepen.website/pages/home/home.html#color-1" },
+        { label: "Read the breakdown", href: "https://dev.to/warkentien2/desert-racer-worlds-first-css-only-swipe-aware-game-4j0h" },
+      ],
     },
     impact: {
-      title: "80% Fewer",
-      description:
-        "Reported reduction in custom component implementations at Pipefy.",
-      detail:
-        "At Pipefy, Design System modernization included clearer component APIs and improved reuse. The reported reduction in custom component implementations was 80%.",
-      label: "Reported / Pipefy",
+      title: "Patterns worth sharing.",
+      description: "Roughly 20 dropdown usage patterns, consolidated into four variants.",
+      detail: "During the Pipefy system audit, I examined about 78 dropdown implementations, identified roughly 20 API usage patterns, and consolidated them into four documented variants. Working Storybook examples made the choices easier to adopt.",
+      label: "Pipefy · Component APIs",
     },
     details: {
-      title: "Details Matter",
-      description:
-        "Accessibility. Visual fidelity. Localization. The quality is in the interaction.",
-      detail:
-        "PayPal Checkout work included localization and complex UI engineering. At Medallia, I contributed to a mature Design System serving eight child companies and replaced three JavaScript functionalities with CSS.",
-      label: "Interface craft",
+      title: "Carry the design through.",
+      description: "Clear errors. Predictable focus. Finishing details that carry the intended value.",
+      detail: "At Forward, I standardized validation and focus behavior in multi-page onboarding. At Medallia, I improved accordion semantics, keyboard focus and JAWS compatibility. Accessibility belongs in the initial implementation, alongside visual and interaction decisions.",
+      label: "Interaction quality",
     },
     leadership: {
-      title: "Raise the Bar",
-      description: "Mentorship. Documentation. Technical leadership.",
-      detail:
-        "At ArcTouch / Grey, I led a studio team of 14. At Udacity, I mentored more than 250 students and reviewed over 5,000 projects. Sharing knowledge is part of the engineering work.",
-      label: "People & practice",
+      title: "Help people move forward.",
+      description: "250+ students mentored. 5,000+ projects reviewed.",
+      detail: "Udacity selected examples of my written feedback to train other reviewers. Earlier, at ArcTouch / Grey, I led a squad of three developers, a designer and a QA engineer. I bring clear explanations, working examples and thoughtful feedback into engineering teams.",
+      label: "Mentorship & collaboration",
     },
     exploration: {
-      title: "Made to Explore",
-      description:
-        "A CSS tarantula, an interactive crossword, motion, and digital artwork.",
-      detail:
-        "Personal experiments make room for curiosity. Explore the animated HTML/CSS/GSAP tarantula in the original portfolio, or follow the technical articles for the reasoning behind the CSS experiments.",
-      label: "Open lab",
+      title: "Curious Geckos",
+      description: "A position-aware mini-game built entirely in HTML and CSS.",
+      detail: "Three geckos follow a fly in a CSS-only experiment with position awareness. The article explains the investigation and the techniques behind the interaction.",
+      label: "CSS-only game",
+      actions: [
+        { label: "Play Curious Geckos", href: "https://codepen.io/warkentien2/full/jOJJwEp" },
+        { label: "Read the breakdown", href: "https://dev.to/warkentien2/curious-geckos-the-most-precise-css-only-position-aware-mini-game-16i2" },
+      ],
     },
   },
   "pt-BR": {
     identity: {
-      title: "Design × Engenharia",
-      description:
-        "O espaço entre uma ideia ambiciosa e uma interface que você sente.",
-      detail:
-        "Uno resolução de problemas visuais e arquitetura frontend. React, TypeScript, CSS avançado e movimento são ferramentas para tornar interfaces complexas intuitivas e agradáveis.",
-      label: "Minha prática",
+      title: "Conectando Design e Engenharia",
+      description: "Tornar interfaces complexas claras e facilitar a reutilização dessa qualidade.",
+      detail: "Trabalho com designers e engenheiros em UI empresarial, design systems, visualização de dados e animação. Meu foco é quem usa a interface e o próximo engenheiro que vai trabalhar nela.",
+      label: "Staff UI Engineer",
     },
     systems: {
-      title: "Sistemas que Crescem",
-      description:
-        "Pipefy · Modernização do Design System durante um rebranding.",
-      detail:
-        "Ajudei a liderar a engenharia e modernização do Design System, com APIs de componentes mais claras e maior reutilização. Um protótipo inicial do rebranding foi apresentado em até 45 dias.",
-      label: "Pipefy",
+      title: "Um novo sistema. O produto em movimento.",
+      description: "Liderei a implementação do Pipestyle 2.0 e a adoção gradual por cinco ou mais squads frontend, enquanto continuavam entregando.",
+      detail: "Como único engenheiro contratado por Design na Pipefy, trabalhei com o diretor de Design, construí um protótipo funcional do rebranding em 45 dias e depois liderei a implementação e adoção. O isolamento do CSS legado permitiu migrar uma funcionalidade por vez.",
+      label: "Pipefy · Design Systems",
     },
     performance: {
-      title: "0,8s Mais Rápido",
-      description: "Anywhere · Redução de aproximadamente 0,8 segundo no LCP.",
-      detail:
-        "O trabalho de performance frontend na Anywhere incluiu melhorias em LCP, FCP e CLS, além de otimização de imagens, confiabilidade e ferramentas de SEO.",
-      label: "Anywhere Real Estate",
+      title: "A imagem certa para a tela.",
+      description: "Criei ferramentas de imagens responsivas para marcas imobiliárias. Em um benchmark de galeria: 124 MB → 1 MB de imagens baixadas.",
+      detail: "Construí ferramentas e componentes React para ERA, BHGRE e Century 21, medindo tamanhos renderizados, selecionando imagens responsivas e preservando recortes úteis. A galeria é um resultado específico; uma medição separada da página inicial mostrou melhoria de 0,8 segundo no LCP.",
+      label: "Anywhere Real Estate · Performance",
     },
     product: {
-      title: "Além do Mockup",
-      description:
-        "Pensar na experiência. Prototipar a interação. Tornar a ideia real.",
-      detail:
-        "Um protótipo funcional torna uma interação tangível. Minha prática conecta visão de produto, prototipação direta de UX e as decisões de engenharia que transformam uma ideia em uma interface utilizável.",
-      label: "Produto × UX",
+      title: "Design além do mockup.",
+      description: "Um próximo passo claro, em qualquer tela.",
+      detail: "Um mockup deixa questões em aberto: o que fazer quando faltam dados, como um formulário se recupera de um erro ou como uma interação funciona no celular. Trabalho essas decisões com design e produto no navegador.",
+      label: "Design engineering",
     },
     data: {
-      title: "Dados, Bem Desenhados",
-      description:
-        "Indicadores SVG e componentes leves de gráficos na Anywhere.",
-      detail:
-        "Indicadores SVG e gráficos personalizados fizeram dos dados parte da interface. O exemplo interativo aqui é uma demonstração original, não uma captura de um produto de empregador.",
-      label: "SVG / interação",
+      title: "Gráficos e números juntos.",
+      description: "Criei uma biblioteca de gráficos React/SVG usada em quatro projetos Sales360 e por duas outras equipes de engenharia.",
+      detail: "Na Apple, separei cálculos D3 da renderização React, mantive gráficos alinhados às tabelas durante rolagem e redimensionamento e documentei mais de 20 configurações funcionais. As demonstrações públicas usam dados de exemplo.",
+      label: "Apple Sales360 · Visualização de dados",
     },
     architecture: {
-      title: "Feito para Durar",
-      description: "React. TypeScript. Arquitetura reutilizável.",
-      detail:
-        "Limites claros entre componentes e APIs compreensíveis ajudam a sustentar o cuidado visual. A reutilização deve apoiar as necessidades reais do produto, com espaço para acessibilidade, localização e mudanças.",
-      label: "Bases compartilhadas",
+      title: "Ajudar o próximo engenheiro.",
+      description: "APIs de componentes e exemplos funcionais que facilitam a reutilização da implementação pretendida.",
+      detail: "Na Anywhere, liderei qualidade e APIs de componentes para sete desenvolvedores e compartilhei o roadmap com o Engineering Manager. Em design systems, comportamento, composição e exemplos fazem parte do contrato do componente. A bancada é uma demonstração pública independente.",
+      label: "Arquitetura de UI · Experiência do desenvolvedor",
+      actions: [{ label: "Experimentar a bancada", href: "/pt-BR/workbench/" }],
     },
     enterprise: {
-      title: "Complexidade, Simplificada",
-      description:
-        "Interfaces empresariais com um caminho claro entre os dados.",
-      detail:
-        "Meu trabalho inclui interfaces empresariais com muitos dados e consultoria sênior de UI na Apple, além de interfaces complexas e localização no PayPal Checkout como Staff Software Engineer.",
+      title: "Um caminho claro pela tarefa.",
+      description: "Interfaces empresariais pensadas para quem usa.",
+      detail: "Meu trabalho inclui gráficos de vendas na Apple, UI responsiva de pagamentos na Forward, checkout localizado no PayPal e bases reutilizáveis de produto na Pipefy e na Medallia.",
       label: "UI empresarial",
     },
     impossible: {
-      title: "Impossível? Desafio Aceito",
-      description: "Desert Racer. Curious Geckos. HTML e CSS levados além.",
-      detail:
-        "Desert Racer explora gestos e detecção de colisões apenas com CSS e foi apresentado no CSS Day 2024. Curious Geckos explora percepção de posição sem JavaScript.",
-      label: "Engenharia criativa",
+      title: "Desert Racer",
+      description: "Um jogo de corrida sensível a gestos, feito em HTML e CSS. Apresentado por Carmen Ansio no CSS Day 2024.",
+      detail: "Uma investigação lúdica sobre gestos e detecção de colisões apenas com CSS. Jogue e leia o artigo para entender como as interações funcionam.",
+      label: "Jogo apenas com CSS",
+      actions: [
+        { label: "Jogar Desert Racer", href: "https://000699350.deployed.codepen.website/pages/home/home.html#color-1" },
+        { label: "Ler o artigo", href: "https://dev.to/warkentien2/desert-racer-worlds-first-css-only-swipe-aware-game-4j0h" },
+      ],
     },
     impact: {
-      title: "80% Menos",
-      description:
-        "Redução reportada nas implementações de componentes personalizados na Pipefy.",
-      detail:
-        "Na Pipefy, a modernização do Design System incluiu APIs de componentes mais claras e maior reutilização. A redução reportada nas implementações de componentes personalizados foi de 80%.",
-      label: "Reportado / Pipefy",
+      title: "Padrões que vale compartilhar.",
+      description: "Cerca de 20 padrões de uso de dropdowns, consolidados em quatro variantes.",
+      detail: "Na auditoria do sistema da Pipefy, examinei cerca de 78 implementações de dropdowns, identifiquei aproximadamente 20 padrões de uso da API e os consolidei em quatro variantes documentadas. Exemplos funcionais no Storybook facilitaram a adoção.",
+      label: "Pipefy · APIs de componentes",
     },
     details: {
-      title: "Detalhes Importam",
-      description:
-        "Acessibilidade. Fidelidade visual. Localização. A qualidade está na interação.",
-      detail:
-        "No PayPal Checkout, trabalhei com localização e engenharia de interfaces complexas. Na Medallia, contribuí para um Design System maduro usado por oito empresas do grupo e substituí três funcionalidades JavaScript por CSS.",
-      label: "Cuidado com a UI",
+      title: "Preservar a intenção do design.",
+      description: "Erros claros. Foco previsível. Detalhes que carregam o valor pretendido.",
+      detail: "Na Forward, padronizei validação e foco em fluxos de onboarding com várias páginas. Na Medallia, melhorei semântica de accordions, foco por teclado e compatibilidade com JAWS. Acessibilidade faz parte da implementação inicial, junto das decisões visuais e de interação.",
+      label: "Qualidade da interação",
     },
     leadership: {
-      title: "Elevar o Padrão",
-      description: "Mentoria. Documentação. Liderança técnica.",
-      detail:
-        "Na ArcTouch / Grey, liderei um estúdio de 14 pessoas. Na Udacity, mentorei mais de 250 estudantes e revisei mais de 5.000 projetos. Compartilhar conhecimento faz parte da engenharia.",
-      label: "Pessoas & prática",
+      title: "Ajudar as pessoas a avançar.",
+      description: "Mais de 250 estudantes mentorados e 5.000 projetos revisados.",
+      detail: "A Udacity selecionou exemplos do meu feedback escrito para treinar outros revisores. Antes, na ArcTouch / Grey, liderei um squad com três desenvolvedores, uma pessoa de design e uma de QA. Levo explicações claras, exemplos funcionais e feedback cuidadoso às equipes de engenharia.",
+      label: "Mentoria e colaboração",
     },
     exploration: {
-      title: "Feito para Explorar",
-      description:
-        "Uma tarântula em CSS, palavras cruzadas interativas, movimento e arte digital.",
-      detail:
-        "Experimentos pessoais abrem espaço para a curiosidade. Explore a tarântula animada em HTML/CSS/GSAP no portfólio original ou os artigos técnicos sobre o raciocínio por trás dos experimentos em CSS.",
-      label: "Laboratório aberto",
+      title: "Curious Geckos",
+      description: "Um minijogo com percepção de posição, inteiramente em HTML e CSS.",
+      detail: "Três lagartixas acompanham uma mosca em um experimento de percepção de posição apenas com CSS. O artigo explica a investigação e as técnicas por trás da interação.",
+      label: "Jogo apenas com CSS",
+      actions: [
+        { label: "Jogar Curious Geckos", href: "https://codepen.io/warkentien2/full/jOJJwEp" },
+        { label: "Ler o artigo", href: "https://dev.to/warkentien2/curious-geckos-the-most-precise-css-only-position-aware-mini-game-16i2" },
+      ],
     },
   },
 };
@@ -348,6 +236,8 @@ export function isPalette(value: string): value is Palette {
 export const experimentLinks = {
   racer:
     "https://000699350.deployed.codepen.website/pages/home/home.html#color-1",
-  geckos: "https://codepen.io/warkentien2/pen/jOJJwEp",
+  geckos: "https://codepen.io/warkentien2/full/jOJJwEp",
+  racerArticle: "https://dev.to/warkentien2/desert-racer-worlds-first-css-only-swipe-aware-game-4j0h",
+  geckosArticle: "https://dev.to/warkentien2/curious-geckos-the-most-precise-css-only-position-aware-mini-game-16i2",
   articles: "https://dev.to/warkentien2/series/26904",
 };

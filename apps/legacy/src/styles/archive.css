@@ -1,0 +1,22 @@
+.archive-banner {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 2.75rem;
+  padding: .4rem 1rem;
+  box-sizing: border-box;
+  background: #ffcd68;
+  color: #17171c;
+  font: 14px/1.4 system-ui, sans-serif;
+}
+.archive-banner a { color: inherit; text-underline-offset: .2em; }
+.archive-banner a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.App > .main-header { top: 2.75rem; }
+.App > .main { padding-top: 2.75rem; }
+@media (max-width: 380px) {
+  .archive-banner { gap: .75rem; font-size: 12px; }
+}

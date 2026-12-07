@@ -9,16 +9,16 @@ async function walk(dir) {
 test('all modern routes have static HTML and the correct language', async () => {
   for (const locale of ['en', 'pt-BR']) {
     for (const route of ['', 'work/', 'about/', 'journal/']) {
-      const html = await readFile(`dist/2026/${locale}/${route}index.html`, 'utf8');
+      const html = await readFile(`dist/${locale}/${route}index.html`, 'utf8');
       assert.ok(html.includes(`lang="${locale}"`));
       assert.match(html, /<h1[ >]/);
       assert.match(html, /href="\/"/);
-      assert.match(html, /href="\/projects\/"/);
+      assert.doesNotMatch(html, /href="(?:https:\/\/warkentien2\.com)?\/projects\/"/);
     }
   }
 });
 test('legacy entry bundles resolve at their deployed URL', async () => {
-  const html = await readFile('dist/index.html', 'utf8');
+  const html = await readFile('dist/2019/index.html', 'utf8');
   const bundles = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)];
   assert.ok(bundles.length >= 2);
   for (const [, url] of bundles) await readFile(`dist${url}`);
@@ -56,25 +56,29 @@ test('deployment contains no development instructions, sources, or dependencies'
   }
 });
 
-test('modern assets and navigation stay under /2026 while original routes remain at root', async () => {
-  const legacy = await readFile('dist/index.html', 'utf8');
-  assert.match(legacy, /id="root"/);
-  assert.doesNotMatch(legacy, /Choose your language/);
-  const modern = await readFile('dist/2026/index.html', 'utf8');
-  assert.match(modern, /Choose your language/);
-  assert.match(modern, /href="\/2026\/en\/"/);
-  assert.match(modern, /href="\/2026\/pt-BR\/"/);
-  const assets = [...modern.matchAll(/(?:src|href)="(\/2026\/_next\/[^"]+)"/g)];
+test('English is the root page and the archived site retains its runtime', async () => {
+  const modern = await readFile('dist/index.html', 'utf8');
+  assert.match(modern, /<html lang="en"/);
+  assert.match(modern, /<h1[ >]/);
+  assert.doesNotMatch(modern, /Choose your language|Escolha seu idioma/);
+  assert.match(modern, /rel="canonical" href="https:\/\/warkentien2\.com\/"/);
+  const assets = [...modern.matchAll(/(?:src|href)="(\/_next\/[^"]+)"/g)];
   assert.ok(assets.length > 0);
   for (const [, url] of assets) await readFile(`dist${url}`);
-  const files = await readdir('dist');
-  for (const misplaced of ['en', 'pt-BR', '_next']) assert.ok(!files.includes(misplaced));
+  const legacy = await readFile('dist/2019/index.html', 'utf8');
+  assert.match(legacy, /id="root"/);
+  assert.match(legacy, /2019 portfolio/);
+  assert.doesNotMatch(legacy, /\/_next\//);
+  const gallery = await readFile('dist/projects/index.html', 'utf8');
+  assert.match(gallery, /name="robots" content="noindex, nofollow"/);
+  assert.match(gallery, /July 2016 – December 2018/);
+  assert.match(gallery, /Joined as a Front-End Developer and later promoted to Studio Squad Lead/);
 });
 
 test('local development gateway and private résumé stay out of the production artifact', async () => {
   const files = await walk('dist');
   assert.ok(!files.some(file => /(?:^|\/)(?:__dev|resume)(?:\/|$)/.test(file)));
-  for (const file of ['dist/index.html', 'dist/projects/index.html', 'dist/me/index.html', 'dist/2026/index.html']) {
+  for (const file of ['dist/index.html', 'dist/projects/index.html', 'dist/me/index.html', 'dist/2019/index.html', 'dist/2026/index.html']) {
     assert.doesNotMatch(await readFile(file, 'utf8'), /__dev\/switcher|portfolio-dev-switcher/);
   }
 });

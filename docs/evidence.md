@@ -8,14 +8,14 @@ Before editing application UI, build and capture the baseline:
 
 ```sh
 npm run build
-npm run evidence:ui -- --name hero-layout --phase before --route /2026/en/
+npm run evidence:ui -- --name hero-layout --phase before --route /
 ```
 
 After implementing and rebuilding:
 
 ```sh
 npm run build
-npm run evidence:ui -- --name hero-layout --phase after --route /2026/en/
+npm run evidence:ui -- --name hero-layout --phase after --route /
 ```
 
 Both commands use the existing desktop (1440 × 900) and mobile (375 × 812) projects. Use `--project desktop` or `--project mobile` on both sides to select one. Protocol-relative and external routes are rejected against the configured preview origin. Their route and selected viewports must match; an AFTER run cannot silently invent BEFORE or trust a manifest without every selected project’s nonempty screenshot file. Capture labels are lowercase slugs. Existing run directories are never overwritten: use a new name for a retry/comparison.

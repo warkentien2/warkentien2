@@ -267,7 +267,7 @@ function legCycle(leg, options = false) {
   }
 }
 
-function Tarantula({isMobile}) {
+function Tarantula({isMobile, specimen = false}) {
   const tarantulaWrapper = useRef(null)
   const tarantula = useRef(null)
   const body = useRef(null)
@@ -290,14 +290,15 @@ function Tarantula({isMobile}) {
   const wait = useRef(null)
   const [glow, toggleGlow] = useState(false)
   const bodyParts = [body, abdomen, legA1, legA2, legA3, legA4, legB1, legB2, legB3, legB4, pedipalpA, pedipalpB, cheliceraeA, cheliceraeB];
-  const walkMidStanceTl = new TimelineMax({ paused: true })
-  const attackStanceTl = new TimelineMax({ paused: true })
-  const moveLegsTl = new TimelineMax({ paused: true })
-  const completeTl = new TimelineMax({ paused: true })
-  const singlePulseTl = new TimelineMax({ paused: true })
-  const pulseTl = new TimelineMax({ paused: true, repeat: -1, repeatDelay: 8 })
-
   useEffect(() => {
+    // Keep the original choreography, but create each timeline only once per mount.
+    const walkMidStanceTl = new TimelineMax({ paused: true })
+    const attackStanceTl = new TimelineMax({ paused: true })
+    const moveLegsTl = new TimelineMax({ paused: true })
+    const completeTl = new TimelineMax({ paused: true })
+    const singlePulseTl = new TimelineMax({ paused: true })
+    const pulseTl = new TimelineMax({ paused: true, repeat: -1, repeatDelay: 8 })
+    const anatomy = tarantulaWrapper.current.querySelectorAll('*')
     addWidthMetadata(tarantula)
 
     // animation
@@ -446,20 +447,31 @@ function Tarantula({isMobile}) {
       }, `move-legs+=${0.125 * tools.randomChoice([1, 2, 3, 4, 5, 6])}`)
     ;
 
+    const entranceDuration = specimen ? 0 : 11
     completeTl.addLabel('enter')
-      .to(walkMidStanceTl, 11, { progress: 1, ease: Power1.easeOut }, 'enter')
-      .to(attackStanceTl, 2.25, { progress: 1, ease: Power2.easeInOut }, 'enter+=11')
+    if (specimen) {
+      // Render the original end-of-walk pose without placing an offscreen walk
+      // before time zero. That keeps root-timeline pause/resume from replaying it.
+      walkMidStanceTl.progress(1).pause()
+    } else {
+      completeTl.to(walkMidStanceTl, 11, { progress: 1, ease: Power1.easeOut }, 'enter')
+    }
+    completeTl
+      .to(attackStanceTl, 2.25, { progress: 1, ease: Power2.easeInOut }, `enter+=${entranceDuration}`)
       .to(singlePulseTl, 2.5, { progress: 1, ease: Linear.easeNone, onComplete: () => {
         TweenMax.set(singlePulseTl, { progress: 0 })
-      }}, 'enter+=11.5')
-      .to(info.current, 1, { autoAlpha: 1, ease: Power2.easeInOut }, 'enter+=13.75')
-      .to(moveLegsTl, 0.25, { progress: 1, repeat: -1, repeatDelay: 10, ease: Power2.easeInOut }, 'enter+=15.25')
-      .add(pulseTl.play(0), 'enter+=15.25')
+      }}, `enter+=${entranceDuration + 0.5}`)
+      .to(info.current, 1, { autoAlpha: 1, ease: Power2.easeInOut }, `enter+=${entranceDuration + 2.75}`)
+      .to(moveLegsTl, 0.25, { progress: 1, repeat: -1, repeatDelay: 10, ease: Power2.easeInOut }, `enter+=${entranceDuration + 4.25}`)
+      .add(pulseTl.play(0), `enter+=${entranceDuration + 4.25}`)
     ;
 
     completeTl.play(0)
 
-    return () => completeTl.stop()
+    return () => {
+      [completeTl, walkMidStanceTl, attackStanceTl, moveLegsTl, singlePulseTl, pulseTl].forEach(timeline => timeline.kill())
+      TweenMax.killTweensOf(anatomy)
+    }
   }, [])
   
   return (

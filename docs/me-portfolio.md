@@ -1,3 +1,5 @@
+> Historical source note: the compact page remains in `apps/legacy/public/me/` as reference. The current assembled `/me/` URL forwards to the modern homepage, including application links without a trailing slash. Its old page is no longer published at that URL.
+
 # Editing the compact portfolio
 
 `apps/legacy/public/me/` is the complete source for `/me/`. It is static HTML, CSS, local fonts/images, and a small module. The existing legacy public-asset pipeline copies it into `dist/me/`; no separate app, build step, framework, or deployment setting is required. Use `npm run dev:legacy` for development or the combined `npm run preview` after building.

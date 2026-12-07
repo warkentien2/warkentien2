@@ -1,0 +1,68 @@
+.creature-specimen-page,
+.creature-specimen-page body,
+.creature-specimen-page #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  color-scheme: dark;
+}
+
+.specimen-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.specimen-canvas .tarantula-wrapper {
+  width: 88em;
+  height: 72.25em;
+  font-size: min(1.1vw, 1.25vh);
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  visibility: visible;
+}
+
+.specimen-canvas .tarantula {
+  overflow: visible;
+  // Its original canvas includes the long entrance and a low body anchor.
+  // Center the visible anatomy rather than that mostly empty archive canvas.
+  left: 8em;
+  top: -9em;
+}
+
+.specimen-canvas .tarantula__info,
+.specimen-canvas .tarantula__wait {
+  display: none;
+}
+
+.specimen-canvas .moth-wrapper {
+  width: 35.2em;
+  height: 23.54em;
+  font-size: min(2.8vw, 3.7vh);
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) rotate(-20deg) scale(0.9, 1);
+}
+
+.specimen-canvas .m-antennae div {
+  width: 2.5em;
+  height: 0.2em;
+}
+
+[data-creature-motion='paused'] .specimen-canvas *,
+[data-creature-motion='paused'] .specimen-canvas *::before,
+[data-creature-motion='paused'] .specimen-canvas *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specimen-canvas *,
+  .specimen-canvas *::before,
+  .specimen-canvas *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

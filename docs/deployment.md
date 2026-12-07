@@ -12,7 +12,7 @@ On October 24, 2026, Pages was found configured as **Deploy from a branch → ma
 2. Under **Build and deployment → Source**, select **GitHub Actions**. Do not select `master` under **Deploy from a branch**. Keep the custom domain and HTTPS settings.
 3. Open [Deploy static portfolio](https://github.com/warkentien2/warkentien2/actions/workflows/deploy.yml), select **Run workflow**, choose **master**, and run it. Changing the Pages source alone does not run this manual workflow.
 4. Wait for the **Deploy static portfolio** run's build and deploy jobs to succeed. A green **Validate** check or **pages build and deployment** Jekyll run is not this deployment.
-5. Verify `/`, `/projects/`, `/2026/`, `/me/`, and a `/2026/en/work/` refresh on the actual domain. If a browser still shows an old response, use a private window or disable cache before diagnosing another code issue.
+5. Verify `/`, `/2019/`, `/projects/`, `/me/`, `/2026/` forwarding, and an `/en/work/` refresh on the actual domain. If a browser still shows an old response, use a private window or disable cache before diagnosing another code issue.
 
 The deployment workflow checks that Pages uses the Actions publishing source before building. Only `dist/` is uploaded; never select the repository source root for publication.
 
@@ -20,15 +20,17 @@ For CLI verification, `gh api repos/warkentien2/warkentien2/pages --jq .build_ty
 
 ## Review locally
 
-Run `npm ci`, `npx playwright install chromium`, `npm run check`, then `npm run preview`. Inspect the original `/` and `/projects/`, the new `/2026/` chooser, both `/2026/{locale}/` home pages and subpages, and unknown URLs. Refresh a modern deep link and confirm its scripts/styles load from `/2026/_next/`. Browser automation includes Chromium desktop/mobile viewport checks and axe scans for new pages, plus archive smoke tests. Manual screen-reader, other-browser, real-device, reduced-motion, zoom, and visual regression reviews are still needed for the finished design.
+Run `npm ci`, `npx playwright install chromium`, `npm run check`, then `npm run preview`. Inspect the modern English root, Portuguese `/pt-BR/`, localized detail pages, the preserved `/2019/` archive, and `/projects/`. Refresh a deep link and verify scripts/styles load from `/_next/`. Verify `/me` and `/me/` reach home, old `/2026/` URLs reach their corresponding pages, and unknown paths return 404. Browser automation covers desktop/mobile viewport and axe checks, static redirects with JavaScript disabled, archive smoke tests, and all 27 motion studies. Real-device and assistive-technology review remains part of final design review.
 
-## Publish the preview without replacing the original routes
+## Root cutover and archive preservation
 
-The artifact preserves the original `/` and `/projects/`. The Next.js UI stays at `/2026/`, including localized pages and Next assets. The compact static portfolio is mounted separately at `/me/`, with its own local assets. Publishing this preview does not promote the new design to the root. No `me.warkentien2.com` subdomain or DNS change is needed. Keep this boundary until the owner explicitly requests a route cutover.
+The owner-authorized artifact serves the modern portfolio directly at `/` in English. The original homepage is preserved at `/2019/` with a visible archive banner and its 2019 footer date. `/projects/` and every existing banner/study asset keep their URLs; the gallery is unlisted and noindex, with no public navigation links. Existing `/me/` application links and `/2026/` bookmarks use static compatibility documents. Those documents provide client-side replacement, no-JavaScript meta refresh and a fallback link; they are not server-side HTTP redirects. There is no new access control or tracking.
+
+Publishing remains a separate authorized action. This route cutover needs no subdomain or DNS changes.
 
 ## Deployment commands and staging
 
-Pushes to `master` automatically run **Validate**, which builds and tests but does not publish. There is currently no separate staging destination. `/2026/` is a preview path within the production Pages site, not an isolated staging environment.
+Pushes to `master` automatically run **Validate**, which builds and tests but does not publish. There is currently no separate staging destination. `/2026/` now forwards old bookmarks; it is not a staging environment.
 
 With [GitHub CLI](https://cli.github.com/) installed and authenticated (`gh auth login`), use:
 
@@ -39,16 +41,16 @@ npm run deploy:status      # list the five latest deployment runs on master
 
 `npm run deploy` is a convenience alias for `deploy:production`. It uses [`gh workflow run`](https://cli.github.com/manual/gh_workflow_run) with an explicit repository and `--ref master`. It queues the existing workflow, which builds, tests, and uploads only `dist/` before publishing. The command's success means the dispatch was accepted; use the status command or [Actions](https://github.com/warkentien2/warkentien2/actions/workflows/deploy.yml) to confirm the deployment succeeds.
 
-The remote `master` branch supplies the code. The command does not commit, push, merge, publish local files, or change Pages/DNS settings. Unmerged PRs and local edits are not included. This publishes the entire assembled site at `warkentien2.com`, including the original root/projects, the modern `/2026/` routes, and the compact `/me/` page.
+The remote `master` branch supplies the code. The command does not commit, push, merge, publish local files, or change Pages/DNS settings. Unmerged PRs and local edits are not included. This publishes the entire assembled site at `warkentien2.com`, including the modern root and localized routes, `/2019/`, preserved `/projects/`, and compatibility redirects.
 
-For automatic staging, first configure a separate static hosting project or repository with its own URL. It must serve the assembled artifact at its domain root, retaining `/projects/` and `/2026/`. A master-triggered workflow can then validate and publish `dist/` to that destination while production stays manual. Simply adding a GitHub environment named `staging`, or adding a push trigger to `deploy.yml`, would not create a separate hosted site; the latter would automatically update production.
+For automatic staging, first configure a separate static hosting project or repository with its own URL. It must serve the assembled artifact at its domain root, retaining `/2019/`, `/projects/`, and compatibility routes. A master-triggered workflow can then validate and publish `dist/` to that destination while production stays manual. Simply adding a GitHub environment named `staging`, or adding a push trigger to `deploy.yml`, would not create a separate hosted site; the latter would automatically update production.
 
 ## Manual publishing: GitHub Actions
 
-1. Review and merge the intended preview changes to `master`, and save the current deployed `gh-pages` SHA as a rollback reference. The modern design may remain unfinished under `/2026/`; keep the original root routes.
+1. Review and merge the intended changes to `master`, and save the current deployment revision as a rollback reference. Confirm the root cutover and archive preservation against the release scope.
 2. In repository Settings → Pages, select **GitHub Actions** as the publishing source. Retain custom domain `warkentien2.com` and HTTPS.
 3. Run `npm run deploy:production`, or **Deploy static portfolio** from Actions on **master**. It builds and tests before uploading only `dist/` and deploying through the `github-pages` environment. Restrict that environment to `master` if desired. The workflow itself refuses builds from other refs.
-4. Verify the original root/projects pages, `/2026/` deep links, and footer links on the custom domain, and check network failures and HTTPS.
+4. Verify the modern root and localized deep links, `/2019/`, `/projects/`, `/me/` and `/2026/` forwarding on the custom domain. Check network failures and HTTPS.
 
 The workflow is intentionally `workflow_dispatch` only. PR validation and merges do not publish. Once ready for continuous delivery, add a push-to-master trigger in a reviewed change. The deployment permissions use the built-in GitHub token/OIDC; no hosting credential or domain secret belongs in application code.
 

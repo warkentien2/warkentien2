@@ -1,15 +1,20 @@
 import type { Locale } from "./site";
+import { home } from "./home";
 export const ui = {
   en: {
-    role: "Staff UI / Frontend Engineer",
+    role: "Staff UI Engineer",
     location: "Austin, Texas area",
-    hero: "The hard parts",
-    heroAccent: "of frontend",
-    heroEnd: "are my favorite.",
+    hero: home.en.hero.heading,
+    heroAccent: home.en.hero.accent,
+    heroEnd: "",
     introduction:
-      "Design systems. Complex interactions. A little creative defiance.",
+      home.en.hero.body,
     selected: "Selected work",
-    exhibit: "An exhibition of engineering & curiosity",
+    resume: "Request résumé",
+    originalWork: "Original work",
+    play: "Play",
+    breakdown: "Read the breakdown",
+    exhibit: "Interfaces, systems and a little curiosity.",
     all: "All work",
     "case-study": "Case studies",
     visual: "Visual & experiments",
@@ -23,12 +28,11 @@ export const ui = {
     paper: "Paper & ink",
     cobalt: "Cobalt studio",
     night: "After hours",
-    conceptual: "Conceptual illustration / not an employer screenshot",
+    conceptual: "Concept illustration",
     workbench: "Design System Workbench",
     workbenchIntro:
       "One set of components. Different expressions. Try the controls and inspect the tokens.",
-    originalDemo:
-      "Original public demonstration · independent of employer tooling",
+    originalDemo: "Independent demonstration · Sample data",
     density: "Density",
     compact: "Compact",
     comfortable: "Comfortable",
@@ -51,18 +55,18 @@ export const ui = {
     period: "Sample",
     reading: "Value",
     contact: "Contact",
-    contactTitle: "Let’s build something thoughtful.",
-    contactText: "For complex UI, design systems, and ideas worth exploring.",
+    contactTitle: home.en.contact.title,
+    contactText: home.en.contact.body,
     email: "Email Philip",
     career: "Career & practice",
     aboutHeading: "About",
     aboutIntro:
-      "I build interfaces people can feel. My work brings together visual problem-solving, frontend architecture, and a belief that sharing knowledge makes the work better.",
+      home.en.story.body,
     careerIntro:
       "Experience across product teams, enterprise systems, consulting, and creative studios.",
     principles: "How I approach the work",
     principleOne: "Make the complex feel clear.",
-    principleTwo: "Care for the system and the detail.",
+    principleTwo: "Carry the design’s value through to the details.",
     principleThree: "Build understanding together.",
     journalIntro: "The reasoning behind the experiments, in my own words.",
     readArticles: "Read the Impossible CSS series",
@@ -74,19 +78,23 @@ export const ui = {
     back: "Back to selected work",
     workIntro:
       "Selected engineering work, with attribution and room to inspect the thinking.",
-    noData: "No live employer data or production benchmarks are displayed.",
-    chooseIntro: "Engineering with a visual point of view.",
+    noData: "Independent demonstrations use sample data. Reported outcomes are scoped to the work described.",
+    chooseIntro: "Bridging Design and Engineering",
   },
   "pt-BR": {
-    role: "Staff UI / Frontend Engineer",
+    role: "Staff UI Engineer",
     location: "Região de Austin, Texas",
-    hero: "As partes difíceis",
-    heroAccent: "do frontend",
-    heroEnd: "são minhas favoritas.",
+    hero: home["pt-BR"].hero.heading,
+    heroAccent: home["pt-BR"].hero.accent,
+    heroEnd: "",
     introduction:
-      "Design systems. Interações complexas. Um pouco de ousadia criativa.",
+      home["pt-BR"].hero.body,
     selected: "Projetos selecionados",
-    exhibit: "Uma exposição de engenharia e curiosidade",
+    resume: "Solicitar currículo",
+    originalWork: "Trabalho original",
+    play: "Jogar",
+    breakdown: "Ler o artigo",
+    exhibit: "Interfaces, sistemas e um pouco de curiosidade.",
     all: "Todos",
     "case-study": "Estudos de caso",
     visual: "Visual e experimentos",
@@ -101,12 +109,12 @@ export const ui = {
     cobalt: "Estúdio cobalto",
     night: "Após o expediente",
     conceptual:
-      "Ilustração conceitual / não é captura de produto de empregador",
+      "Ilustração conceitual",
     workbench: "Bancada de Design System",
     workbenchIntro:
       "Um conjunto de componentes. Diferentes expressões. Experimente os controles e inspecione os tokens.",
     originalDemo:
-      "Demonstração pública original · independente de ferramentas de empregadores",
+      "Demonstração independente · Dados de exemplo",
     density: "Densidade",
     compact: "Compacta",
     comfortable: "Confortável",
@@ -129,19 +137,19 @@ export const ui = {
     period: "Amostra",
     reading: "Valor",
     contact: "Contato",
-    contactTitle: "Vamos criar algo com cuidado.",
+    contactTitle: home["pt-BR"].contact.title,
     contactText:
-      "Para interfaces complexas, design systems e ideias que merecem ser exploradas.",
+      home["pt-BR"].contact.body,
     email: "Enviar e-mail para Philip",
     career: "Carreira e prática",
     aboutHeading: "Sobre",
     aboutIntro:
-      "Crio interfaces que você sente. Meu trabalho une resolução de problemas visuais, arquitetura frontend e a convicção de que compartilhar conhecimento melhora o resultado.",
+      home["pt-BR"].story.body,
     careerIntro:
       "Experiência em equipes de produto, sistemas empresariais, consultoria e estúdios criativos.",
     principles: "Como abordo o trabalho",
     principleOne: "Dar clareza ao complexo.",
-    principleTwo: "Cuidar do sistema e do detalhe.",
+    principleTwo: "Preservar o valor do design nos detalhes.",
     principleThree: "Construir entendimento em conjunto.",
     journalIntro:
       "O raciocínio por trás dos experimentos, nas minhas palavras.",
@@ -155,7 +163,7 @@ export const ui = {
     workIntro:
       "Trabalhos selecionados de engenharia, com atribuição e espaço para explorar o raciocínio.",
     noData:
-      "Não são exibidos dados reais de empregadores nem benchmarks de produção.",
-    chooseIntro: "Engenharia com um ponto de vista visual.",
+      "As demonstrações independentes usam dados de exemplo. Os resultados se referem ao trabalho descrito.",
+    chooseIntro: "Conectando Design e Engenharia",
   },
 } satisfies Record<Locale, Record<string, string>>;
