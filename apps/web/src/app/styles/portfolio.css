@@ -497,7 +497,6 @@ html[data-hide-safari-tarantula="true"]
   }
   .hero-vertical {
     padding-left: 0.4rem;
-    font-size: 0.44rem;
   }
   .hero-actions {
     gap: 0.7rem;
@@ -566,7 +565,7 @@ html[data-hide-safari-tarantula="true"]
     line-height: 1.02;
   }
   .hero-vertical {
-    font-size: 0.5rem;
+    font-size: 1.125rem;
     padding-left: 0.5rem;
   }
   .hero-bridge {
