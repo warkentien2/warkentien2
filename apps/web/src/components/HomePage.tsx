@@ -18,18 +18,20 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section className="hero hero--portfolio" aria-labelledby="home-heading">
         <div className="hero-introduction">
           <p className="hero-role technical">{t.hero.role} <span>· {labels.location}</span></p>
-          <div className="hero-title-wrap">
+          <div className="hero-title-box">
             <span className="hero-vertical" aria-hidden="true">{t.hero.vertical}</span>
-            <h1 id="home-heading">
-              <span className="hero-title-line">{t.hero.heading}</span>
-              <span className="hero-title-line hero-title-accent">{t.hero.accent}</span>
-            </h1>
-          </div>
-          <p className="hero-bridge">{t.hero.bridge}.</p>
-          <p className="hero-description">{t.hero.body}</p>
-          <div className="hero-actions">
-            <a className="action-button solid" href="#selected-work">{t.hero.primaryAction} <ArrowIcon direction="down" /></a>
-            <ResumeRequest locale={locale} label={t.hero.resumeAction} placement="hero" />
+            <div className="hero-title-wrap">
+              <h1 id="home-heading">
+                <span className="hero-title-line">{t.hero.heading}</span>
+                <span className="hero-title-line hero-title-accent">{t.hero.accent}</span>
+              </h1>
+              <p className="hero-bridge">{t.hero.bridge}.</p>
+              <p className="hero-description">{t.hero.body}</p>
+              <div className="hero-actions">
+                <a className="action-button solid" href="#selected-work">{t.hero.primaryAction} <ArrowIcon direction="down" /></a>
+                <ResumeRequest locale={locale} label={t.hero.resumeAction} placement="hero" />
+              </div>
+            </div>
           </div>
         </div>
         <div className="hero-specimen">
