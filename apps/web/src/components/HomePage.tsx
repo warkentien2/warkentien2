@@ -12,6 +12,9 @@ export function HomePage({ locale }: { locale: Locale }) {
   const labels = ui[locale];
   return (
     <>
+      {process.env.NODE_ENV === "production" && (
+        <script dangerouslySetInnerHTML={{ __html: String.raw`if (/Version\/[\d.]+.*Safari\//.test(navigator.userAgent) && !/(?:Chrome|Chromium|CriOS|FxiOS|Edg|OPR|OPiOS|DuckDuckGo|GSA)/i.test(navigator.userAgent)) document.documentElement.dataset.hideSafariTarantula = "true";` }} />
+      )}
       <section className="hero hero--portfolio" aria-labelledby="home-heading">
         <div className="hero-introduction">
           <p className="hero-role technical">{t.hero.role} <span>· {labels.location}</span></p>

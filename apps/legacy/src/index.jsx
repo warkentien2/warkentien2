@@ -1,6 +1,11 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import './styles/scss/index.scss';
+// Preserve the artwork in development and other browsers while Safari's
+// production rendering issue is investigated.
+if (import.meta.env.PROD && /Version\/[\d.]+.*Safari\//.test(navigator.userAgent) && !/(?:Chrome|Chromium|CriOS|FxiOS|Edg|OPR|OPiOS|DuckDuckGo|GSA)/i.test(navigator.userAgent)) {
+  document.documentElement.dataset.hideSafariTarantula = 'true';
+}
 const specimen = new URLSearchParams(window.location.search).get('specimen');
 const isSpecimen = specimen === 'tarantula' || specimen === 'moth';
 // Keep separate import factories: combining them into one conditional factory

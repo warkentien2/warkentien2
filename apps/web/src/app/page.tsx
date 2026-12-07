@@ -7,7 +7,7 @@ export const metadata = localizedMetadata("en", "", "Philip Warkentien II · Sta
 
 export default function Index() {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body><SiteShell locale="en"><HomePage locale="en" /></SiteShell></body>
     </html>
   );

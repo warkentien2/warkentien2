@@ -17,6 +17,8 @@ html[lang="pt-BR"] .hero--portfolio h1 { font-size: clamp(1.2rem, 7.8cqi, 4.8rem
 .hero-description { margin-top: .75rem; max-width: 49ch; font-size: 1.05rem; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-top: 1.5rem; }
 .hero-actions .action-button { display: inline-flex; align-items: center; gap: 1.5rem; text-decoration: none; }
+html[data-hide-safari-tarantula="true"] .hero--portfolio { grid-template-columns: minmax(0, 1fr); }
+html[data-hide-safari-tarantula="true"] .hero-specimen [data-creature="tarantula"] { display: none; }
 .hero-specimen { align-self: center; min-width: 0; color: var(--ink); }
 .specimen-label { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.1rem 0; color: inherit; font-size: .58rem; }
 .specimen-label a { text-decoration: none; }

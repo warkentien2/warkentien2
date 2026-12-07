@@ -31,6 +31,13 @@ try {
   const context=await browser.newContext({viewport:{width:1280,height:720}, ...(evidence?{recordVideo:{dir:evidence}}:{})});
   if(evidence) await context.tracing.start({screenshots:true,snapshots:true});
   const page=await context.newPage(); page.setDefaultTimeout(30000);
+  // The Safari workaround is limited to the production export, not dev.
+  const safari = await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15'});
+  const safariPage = await safari.newPage();
+  await safariPage.goto(base+'/');
+  assert.equal(await safariPage.locator('.hero-specimen [data-creature="tarantula"]').isVisible(), true, 'Safari retains the tarantula in development');
+  await safari.close();
+
   // Reproduce the misleading Vite entry from the old startup output. A direct
   // visit must reach the canonical site, preserving its path and search.
   await page.goto(`http://127.0.0.1:${legacyPort}/?entry=legacy#selected-work`);

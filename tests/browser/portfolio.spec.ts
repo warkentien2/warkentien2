@@ -70,6 +70,9 @@ test("workbench starts in After hours and keeps a chosen palette", async ({ page
   // before hydration or the effect that restores a saved preference.
   const initial = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const unhydrated = await initial.newPage();
+  await unhydrated.goto("/");
+  await expect(unhydrated.locator(".portfolio-app")).toHaveAttribute("data-palette", "night");
+  await expect(unhydrated.getByLabel("Color palette").first()).toHaveValue("night");
   await unhydrated.goto("/en/workbench/");
   await expect(unhydrated.locator(".portfolio-app")).toHaveAttribute("data-palette", "night");
   const initialWorkbench = unhydrated.locator("#workbench");
