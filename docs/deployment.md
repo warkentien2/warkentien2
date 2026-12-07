@@ -20,7 +20,11 @@ For CLI verification, `gh api repos/warkentien2/warkentien2/pages --jq .build_ty
 
 ## Review locally
 
-Run `npm ci`, `npx playwright install chromium`, `npm run check`, then `npm run preview`. Inspect the modern English root, Portuguese `/pt-BR/`, localized detail pages, the preserved `/2019/` archive, and `/projects/`. Refresh a deep link and verify scripts/styles load from `/_next/`. Verify `/me` and `/me/` reach home, old `/2026/` URLs reach their corresponding pages, and unknown paths return 404. Browser automation covers desktop/mobile viewport and axe checks, static redirects with JavaScript disabled, archive smoke tests, and all 27 motion studies. Real-device and assistive-technology review remains part of final design review.
+Run `npm ci`, `npx playwright install chromium`, and `npm run check`. For final manual review, `npm run preview` builds the current source and serves only assembled `dist/` at `http://127.0.0.1:4173/`. This is the same artifact layout published by the deployment workflow. After an existing successful build/check, `npm run preview:built` can serve that output without another build; it does not incorporate subsequent edits.
+
+While editing, `npm run dev` provides hot reload at `http://127.0.0.1:3000/` with the same public paths. Open the **Current portfolio** address printed after **Portfolio development ready** and use **Dev pages** for the other local pages. Raw Next/Vite app commands are isolated debugging surfaces, not publishing previews. `npm run test:dev` compares the resulting URLs, headings and locales with assembled output, including the archive's return-to-current link and missing-page responses.
+
+Inspect the modern English root, Portuguese `/pt-BR/`, localized detail pages, the preserved `/2019/` archive, and `/projects/`. Refresh a deep link and verify scripts/styles load from `/_next/`. Verify `/me` and `/me/` reach home, old `/2026/` URLs reach their corresponding pages, and unknown paths return 404. Browser automation covers desktop/mobile viewport and axe checks, static redirects with JavaScript disabled, archive smoke tests, and all 27 motion studies. Real-device and assistive-technology review remains part of final design review.
 
 ## Root cutover and archive preservation
 

@@ -42,6 +42,18 @@ test('loopback preview preserves static routes, caching, compression and range r
     assert.match(range.headers.get('content-range'), /^bytes 0-31\//);
     assert.equal((await range.arrayBuffer()).byteLength, 32);
     assert.equal((await fetch(`${base}/2019/`)).status, 200);
+    for (const route of ['/2019', '/projects', '/en/work']) {
+      const redirect = await fetch(base + route, { redirect: 'manual' });
+      assert.equal(redirect.status, 301, route);
+      assert.equal(redirect.headers.get('location'), `${route}/`, route);
+    }
+    const applicationLink = await fetch(`${base}/me?source=application`, {redirect:'manual'});
+    assert.equal(applicationLink.status, 301);
+    assert.equal(applicationLink.headers.get('location'), '/me/?source=application');
+    const domainFile = await fetch(`${base}/CNAME`, {redirect:'manual'});
+    assert.equal(domainFile.status, 200, 'Extensionless static files remain files');
+    assert.match(await domainFile.text(), /warkentien2\.com/);
+    assert.equal((await fetch(`${base}/fonts/`)).status, 404, 'Asset directories do not become preview-only pages');
     assert.equal((await fetch(`${base}/projects/studies/3/`)).status, 200);
     assert.equal((await fetch(`${base}/missing-preview-page/`)).status, 404);
   } finally {

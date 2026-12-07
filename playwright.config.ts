@@ -25,7 +25,9 @@ export default defineConfig({
     ...(captureUI ? { reducedMotion: 'reduce', locale: 'en-US', timezoneId: 'UTC', colorScheme: 'dark' } : {}),
   },
   // Never silently test another worktree's server. Reuse requires an explicit choice.
-  webServer: { command: 'npm run preview', url: baseURL, reuseExistingServer: !process.env.CI && process.env.PORTFOLIO_REUSE_SERVER === '1' },
+  // Checks/evidence already build the artifact. The interactive `preview`
+  // command rebuilds first so a person never unknowingly reviews stale output.
+  webServer: { command: 'npm run preview:built', url: baseURL, reuseExistingServer: !process.env.CI && process.env.PORTFOLIO_REUSE_SERVER === '1' },
   projects: browserProjects.map((project) => ({
     ...project,
     use: { ...project.use, ...(process.env.PORTFOLIO_EVIDENCE_MODE === 'ux' ? { video: { mode: 'on', size: project.use.viewport } } : {}) },

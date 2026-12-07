@@ -1,6 +1,6 @@
 # Review evidence with the existing Playwright stack
 
-Use Node 22.13+, `npm ci`, `npx playwright install chromium`, and a current **`npm run build`**. Evidence commands start the existing static preview themselves and fail if its port is occupied, unless `PORTFOLIO_REUSE_SERVER=1` is deliberately set for a verified server from the same checkout. Set `PORTFOLIO_PORT` for concurrent worktrees. No second browser framework or production server is introduced.
+Use Node 22.13+, `npm ci`, `npx playwright install chromium`, and a current **`npm run build`**. Evidence commands start the existing static preview with `preview:built` themselves and fail if its port is occupied, unless `PORTFOLIO_REUSE_SERVER=1` is deliberately set for a verified server from the same checkout. Set `PORTFOLIO_PORT` for concurrent worktrees. The interactive `npm run preview` command rebuilds before serving; automated evidence intentionally inspects the already-built artifact. No second browser framework or production server is introduced.
 
 ## Static UI: same route/state, before and after
 

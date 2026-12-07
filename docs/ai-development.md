@@ -26,7 +26,7 @@ Spend more reasoning on architecture, new subsystems, state/data ownership, comp
 | --- | --- |
 | Package manager/runtime | npm workspaces, one package-lock.json, Node 22.13+, `.nvmrc` |
 | Modern frontend | Next.js static export, React 19, strict TypeScript; English homepage at `/`, localized details under `/{locale}/` |
-| Original frontend | React 16 + Vite + SCSS; `/` and `/projects/` retain original content |
+| Original frontend | React 16 + Vite + SCSS; `/2019/` and `/projects/` retain original content |
 | Backend/data | No backend, credentials, database, or dynamic service |
 | Type check | `npm run typecheck` runs Next type generation and tsc on the modern app |
 | Production build | `npm run build` builds both apps and assembles only deployable files into `dist/` |

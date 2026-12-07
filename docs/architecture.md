@@ -34,7 +34,11 @@ The modern English homepage is `/`; `/en/` remains a localized alias with the ro
 
 `npm run dev` starts the modern app and archive behind a loopback gateway at `http://localhost:3000/`. English is directly available at the root; the archive, creature embeds, projects and compatibility paths work at the same origin. This mode does not start or expose the private résumé editor. `npm start` adds the résumé editor and uses port 4174. Upstream ports and the gateway port can be overridden per worktree. `npm run dev:web` starts only Next for isolated modern work.
 
-The gateway routes modern paths and assets to Next, `/2019/` and legacy assets to Vite, and (full workspace only) `/resume` and its private API to the résumé process. It only injects the development switcher into top-level HTML. None of this gateway or menu is included in the production artifact.
+The gateway routes modern paths and assets to Next, `/2019/` and legacy assets to Vite, and (full workspace only) `/resume` and its private API to the résumé process. It injects the development switcher script into HTML; the script displays its menu only in the top-level window. None of this gateway or menu is included in the production artifact.
+
+Startup waits for the apps, then advertises only the gateway and its public paths. Child-process logs retain diagnostics but do not advertise isolated app origins. In combined mode, Vite redirects direct HTML visits to the gateway; proxied requests carry a development-only marker to avoid a loop. Isolated `dev:legacy` is still available for archive implementation work. Vite uses MPA mode, so unknown archive and project paths return 404 instead of falling back to the old homepage.
+
+`npm run preview` rebuilds both apps and serves the assembled `dist/`, exactly the directory supplied to the publishing workflow. `preview:built` serves existing output for checks/evidence that already built it. Development regression checks compare route destinations, page headings and languages against the assembled output and exercise the archive banner's return link in both modes.
 
 ## Build composition
 

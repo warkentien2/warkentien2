@@ -17,15 +17,18 @@ npm run dev:web      # raw Next.js only, no legacy app or résumé editor
 npm run dev:legacy   # old portfolio alone, http://127.0.0.1:5173/
 ```
 
-`npm run dev` starts the modern app and archive behind a loopback gateway at port 3000. The root opens directly in English; `/2019/`, embedded creatures, `/projects/`, `/me/` and old `/2026/` links also work. It does not start the private résumé editor. `npm start` (or `pnpm start`) adds the private résumé editor at `/resume` and uses gateway port 4174. Its floating **Dev pages** menu is local only; archive project links never enter public navigation.
+Run these commands from the repository root. `npm run dev` starts the modern app and archive behind a loopback gateway at port 3000. Wait for **Portfolio development ready** and open its **Current portfolio** link. The root opens directly in English; `/2019/`, embedded creatures, `/projects/`, `/me/` and old `/2026/` links also work. The terminal lists the main preview paths; the floating **Dev pages** menu reaches the remaining pages. It does not start the private résumé editor. `npm start` (or `pnpm start`) adds the private résumé editor at `/resume` and uses gateway port 4174. The menu is local only; archive project links never enter public navigation.
 
-Do not run both modes in the same checkout simultaneously: Next permits one dev instance per build directory. The upstream apps use ports 5174 (legacy), 3001 (modern), and 4319 (résumé, full workspace only). Override them with `DEV_LEGACY_PORT`, `DEV_WEB_PORT`, and `DEV_RESUME_PORT`; change the gateway with `DEV_PORT`. Stop with Ctrl+C. `npm run dev:web` and `npm run dev:legacy` remain available for isolated app work.
+Do not run both modes in the same checkout simultaneously: Next permits one dev instance per build directory. The upstream apps use ports 5174 (legacy), 3001 (modern), and 4319 (résumé, full workspace only). These are internal services, not alternate whole-site previews. Their startup links are suppressed; opening the managed legacy server directly redirects browser navigation to the gateway. Override them with `DEV_LEGACY_PORT`, `DEV_WEB_PORT`, and `DEV_RESUME_PORT`; change the gateway with `DEV_PORT`. Stop with Ctrl+C. `npm run dev:web` and `npm run dev:legacy` remain available for isolated app work; they cannot validate whole-site navigation.
 
 ```sh
 npx playwright install chromium
 npm run check        # TypeScript, both builds, artifact tests, browser + axe tests
-npm run preview      # combined output, http://localhost:4173
+npm run preview      # rebuild, then serve the exact publishing artifact at http://localhost:4173
+# npm run preview:built serves an already verified dist/ without rebuilding.
 ```
+
+Use `npm run dev` while editing and `npm run preview` for final route checks. Both put the modern page at `/`, the archive at `/2019/`, and projects at `/projects/`. The production preview has no development menu or résumé editor. `npm run test:dev` compares page identity, language and final URLs across development and assembled output, including archive return navigation, compatibility links and missing-page 404s.
 
 Linux browser setup may require `npx playwright install --with-deps chromium` (CI does this).
 
