@@ -82,3 +82,16 @@ test('local development gateway and private résumé stay out of the production 
     assert.doesNotMatch(await readFile(file, 'utf8'), /__dev\/switcher|portfolio-dev-switcher/);
   }
 });
+
+test('portfolio routes share the original archive favicon', async () => {
+  const archiveIcon = await readFile('apps/legacy/public/logo.png');
+  assert.deepEqual(await readFile('dist/logo.png'), archiveIcon);
+  assert.deepEqual(await readFile('dist/projects/logo.png'), archiveIcon);
+  const fallback = await readFile('dist/favicon.ico');
+  assert.equal(fallback.readUInt16LE(0), 0);
+  assert.equal(fallback.readUInt16LE(2), 1);
+  for (const file of ['dist/index.html', 'dist/en/index.html', 'dist/pt-BR/index.html', 'dist/en/workbench/index.html', 'dist/me/index.html', 'dist/2026/index.html', 'dist/2019/index.html']) {
+    assert.match(await readFile(file, 'utf8'), /rel="(?:shortcut )?icon"[^>]*href="\/logo\.png"/i, file);
+  }
+  assert.match(await readFile('dist/projects/index.html', 'utf8'), /rel="icon" href="logo\.png"/);
+});

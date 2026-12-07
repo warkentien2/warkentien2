@@ -32,7 +32,7 @@ export default async function Layout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale}>
       <body>
         <SiteShell locale={locale}>{children}</SiteShell>
       </body>

@@ -12,9 +12,6 @@ export function HomePage({ locale }: { locale: Locale }) {
   const labels = ui[locale];
   return (
     <>
-      {process.env.NODE_ENV === "production" && (
-        <script dangerouslySetInnerHTML={{ __html: String.raw`if (/Version\/[\d.]+.*Safari\//.test(navigator.userAgent) && !/(?:Chrome|Chromium|CriOS|FxiOS|Edg|OPR|OPiOS|DuckDuckGo|GSA)/i.test(navigator.userAgent)) document.documentElement.dataset.hideSafariTarantula = "true";` }} />
-      )}
       <section className="hero hero--portfolio" aria-labelledby="home-heading">
         <div className="hero-introduction">
           <p className="hero-role technical">{t.hero.role} <span>· {labels.location}</span></p>
@@ -34,9 +31,8 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
           </div>
         </div>
-        <div className="hero-specimen">
-          <div className="specimen-label technical"><span>01 / HTML + CSS + GSAP</span><a href="/2019/">2019 <ArrowIcon /></a></div>
-          <CreatureSpecimen kind="tarantula" locale={locale} eager decorative />
+        <div className="hero-specimen" aria-hidden="true">
+          <CreatureSpecimen kind="tarantula" locale={locale} eager decorative showControls={false} caption={null} />
         </div>
         <div className="hero-foundations">
           <ul aria-label={locale === "en" ? "Specialties" : "Especialidades"}>

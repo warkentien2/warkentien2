@@ -12,14 +12,23 @@
 }
 
 .creature-specimen-page {
-  --specimen-background: #faf8f2;
-  --specimen-body: #17171c;
-  --specimen-highlight: #123ae4;
-  color-scheme: light;
+  --specimen-background: #15151d;
+  --specimen-body: #f7f3eb;
+  --specimen-highlight: #bdc6ff;
+  color-scheme: dark;
 }
 
 .creature-specimen-page--moth {
   color-scheme: dark;
+}
+
+// WebKit paints transparent iframes white. Fill the full hero-sized frame
+// with the selected surface so every browser composites the artwork alike.
+.creature-specimen-page--tarantula,
+.creature-specimen-page--tarantula body,
+.creature-specimen-page--tarantula #root,
+.specimen-canvas--tarantula {
+  background: var(--specimen-background);
 }
 
 .specimen-canvas {
@@ -30,26 +39,8 @@
   isolation: isolate;
 }
 
-.specimen-canvas .tarantula-wrapper {
-  width: 88em;
-  height: 72.25em;
-  font-size: min(1.1vw, 1.25vh);
-  inset: 50% auto auto 50%;
-  transform: translate(-62.5%, -25%) scale(1.25);
-  visibility: visible;
-}
-
-.specimen-canvas .tarantula {
-  overflow: visible;
-  // Its original canvas includes the long entrance and a low body anchor.
-  // Center the visible anatomy rather than that mostly empty archive canvas.
-  left: 8em;
-  top: -9em;
-}
-
-.specimen-canvas .tarantula__info,
-.specimen-canvas .tarantula__wait {
-  display: none;
+.specimen-canvas--tarantula .tarantula__info__arrow path {
+  stroke: var(--specimen-body);
 }
 
 .specimen-canvas .moth-wrapper {
