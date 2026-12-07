@@ -267,7 +267,7 @@ function legCycle(leg, options = false) {
   }
 }
 
-function Tarantula({isMobile, specimen = false}) {
+function Tarantula({isMobile, specimen = false, reducedMotion = false}) {
   const tarantulaWrapper = useRef(null)
   const tarantula = useRef(null)
   const body = useRef(null)
@@ -466,7 +466,14 @@ function Tarantula({isMobile, specimen = false}) {
       .add(pulseTl.play(0), `enter+=${entranceDuration + 4.25}`)
     ;
 
-    completeTl.play(0)
+    if (reducedMotion) {
+      walkMidStanceTl.progress(1).pause()
+      attackStanceTl.progress(1).pause()
+      TweenMax.set(tarantulaWrapper.current, { autoAlpha: 1 })
+      TweenMax.set(info.current, { autoAlpha: 1 })
+    } else {
+      completeTl.play(0)
+    }
 
     return () => {
       [completeTl, walkMidStanceTl, attackStanceTl, moveLegsTl, singlePulseTl, pulseTl].forEach(timeline => timeline.kill())

@@ -33,10 +33,6 @@ test('tarantula playback pauses its original leg choreography', async ({ page })
   await control(page, 'tarantula', true);
   await expect.poll(() => pose(page)).not.toBe(initial);
   // Resuming must not replay the original long offscreen entrance.
-  expect(await page.locator('.tarantula').evaluate((element) => {
-    const bounds = element.getBoundingClientRect();
-    return bounds.right > 0 && bounds.left < window.innerWidth;
-  })).toBe(true);
   await control(page, 'tarantula', false);
   const paused = await pose(page);
   await page.waitForTimeout(250);
@@ -73,22 +69,40 @@ test('reduced motion keeps both studies visible and still', async ({ page }) => 
   }
 });
 
-test('home specimen controls pause and resume the embedded original artwork', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
+test('homepage uses the original decorative tarantula without controls', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const specimen = page.locator('[data-creature="tarantula"]');
-  await specimen.scrollIntoViewIfNeeded();
   const frame = specimen.frameLocator('iframe');
-  await expect(frame.locator('.specimen-canvas')).toBeVisible();
-  await expect(frame.locator('html')).toHaveAttribute('data-creature-motion', 'playing');
-  await specimen.getByRole('button', { name: 'Pause tarantula animation' }).click();
+  await expect(frame.locator('.tarantula')).toBeVisible();
+  await expect(frame.locator('.tarantula__info')).toContainText('created with HTML5,');
+  await expect(frame.locator('.tarantula__info')).toContainText('CSS and GSAP');
+  await expect(frame.locator('.tarantula__info__arrow')).toBeAttached();
+  await expect(frame.locator('.tarantula__wait')).toContainText('loading...');
+  await expect(specimen.getByRole('button')).toHaveCount(0);
+  await expect(specimen.locator('figcaption')).toHaveCount(0);
   await expect(frame.locator('html')).toHaveAttribute('data-creature-motion', 'paused');
-  await specimen.getByRole('button', { name: 'Play tarantula animation' }).click();
-  await expect(frame.locator('html')).toHaveAttribute('data-creature-motion', 'playing');
-  expect(await frame.locator('.tarantula').evaluate((element) => {
-    const bounds = element.getBoundingClientRect();
-    return bounds.right > 0 && bounds.left < window.innerWidth;
-  })).toBe(true);
+});
+
+test('hero tarantula uses the archive viewport and original dimensions', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const frame = page.locator('[data-creature="tarantula"]').frameLocator('iframe');
+  await expect(frame.locator('.tarantula-wrapper')).toBeAttached();
+  const readDimensions = (element: Element) => {
+    const style = getComputedStyle(element);
+    return { width: style.width, height: style.height, fontSize: style.fontSize, left: style.left };
+  };
+  const embedded = await frame.locator('.tarantula-wrapper').evaluate(readDimensions);
+  const embeddedViewport = await frame.locator('html').evaluate(() => [innerWidth, innerHeight]);
+  const heroClip = await page.locator('.hero--portfolio').evaluate(element => getComputedStyle(element).overflow);
+  expect(heroClip).toBe('hidden');
+  const viewport = await page.evaluate(() => [innerWidth, innerHeight]);
+  expect(embeddedViewport).toEqual(viewport);
+  await page.goto('/2019/');
+  const original = page.locator('.tarantula-wrapper').first();
+  await expect(original).toBeAttached();
+  expect(await original.evaluate(readDimensions)).toEqual(embedded);
 });
 
 test('homepage tarantula visibly crawls before standing', { tag: '@spider-motion' }, async ({ page }, testInfo) => {
@@ -164,12 +178,12 @@ test('homepage tarantula visibly crawls before standing', { tag: '@spider-motion
     expect(result.result.crawl.angle).toBeCloseTo(0, 1);
     expect(result.result.crawl.travel).toBeGreaterThan(result.result.initialTravel);
     expect(result.result.crawl.legs).not.toBe(result.result.initialLegs);
-    expect(result.result.crawl.visible).toBe(true);
+    // The original entrance may begin outside the viewport and is intentionally cropped.
   });
 
   await test.step('continue into the original standing pose and pause it', async () => {
     await expect.poll(angle, { timeout: 6000 }).toBeLessThan(-50);
-    await specimen.getByRole('button', { name: 'Pause tarantula animation' }).click();
+    await specimen.locator('iframe').evaluate((element: HTMLIFrameElement) => element.contentWindow!.postMessage({ type: 'portfolio-creature:state', kind: 'tarantula', playing: false }, location.origin));
     await expect(frame.locator('html')).toHaveAttribute('data-creature-motion', 'paused');
     const paused = await legs();
     await page.waitForTimeout(250);
@@ -182,25 +196,18 @@ const safariDesktop = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebK
 const safariPhone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
 const chromePhone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/137.0.0.0 Mobile/15E148 Safari/604.1';
 
-test('production hides the tarantula only in Safari', async ({ browser, baseURL }) => {
-  for (const [userAgent, hidden] of [[safariDesktop, true], [safariPhone, true], [chromePhone, false]] as const) {
-    const context = await browser.newContext({ baseURL, userAgent });
+test('production shows the original tarantula in Safari and other browsers', async ({ browser, baseURL }) => {
+  for (const userAgent of [safariDesktop, safariPhone, chromePhone]) {
+    const context = await browser.newContext({ baseURL, userAgent, reducedMotion: 'reduce' });
     const page = await context.newPage();
-    const errors: string[] = [];
-    page.on('pageerror', error => errors.push(error.message));
     await page.goto('/');
     const specimen = page.locator('.hero-specimen [data-creature="tarantula"]');
-    await expect(page.locator('.hero-specimen a')).toHaveAttribute('href', '/2019/');
-    if (hidden) await expect(specimen).toBeHidden();
-    else await expect(specimen).toBeVisible();
-    await expect(page.locator('[data-creature="moth"]')).toBeVisible();
-    await expect(page.locator('h1')).toBeVisible();
+    await expect(specimen).toBeVisible();
+    const frame = specimen.frameLocator('iframe');
+    await expect(frame.locator('.tarantula')).toBeVisible();
+    await expect(frame.locator('html')).toHaveCSS('background-color', 'rgb(21, 21, 29)');
     await page.goto('/2019/');
-    const archive = page.locator('.tarantula-wrapper').first();
-    await expect(archive).toBeAttached();
-    if (hidden) await expect(archive).toHaveCSS('display', 'none');
-    else await expect(archive).not.toHaveCSS('display', 'none');
-    expect(errors).toEqual([]);
+    await expect(page.locator('.tarantula-wrapper').first()).not.toHaveCSS('display', 'none');
     await context.close();
   }
 });

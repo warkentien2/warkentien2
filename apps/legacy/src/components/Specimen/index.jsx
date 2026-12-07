@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import SpecimenTarantula from './Tarantula';
+import Tarantula from '../Tarantula';
 import Moth from '../Moth';
 import './specimen.scss';
 
@@ -82,7 +82,7 @@ export default function Specimen({ kind }) {
   const progress = reducedMotion ? 1 : motion.progress;
   return (
     <main className={`specimen-canvas specimen-canvas--${kind}`} aria-label={`${kind === 'moth' ? 'Moth' : 'Tarantula'} built with HTML and CSS`}>
-      {kind === 'tarantula' ? <SpecimenTarantula key={`${canvasSize}-${reducedMotion}`} reducedMotion={reducedMotion} /> : (
+      {kind === 'tarantula' ? <Tarantula key={`${canvasSize}-${reducedMotion}`} isMobile={window.innerWidth / window.innerHeight <= 100 / 101} reducedMotion={reducedMotion} /> : (
         <Moth
           bottomAnchorSection={mothAnchor}
           windowSize={{ width: 1, height: 1 }}

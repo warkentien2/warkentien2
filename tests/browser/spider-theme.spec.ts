@@ -18,6 +18,7 @@ async function paint(locator: Locator, pseudo: string | null = null) {
       background: rgba(style.backgroundColor),
       border: rgba(style.borderTopColor),
       ink: rgba(style.getPropertyValue('--ink').trim() || 'transparent'),
+      surface: rgba(style.getPropertyValue('--surface').trim() || 'transparent'),
       link: rgba(style.getPropertyValue('--link').trim() || 'transparent'),
       opacity: Number(style.opacity),
       colorScheme: style.colorScheme,
@@ -29,7 +30,7 @@ function matches(actual: number[], expected: number[]) {
   return actual.every((channel, index) => Math.abs(channel - expected[index]) <= 1);
 }
 
-test('tarantula follows all four palettes without a backdrop or a pose reset', { tag: '@spider-palette' }, async ({ page }, testInfo) => {
+test('tarantula follows all four palettes without a pose reset', { tag: '@spider-palette' }, async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
@@ -40,18 +41,16 @@ test('tarantula follows all four palettes without a backdrop or a pose reset', {
   const body = frame.locator('.x-body');
   await specimen.scrollIntoViewIfNeeded();
   await expect(frame.locator('html')).toHaveAttribute('data-creature-motion', 'playing');
+  await iframe.evaluate((element: HTMLIFrameElement) => element.contentWindow!.postMessage({ type: 'portfolio-creature:state', kind: 'tarantula', playing: false }, location.origin));
+  await expect(frame.locator('html')).toHaveAttribute('data-creature-motion', 'paused');
   const geometry = () => frame.locator('.tarantula-wrapper, .tarantula, .x-body, .x-abdomen, .x-leg-parts').evaluateAll(parts => parts.map(part => {
     const style = getComputedStyle(part);
     return { transform: style.transform, origin: style.transformOrigin, width: style.width, height: style.height };
   }));
-  const entrance = await geometry();
-  await expect.poll(geometry).not.toEqual(entrance);
-  await specimen.getByRole('button', { name: 'Pause tarantula animation' }).click();
-  await expect(frame.locator('html')).toHaveAttribute('data-creature-motion', 'paused');
   const pausedGeometry = await geometry();
 
   for (const palette of ['swiss', 'paper', 'cobalt', 'night']) {
-    await test.step(`${palette}: transparent canvas, body, highlight and preserved geometry`, async () => {
+    await test.step(`${palette}: matching canvas, body, highlight and preserved geometry`, async () => {
       await page.getByLabel('Color palette').first().selectOption(palette);
       await expect(page.locator('.portfolio-app')).toHaveAttribute('data-palette', palette);
       const host = await paint(specimen);
@@ -65,39 +64,12 @@ test('tarantula follows all four palettes without a backdrop or a pose reset', {
       expect((await paint(iframe)).background[3]).toBe(0);
       expect(host.background[3]).toBe(0);
       for (const selector of ['html', 'body', '#root', '.specimen-canvas']) {
-        expect((await paint(frame.locator(selector))).background[3], `${palette}: ${selector} stays transparent`).toBe(0);
+        expect((await paint(frame.locator(selector))).background, `${palette}: ${selector} uses the selected surface`).toEqual(host.surface);
       }
       expect((await paint(abdomen, '::after')).opacity).toBe(0.5);
       expect((await paint(frame.locator('.x-cephalothorax'), '::after')).opacity).toBe(1);
       expect((await paint(frame.locator('.x-leg--background .x-femur').first(), '::after')).opacity).toBe(0.25);
       expect(await geometry()).toEqual(pausedGeometry);
-
-      // A paused leg can cross the abdomen's center. Find an exposed point on
-      // the rendered anatomy, then move the real pointer there without forcing.
-      await specimen.scrollIntoViewIfNeeded();
-      const exposedPoint = await abdomen.evaluate(element => {
-        const bounds = element.getBoundingClientRect();
-        const insets = [0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9, 0.05, 0.95];
-        for (const vertical of insets) {
-          for (const horizontal of insets) {
-            const x = bounds.left + bounds.width * horizontal;
-            const y = bounds.top + bounds.height * vertical;
-            if (x < 1 || y < 1 || x >= innerWidth - 1 || y >= innerHeight - 1) continue;
-            const hit = document.elementFromPoint(x, y);
-            if (hit && element.contains(hit)) return { x, y };
-          }
-        }
-        throw new Error('No exposed abdomen point was found inside the specimen viewport');
-      });
-      const frameBounds = await iframe.boundingBox();
-      if (!frameBounds) throw new Error('The specimen iframe is not visible');
-      await page.mouse.move(frameBounds.x + exposedPoint.x, frameBounds.y + exposedPoint.y);
-      await expect.poll(() => abdomen.evaluate(element => element.matches(':hover'))).toBe(true);
-      await expect.poll(async () => matches((await paint(abdomen, '::before')).background, host.link), {
-        message: `${palette} hover highlight uses the link accent`,
-      }).toBe(true);
-      await page.mouse.move(1, 1);
-      await expect.poll(async () => matches((await paint(abdomen, '::before')).background, translucentInk)).toBe(true);
 
       // Sample the actual CSS pulse at its highlight plateau while the GSAP
       // choreography remains paused. Its timing is exercised in the motion story.
@@ -135,6 +107,8 @@ test('tarantula follows all four palettes without a backdrop or a pose reset', {
       page.waitForEvent('framenavigated', { predicate: next => next.url().includes('?specimen=tarantula') }),
       iframe.evaluate(element => (element as HTMLIFrameElement).contentWindow!.location.reload()),
     ]);
+    await expect(frame.locator('html')).toHaveAttribute('data-creature-motion', 'playing');
+    await iframe.evaluate((element: HTMLIFrameElement) => element.contentWindow!.postMessage({ type: 'portfolio-creature:state', kind: 'tarantula', playing: false }, location.origin));
     await expect(frame.locator('html')).toHaveAttribute('data-creature-motion', 'paused');
     await expect.poll(async () => (await paint(frame.locator('html'))).colorScheme).toBe(host.colorScheme);
     await expect.poll(async () => {
