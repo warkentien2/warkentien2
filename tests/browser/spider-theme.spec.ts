@@ -55,11 +55,11 @@ test('tarantula follows all four palettes without a backdrop or a pose reset', {
       await page.getByLabel('Color palette').first().selectOption(palette);
       await expect(page.locator('.portfolio-app')).toHaveAttribute('data-palette', palette);
       const host = await paint(specimen);
-      const translucentInk = [...host.ink.slice(0, 3), Math.round(host.ink[3] * 0.625)];
+      const translucentInk = [...host.ink.slice(0, 3), Math.round(host.ink[3] * 0.5)];
       await expect.poll(async () => {
         const actual = await paint(abdomen);
         return matches(actual.background, translucentInk) && matches(actual.border, host.ink);
-      }, { message: `${palette} anatomy uses 62.5% ink fill and fully opaque ink borders` }).toBe(true);
+      }, { message: `${palette} anatomy uses 50% ink fill and fully opaque ink borders` }).toBe(true);
       await expect.poll(async () => (await paint(frame.locator('html'))).colorScheme).toBe(host.colorScheme);
       expect((await paint(iframe)).colorScheme).toBe(host.colorScheme);
       expect((await paint(iframe)).background[3]).toBe(0);
