@@ -1,7 +1,7 @@
 // Isolated copy of the 2019 artwork: geometry, opacity, and layering preserved.
 // Semantic colors and a separate pulse name keep palette changes out of /2019/.
 .specimen-canvas--tarantula {
-  --specimen-fill: color-mix(in srgb, var(--specimen-body) 62.5%, transparent);
+  --specimen-fill: color-mix(in srgb, var(--specimen-body) 50%, transparent);
   color: var(--specimen-body);
 
   $border: 1px dashed var(--specimen-body);
