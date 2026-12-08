@@ -34,6 +34,7 @@ export default function Specimen({ kind }) {
         if (['light', 'dark', 'normal'].includes(next.colorScheme)) {
           document.documentElement.style.colorScheme = next.colorScheme;
         }
+        window.parent.postMessage({ type: 'portfolio-creature:painted', kind }, window.location.origin);
         return;
       }
       if (!next || next.type !== 'portfolio-creature:state' || next.kind !== kind || typeof next.playing !== 'boolean') return;

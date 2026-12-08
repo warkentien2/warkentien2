@@ -82,3 +82,13 @@ test('local development gateway and private résumé stay out of the production 
     assert.doesNotMatch(await readFile(file, 'utf8'), /__dev\/switcher|portfolio-dev-switcher/);
   }
 });
+
+test('the archive favicon is available across exported routes', async () => {
+  const original = await readFile('apps/legacy/public/logo.png');
+  assert.deepEqual(await readFile('dist/logo.png'), original);
+  assert.deepEqual((await readFile('dist/favicon.ico')).subarray(0, 4), Buffer.from([0, 0, 1, 0]));
+  for (const file of ['dist/index.html', 'dist/en/index.html', 'dist/pt-BR/index.html', 'dist/en/work/index.html', 'dist/me/index.html', 'dist/2026/index.html']) {
+    assert.match(await readFile(file, 'utf8'), /rel="(?:shortcut )?icon"[^>]*href="\/logo\.png"/);
+  }
+  assert.match(await readFile('dist/2019/index.html', 'utf8'), /href="\/logo\.png"/);
+});

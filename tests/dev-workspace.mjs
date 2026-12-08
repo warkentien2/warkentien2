@@ -35,19 +35,21 @@ try {
   const safari = await browser.newContext({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15'});
   const safariPage = await safari.newPage();
   await safariPage.goto(base+'/');
-  assert.equal(await safariPage.locator('.hero-specimen [data-creature="tarantula"]').isVisible(), true, 'Safari retains the tarantula in development');
+  await safariPage.locator('.hero-specimen [data-creature="tarantula"]').waitFor({ state: 'visible' });
   await safari.close();
 
   // Reproduce the misleading Vite entry from the old startup output. A direct
   // visit must reach the canonical site, preserving its path and search.
   await page.goto(`http://127.0.0.1:${legacyPort}/?entry=legacy#selected-work`);
   await page.waitForURL(base+'/?entry=legacy#selected-work');
+  await page.locator('h1').waitFor({ state: 'visible' });
   assert.match(await page.locator('h1').innerText(), /COMPLEX UI/);
   if(evidence) await page.screenshot({path:path.join(evidence,'dev-canonical-entry.png')});
   await page.goto(`http://127.0.0.1:${legacyPort}/2019/`);
   await page.waitForURL(base+'/2019/');
   await page.getByRole('link',{name:'Visit the current portfolio'}).click();
   await page.waitForURL(base+'/');
+  await page.locator('h1').waitFor({ state: 'visible' });
   assert.match(await page.locator('h1').innerText(), /COMPLEX UI/);
   if(evidence) await page.screenshot({path:path.join(evidence,'dev-archive-return.png')});
   const expected=[['/','h1','COMPLEX UI'],['/2019/','h1','Philip'],['/projects/','h2','Motion Expert'],['/pt-BR/','h1',''], ...(!portfolioOnly ? [['/resume','h1','Sample Person']] : [])];
@@ -131,6 +133,7 @@ try {
     await page.goto(productionBase+'/2019/');
     await page.getByRole('link',{name:'Visit the current portfolio'}).click();
     await page.waitForURL(productionBase+'/');
+    await page.locator('h1').waitFor({ state: 'visible' });
     assert.match(await page.locator('h1').innerText(),/COMPLEX UI/);
     if(evidence) {
       await page.screenshot({path:path.join(evidence,'built-archive-return.png')});
