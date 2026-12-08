@@ -18,7 +18,7 @@ async function paint(locator: Locator, pseudo: string | null = null) {
       background: rgba(style.backgroundColor),
       border: rgba(style.borderTopColor),
       ink: rgba(style.getPropertyValue('--ink').trim() || 'transparent'),
-      link: rgba(style.getPropertyValue('--link').trim() || 'transparent'),
+      highlight: rgba(style.getPropertyValue('--creature-highlight').trim() || 'transparent'),
       opacity: Number(style.opacity),
       colorScheme: style.colorScheme,
     };
@@ -93,8 +93,8 @@ test('tarantula follows all four palettes without a backdrop or a pose reset', {
       if (!frameBounds) throw new Error('The specimen iframe is not visible');
       await page.mouse.move(frameBounds.x + exposedPoint.x, frameBounds.y + exposedPoint.y);
       await expect.poll(() => abdomen.evaluate(element => element.matches(':hover'))).toBe(true);
-      await expect.poll(async () => matches((await paint(abdomen, '::before')).background, host.link), {
-        message: `${palette} hover highlight uses the link accent`,
+      await expect.poll(async () => matches((await paint(abdomen, '::before')).background, host.highlight), {
+        message: `${palette} hover highlight uses the spider accent`,
       }).toBe(true);
       await page.mouse.move(1, 1);
       await expect.poll(async () => matches((await paint(abdomen, '::before')).background, translucentInk)).toBe(true);
@@ -113,8 +113,8 @@ test('tarantula follows all four palettes without a backdrop or a pose reset', {
         animation.pause();
         animation.currentTime = Number(timing.delay) + Number(timing.duration) * 0.35;
       });
-      await expect.poll(async () => matches((await paint(abdomen, '::before')).background, host.link), {
-        message: `${palette} pulse highlight uses the link accent`,
+      await expect.poll(async () => matches((await paint(abdomen, '::before')).background, host.highlight), {
+        message: `${palette} pulse highlight uses the spider accent`,
       }).toBe(true);
       await body.evaluate(element => element.classList.remove('glow'));
       await expect.poll(async () => matches((await paint(abdomen, '::before')).background, translucentInk)).toBe(true);
@@ -139,7 +139,7 @@ test('tarantula follows all four palettes without a backdrop or a pose reset', {
     await expect.poll(async () => (await paint(frame.locator('html'))).colorScheme).toBe(host.colorScheme);
     await expect.poll(async () => {
       const actual = await paint(abdomen);
-      return matches(actual.background, [...host.ink.slice(0, 3), Math.round(host.ink[3] * 0.625)])
+      return matches(actual.background, [...host.ink.slice(0, 3), Math.round(host.ink[3] * 0.5)])
         && matches(actual.border, host.ink);
     }).toBe(true);
   });

@@ -9,7 +9,7 @@
 .specimen[data-creature="tarantula"] {
   --creature-background: var(--surface);
   --creature-body: var(--ink);
-  --creature-highlight: var(--link);
+  --creature-highlight: var(--cobalt);
   color: var(--creature-body);
   background: transparent;
 }

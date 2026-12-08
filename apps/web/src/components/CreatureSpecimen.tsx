@@ -49,6 +49,7 @@ export function CreatureSpecimen({
   const iframe = useRef<HTMLIFrameElement>(null);
   const { palette } = usePreferences();
   const [readyRevision, setReadyRevision] = useState(0);
+  const [painted, setPainted] = useState(false);
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(true);
@@ -69,6 +70,7 @@ export function CreatureSpecimen({
     const receiveReady = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== iframe.current?.contentWindow) return;
       if (event.data?.type === "portfolio-creature:ready" && event.data.kind === kind) setReadyRevision(revision => revision + 1);
+      if (event.data?.type === "portfolio-creature:painted" && event.data.kind === kind) setPainted(true);
     };
     updatePreference();
     updateVisibility();
@@ -138,10 +140,14 @@ export function CreatureSpecimen({
         <iframe
           ref={iframe}
           className={styles.frame}
+          style={{ visibility: (kind === "moth" ? ready : painted) ? "visible" : "hidden" }}
           src={`/2019/?specimen=${kind}`}
           title={`${name} — ${t.title}`}
           loading={eager ? "eager" : "lazy"}
-          onLoad={() => iframe.current?.contentWindow?.postMessage({ type: "portfolio-creature:hello", kind }, window.location.origin)}
+          onLoad={() => {
+            setPainted(false);
+            iframe.current?.contentWindow?.postMessage({ type: "portfolio-creature:hello", kind }, window.location.origin);
+          }}
           tabIndex={-1}
           aria-hidden={decorative || undefined}
         />

@@ -1,10 +1,10 @@
 "use client";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useState } from "react";
 import { isPalette, palettes, type Palette } from "../content/portfolio";
 import { ui } from "../content/interface";
 import type { Locale } from "../content/site";
 
-const defaultPalette: Palette = "night";
+const defaultPalette: Palette = "swiss";
 
 const Preferences = createContext<{
   palette: Palette;
@@ -16,6 +16,7 @@ export function PreferencesProvider({
   children: React.ReactNode;
 }) {
   const [palette, updatePalette] = useState<Palette>(defaultPalette);
+  const [mounted, setMounted] = useState(false);
   useEffect(() => {
     try {
       const saved = localStorage.getItem("portfolio-palette");
@@ -23,9 +24,16 @@ export function PreferencesProvider({
     } catch {
       /* Private browsing still gets the default. */
     }
+    let active = true;
+    document.fonts.ready.then(() => { if (active) setMounted(true); });
+    return () => { active = false; };
   }, []);
+  useLayoutEffect(() => {
+    if (mounted) document.documentElement.classList.remove("appearance-loading");
+  }, [mounted]);
   function setPalette(next: Palette) {
     updatePalette(next);
+    document.documentElement.dataset.palette = next;
     try {
       localStorage.setItem("portfolio-palette", next);
     } catch {
