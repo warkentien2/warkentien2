@@ -9,6 +9,9 @@ export function InitialAppearance() {
           const saved = localStorage.getItem('portfolio-palette');
           if (['swiss', 'paper', 'cobalt', 'night'].includes(saved)) root.dataset.palette = saved;
         } catch {}
+        try {
+          if (sessionStorage.getItem('portfolio-progress-note') === 'dismissed') root.dataset.progressNoteDismissed = 'true';
+        } catch {}
         // Early keyboard navigation must never be blocked by the loading state.
         document.addEventListener('focusin', () => root.classList.remove('appearance-loading'), { once: true });
         // Keep the page usable if hydration or a font request fails.

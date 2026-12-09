@@ -6,6 +6,7 @@ import { CreatureSpecimen } from "./CreatureSpecimen";
 import { Gallery } from "./Gallery";
 import { ArrowIcon } from "./ArrowIcon";
 import { ResumeRequest } from "./ResumeRequest";
+import { ProgressNotice } from "./ProgressNotice";
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = home[locale];
@@ -46,9 +47,11 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <ProgressNotice locale={locale} />
+
       <div className="work-heading section-block">
         <p className="technical">{labels.selected} / 01—06</p>
-        <h2>{labels.exhibit}</h2>
+        <h2 id="selected-work-heading" tabIndex={-1}>{labels.exhibit}</h2>
       </div>
       <Gallery locale={locale} />
 
