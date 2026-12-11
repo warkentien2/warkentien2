@@ -1,0 +1,7 @@
+.privacy { flex-basis: 100%; font-size: 0.85rem; }
+.privacy summary { cursor: pointer; width: fit-content; text-decoration: underline; text-underline-offset: 0.2em; }
+.content { max-width: 66ch; margin-top: 1rem; font-family: var(--font-body); line-height: 1.6; letter-spacing: normal; text-transform: none; }
+.content p { margin: 0.75rem 0; }
+.content button { padding: 0.55rem 0.85rem; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; }
+.links a { text-decoration: underline; text-underline-offset: 0.2em; }

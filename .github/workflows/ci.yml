@@ -6,9 +6,13 @@ on:
     branches: [master]
 permissions:
   contents: read
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.1.0
@@ -22,6 +26,8 @@ jobs:
         run: npm run evidence:ux -- --name ci-navigation
       - name: Record spider palette, motion and résumé contact choices
         run: npm run evidence:ux -- --name ci-final-polish --grep '@spider-motion|@spider-palette|@resume-contact'
+      - name: Record blocked analytics and privacy choices
+        run: npm run evidence:ux -- --name ci-privacy --grep '@privacy-evidence'
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
