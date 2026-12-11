@@ -68,7 +68,7 @@ GitHub documents a 100 GB/month **soft** Pages bandwidth limit and possible thro
 
 ## Domain checks and account protections
 
-Passive checks on 2026-12-11 observed HTTP apex, HTTP www and HTTPS www redirecting with 301 to HTTPS apex; `/`, `/me/`, `/projects/` and `/2019/` returned 200. `/me/` is an HTML compatibility redirect, not an HTTP 301. The executor uses a TLS proxy, so these observations are not an independent inspection of the origin certificate or DNS. No domain changes were made.
+Passive checks on 2026-12-11 observed HTTP apex, HTTP www and HTTPS www redirecting with 301 to HTTPS apex; `/`, `/me/`, `/projects/` and `/2019/` returned 200. `/me/` is an HTML compatibility redirect, not an HTTP 301. A Google Public DNS-over-HTTPS lookup returned the four GitHub Pages apex A records and the `www` CNAME to `warkentien2.github.io`. The expected `_github-pages-challenge-warkentien2.warkentien2.com` TXT name returned NXDOMAIN. This does not inspect the account's verification status; check the generated name/value in account Settings → Pages. The executor's HTTPS requests use a TLS proxy, so the origin certificate was not independently inspected. No domain changes were made.
 
 At account level, retain GitHub's **Enforce HTTPS**, verify ownership under account Settings → Pages, and retain the required DNS TXT verification record. Verification helps prevent domain takeover. Avoid wildcard DNS records; preserve unrelated mail records. The working apex/www redirects do not prove account-level domain verification is enabled. Use 2FA/passkeys and recovery methods on GitHub and the domain registrar; these are account settings, not code changes.
 
