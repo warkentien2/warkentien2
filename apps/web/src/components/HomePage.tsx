@@ -29,14 +29,14 @@ export function HomePage({ locale }: { locale: Locale }) {
               <p className="hero-bridge">{t.hero.bridge}.</p>
               <p className="hero-description">{t.hero.body}</p>
               <div className="hero-actions">
-                <a className="action-button solid" href="#selected-work">{t.hero.primaryAction} <ArrowIcon direction="down" /></a>
+                <a className="action-button solid" href="#selected-work" data-analytics-event="link-selected-work">{t.hero.primaryAction} <ArrowIcon direction="down" /></a>
                 <ResumeRequest locale={locale} label={t.hero.resumeAction} placement="hero" />
               </div>
             </div>
           </div>
         </div>
         <div className="hero-specimen">
-          <div className="specimen-label technical"><span>01 / HTML + CSS + GSAP</span><a href="/2019/">2019 <ArrowIcon /></a></div>
+          <div className="specimen-label technical"><span>01 / HTML + CSS + GSAP</span><a href="/2019/" data-analytics-event="link-archive">2019 <ArrowIcon /></a></div>
           <CreatureSpecimen kind="tarantula" locale={locale} eager decorative />
         </div>
         <div className="hero-foundations">
@@ -104,11 +104,11 @@ export function HomePage({ locale }: { locale: Locale }) {
         <div>
           <p className="technical">{t.career.eyebrow}</p><h2 id="career-heading">{t.career.title}</h2>
           <p>{t.career.body}</p>
-          <Link className="text-link" href={`/${locale}/about/`}>{t.career.linkLabel} <ArrowIcon /></Link>
+          <Link className="text-link" href={`/${locale}/about/`} data-analytics-event="link-career">{t.career.linkLabel} <ArrowIcon /></Link>
         </div>
         <div className="working-style">
           <p className="technical">{t.workingStyle.tools}</p><h3>{t.workingStyle.title}</h3><p>{t.workingStyle.body}</p>
-          <Link className="text-link" href={`/${locale}/journal/`}>{labels.readArticles} <ArrowIcon /></Link>
+          <Link className="text-link" href={`/${locale}/journal/`} data-analytics-event="link-articles">{labels.readArticles} <ArrowIcon /></Link>
         </div>
       </section>
     </>

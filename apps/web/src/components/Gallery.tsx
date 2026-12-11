@@ -20,6 +20,7 @@ import { Artwork } from "./Artwork";
 import { CaseStudy } from "./CaseStudy";
 import { Workbench } from "./Workbench";
 import { ArrowIcon } from "./ArrowIcon";
+import { actionEvent } from "../content/analytics-actions";
 
 function destination(tile: TileDefinition, locale: Locale) {
   return tile.caseStudy
@@ -126,6 +127,7 @@ export function Gallery({ locale }: { locale: Locale }) {
                     className="tile-link"
                     href={destination(tile, locale)}
                     onClick={(event) => expand(event, tile)}
+                    data-analytics-event={`card-${tile.id}`}
                   >
                     {content.title}
                   </Link>
@@ -135,7 +137,7 @@ export function Gallery({ locale }: { locale: Locale }) {
               {content.actions && (
                 <div className="tile-actions">
                   {content.actions.map((action) => (
-                    <a key={action.href} href={action.href}>{action.label} <ArrowIcon /></a>
+                    <a key={action.href} href={action.href} data-analytics-event={actionEvent(action.href)}>{action.label} <ArrowIcon /></a>
                   ))}
                 </div>
               )}
@@ -205,7 +207,7 @@ export function Gallery({ locale }: { locale: Locale }) {
                   {tileCopy[locale][selected.id].actions && (
                     <div className="exhibit-actions">
                       {tileCopy[locale][selected.id].actions?.map((action) => (
-                        <a className="action-button solid" key={action.href} href={action.href}>{action.label} <ArrowIcon /></a>
+                        <a className="action-button solid" key={action.href} href={action.href} data-analytics-event={actionEvent(action.href)}>{action.label} <ArrowIcon /></a>
                       ))}
                     </div>
                   )}
