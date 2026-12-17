@@ -6,6 +6,13 @@ test('sample chart supports keyboard selection and keeps its table aligned', asy
   await page.goto('/en/work/data-visualization/');
   const demo = page.locator('[data-chart-demo]');
   await expect(demo).toContainText('Original demonstration with sample data.');
+  // The plotted line, legend, selected values and table key must identify the same series.
+  for (const [id, color] of [['A', 'rgb(8, 18, 51)'], ['B', 'rgb(53, 127, 230)'], ['C', 'rgb(111, 59, 191)']]) {
+    await expect(demo.locator(`svg [data-series="${id}"] polyline`)).toHaveCSS('stroke', color);
+    const keys = demo.locator(`[data-series="${id}"] > span[aria-hidden="true"], tr[data-series="${id}"] th span`);
+    await expect(keys).toHaveCount(3);
+    for (const key of await keys.all()) await expect(key).toHaveCSS('background-color', color);
+  }
   const initial = demo.getByRole('button', { name: /^Period 1\./ });
   await initial.focus();
   await initial.press('End');

@@ -1,13 +1,17 @@
 .demo {
-  --chart-series-a: var(--acid, #e3ff6b);
-  --chart-series-b: #ffac76;
-  --chart-series-c: #b7c4ff;
-  --chart-rule: color-mix(in srgb, var(--on-dark) 28%, var(--dark));
+  /* Match the three-series default in scroll-chart. Keep marker shapes and dashes distinct. */
+  --chart-series-a: #081233;
+  --chart-series-b: #357fe6;
+  --chart-series-c: #6f3bbf;
+  --chart-paper: #fff;
+  --chart-text: #081233;
+  --chart-rule: color-mix(in srgb, var(--chart-text) 28%, var(--chart-paper));
   min-width: 0;
   margin-block: 2rem;
+  border: 1px solid var(--line);
   padding: clamp(1rem, 3vw, 2rem);
-  background: var(--dark);
-  color: var(--on-dark);
+  background: var(--chart-paper);
+  color: var(--chart-text);
 }
 
 .heading {
@@ -72,7 +76,7 @@
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--on-dark) var(--dark);
+  scrollbar-color: var(--chart-text) var(--chart-paper);
   scroll-behavior: auto;
 }
 
@@ -101,17 +105,17 @@
 }
 
 .axisLabel {
-  fill: var(--on-dark);
+  fill: var(--chart-text);
   font: 12px var(--font-mono);
 }
 
 .selection {
-  fill: var(--on-dark);
-  opacity: 0.07;
+  fill: var(--chart-text);
+  opacity: 0.04;
 }
 
 .crosshair {
-  stroke: var(--on-dark);
+  stroke: var(--chart-text);
   stroke-width: 1;
   opacity: 0.6;
 }
@@ -129,7 +133,7 @@
 
 .point {
   fill: var(--series-color);
-  stroke: var(--dark);
+  stroke: var(--chart-paper);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
@@ -145,7 +149,7 @@
 }
 
 .periodControl:focus-visible {
-  outline: 2px solid var(--on-dark);
+  outline: 2px solid var(--chart-text);
   outline-offset: -3px;
 }
 
@@ -179,13 +183,13 @@
 
 .table td[data-selected="true"],
 .table th[data-selected="true"] {
-  background: color-mix(in srgb, var(--on-dark) 9%, var(--dark));
+  background: color-mix(in srgb, var(--chart-series-b) 10%, var(--chart-paper));
   box-shadow: inset 1px 0 var(--chart-rule), inset -1px 0 var(--chart-rule);
   font-weight: 700;
 }
 
 .tableScroll:focus-visible {
-  outline: 2px solid var(--on-dark);
+  outline: 2px solid var(--chart-text);
   outline-offset: 3px;
 }
 
