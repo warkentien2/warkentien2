@@ -39,3 +39,26 @@ export const chartCopy = {
     walkthrough: "Solicitar uma apresentação privada das animações",
   },
 } satisfies Record<Locale, Record<string, string>>;
+
+export const chartScreenshotCopy = {
+  en: {
+    synchronized: {
+      alt: "Weekly order bars aligned with the matching week and order count in the table below",
+      caption: "Scrolling the table keeps each week and its bar aligned.",
+    },
+    mobile: {
+      alt: "Stacked revenue bars on a narrow screen, scrolled to the later months with the left value axis still visible",
+      caption: "On a narrow screen, the value axis stays visible as you scroll.",
+    },
+  },
+  "pt-BR": {
+    synchronized: {
+      alt: "Barras de pedidos por semana alinhadas às semanas e aos totais na tabela abaixo",
+      caption: "Ao rolar a tabela, cada semana permanece alinhada à sua barra.",
+    },
+    mobile: {
+      alt: "Barras empilhadas de receita em tela estreita, com os últimos meses e o eixo de valores à esquerda visíveis",
+      caption: "Em telas estreitas, o eixo de valores continua visível durante a rolagem.",
+    },
+  },
+} satisfies Record<Locale, Record<"synchronized" | "mobile", { alt: string; caption: string }>>;

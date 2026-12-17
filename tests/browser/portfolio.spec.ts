@@ -18,6 +18,40 @@ for (const locale of ["en", "pt-BR"]) {
   }
 }
 
+
+const chartEvidence = {
+  en: {
+    heroCaption: "Independent demonstration · Sample data",
+    scope: "They are not captures of Apple software.",
+  },
+  "pt-BR": {
+    heroCaption: "Demonstração independente · Dados de exemplo",
+    scope: "Não são imagens de um produto da Apple.",
+  },
+};
+for (const [locale, copy] of Object.entries(chartEvidence)) {
+  test(`${locale} chart case shows real reconstruction screenshots and keeps the live example`, async ({ page }) => {
+    await page.goto(`/${locale}/work/data-visualization/`);
+    const hero = page.locator('article > [data-artwork="demo"]');
+    await expect(hero.locator("figcaption")).toHaveText(copy.heroCaption);
+    await expect(hero.locator("img")).toHaveAttribute("src", "/images/chart-dual-axis-1280.webp");
+    await expect(page.getByText(copy.scope, { exact: false })).toBeVisible();
+
+    const examples = page.locator(".chart-screenshots img");
+    await expect(examples).toHaveCount(2);
+    await expect(examples.nth(0)).toHaveAttribute("src", "/images/chart-synchronized-960.webp");
+    await expect(examples.nth(1)).toHaveAttribute("src", "/images/chart-mobile-480.webp");
+    for (const img of [hero.locator("img"), ...await examples.all()]) {
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toHaveAttribute("alt", /\S/);
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) =>
+        el.complete && el.naturalWidth > 0 && Math.abs(el.naturalWidth / el.naturalHeight - Number(el.getAttribute("width")) / Number(el.getAttribute("height"))) < 0.01
+      )).toBe(true);
+    }
+    await expect(page.locator("[data-chart-demo]")).toBeVisible();
+  });
+}
+
 test("six selected work cards show actual projects, filter, and expand by keyboard", { tag: "@journey" }, async ({ page }, testInfo) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
@@ -31,6 +65,7 @@ test("six selected work cards show actual projects, filter, and expand by keyboa
   }
   await expect(page.locator('[data-tile="impossible"]')).toContainText("Original work");
   await expect(page.locator('[data-tile="systems"]')).toContainText("Concept illustration");
+  await expect(page.locator('[data-tile="data"]')).toContainText("Demo screenshot");
   await expect(page.getByRole("link", { name: "Play Desert Racer", exact: false })).toHaveAttribute("href", /^https:\/\/000699350\.deployed\.codepen\.website\//);
   await expect(page.getByRole("link", { name: "Play Curious Geckos", exact: false })).toHaveAttribute("href", "https://codepen.io/warkentien2/full/jOJJwEp");
   await page.getByRole("button", { name: "Case studies (3)", exact: true }).click();

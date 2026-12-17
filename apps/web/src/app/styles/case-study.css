@@ -46,6 +46,46 @@
   height: clamp(220px, 36vw, 500px);
   margin-bottom: 3rem;
 }
+.case-study > .artwork[data-artwork="demo"] {
+  height: auto;
+  border: 1px solid var(--line);
+}
+.case-study > .artwork[data-artwork="demo"] img {
+  display: block;
+  height: auto;
+}
+.case-study > .artwork[data-artwork="demo"] figcaption {
+  position: static;
+  width: auto;
+}
+.chart-screenshots {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.chart-screenshots figure {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+}
+.chart-screenshots img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.chart-screenshots figcaption {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .chart-screenshots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .case-study > .race-art {
   height: 340px;
   margin-bottom: 3rem;
