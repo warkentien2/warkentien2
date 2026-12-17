@@ -39,13 +39,15 @@ test("modern production files are independent of design services and private ref
     assert.doesNotMatch(file, /(?:stitch|\.zip|DESIGN\.md)/i);
     if (!/\.(html|css|js|txt)$/.test(file)) continue;
     const content = await readFile(file, "utf8");
+    assert.doesNotMatch(content, /CHART_PACKAGES_READ|NODE_AUTH_TOKEN|npm\.pkg\.github\.com|warkentien2-scroll-chart-[\d.]+\.tgz/);
     assert.doesNotMatch(
       content,
       /lh3\.googleusercontent\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.tailwindcss\.com|stitch\.withgoogle|docs\/design/,
     );
+    // Match the disallowed standalone figure without flagging amounts such as $24,200.
     assert.doesNotMatch(
       content,
-      /CSS Falcon|12M\+ Monthly|4,200|1,000,000\+|zero-jank|66% LCP|engineering.hour savings/i,
+      /CSS Falcon|12M\+ Monthly|(?<!\d)4,200|1,000,000\+|zero-jank|66% LCP|engineering.hour savings/i,
     );
   }
   for (const name of ["syne", "hanken-grotesk", "jetbrains-mono"]) {
