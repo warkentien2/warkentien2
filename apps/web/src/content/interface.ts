@@ -29,6 +29,7 @@ export const ui = {
     cobalt: "Cobalt studio",
     night: "After hours",
     conceptual: "Concept illustration",
+    demoScreenshot: "Demo screenshot",
     workbench: "Design System Workbench",
     workbenchIntro:
       "One set of components. Different expressions. Try the controls and inspect the tokens.",
@@ -110,6 +111,7 @@ export const ui = {
     night: "Após o expediente",
     conceptual:
       "Ilustração conceitual",
+    demoScreenshot: "Captura da demonstração",
     workbench: "Bancada de Design System",
     workbenchIntro:
       "Um conjunto de componentes. Diferentes expressões. Experimente os controles e inspecione os tokens.",

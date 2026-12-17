@@ -5,6 +5,7 @@ import { experimentLinks, type CaseSlug } from "../content/portfolio";
 import { ui } from "../content/interface";
 import { Artwork, RaceArtwork } from "./Artwork";
 import { ChartDemo } from "./ChartDemo";
+import { ChartScreenshots } from "./ChartScreenshots";
 import { chartCopy } from "../content/chart-demo";
 import { Workbench } from "./Workbench";
 import { ArrowIcon } from "./ArrowIcon";
@@ -60,7 +61,12 @@ export function CaseStudy({
           <p>{section.text}</p>
         </section>
       ))}
-      {slug === "data-visualization" && <ChartDemo locale={locale} />}
+      {slug === "data-visualization" && (
+        <>
+          <ChartScreenshots locale={locale} />
+          <ChartDemo locale={locale} />
+        </>
+      )}
       {slug === "design-systems" && <Workbench locale={locale} sectionId="case-workbench" />}
       {slug === "creative-engineering" && (
         <>

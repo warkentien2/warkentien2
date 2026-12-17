@@ -13,13 +13,18 @@ export function Artwork({
   caption?: boolean;
 }) {
   const asset = imageAssets[name];
-  const original = asset.kind === "work";
+  const labels = ui[locale];
+  const attribution = asset.kind === "demo" ? labels.originalDemo
+    : asset.kind === "work" ? labels.originalWork
+    : labels.conceptual;
   return (
     <figure className="artwork" data-artwork={asset.kind}>
       <img
         src={asset.src}
         srcSet={asset.srcSet}
-        sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"
+        sizes={asset.kind === "demo" && caption
+          ? "(max-width: 640px) 100vw, (max-width: 1200px) 90vw, 1100px"
+          : "(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"}
         width={asset.width}
         height={asset.height}
         alt={asset.alt[locale]}
@@ -28,7 +33,7 @@ export function Artwork({
       />
       {caption && (
         <figcaption>
-          {original ? ui[locale].originalWork : ui[locale].conceptual}
+          {attribution}
         </figcaption>
       )}
     </figure>

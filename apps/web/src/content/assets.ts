@@ -16,7 +16,7 @@ export interface ImageAsset {
   srcSet?: string;
   width: number;
   height: number;
-  kind: "illustration" | "work";
+  kind: "illustration" | "work" | "demo";
   alt: Record<Locale, string>;
 }
 
@@ -40,12 +40,15 @@ export const imageAssets: Record<ImageId, ImageAsset> = {
     alt: { en: "Illustration introducing frontend performance", "pt-BR": "Ilustração sobre performance frontend" },
   },
   visualization: {
-    src: "/images/visualization-512.webp",
-    srcSet: "/images/visualization-256.webp 256w, /images/visualization-512.webp 512w",
-    width: 512,
-    height: 512,
-    kind: "illustration",
-    alt: { en: "Illustration introducing data visualization", "pt-BR": "Ilustração sobre visualização de dados" },
+    src: "/images/chart-dual-axis-1280.webp",
+    srcSet: "/images/chart-dual-axis-640.webp 640w, /images/chart-dual-axis-1280.webp 1280w",
+    width: 1280,
+    height: 600,
+    kind: "demo",
+    alt: {
+      en: "Stacked monthly revenue bars with a margin line, a percentage axis, and a shared tooltip",
+      "pt-BR": "Barras empilhadas de receita mensal com linha de margem, eixo percentual e tooltip compartilhado",
+    },
   },
   enterprise: {
     src: "/images/enterprise-512.webp",
