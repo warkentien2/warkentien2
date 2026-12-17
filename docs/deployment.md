@@ -4,6 +4,31 @@
 
 GitHub Pages must use **GitHub Actions** to publish the assembled `dist/` artifact. `master` contains application source, not a ready-to-serve website. The custom domain is `warkentien2.com`, with HTTPS enabled; GoDaddy manages DNS and does not need to run the application. The old `gh-pages` branch is retained as a rollback source.
 
+## Live revenue sample
+
+The public workspace and PR validation need only `npm ci`. They provide the same synthetic figures, year selector and accessible table. The trusted Pages build also installs the version pinned in [deploy.yml](../.github/workflows/deploy.yml) using GitHub Packages. Next.js chooses the corresponding TypeScript paths at build time. The release fails if the live component is missing. Site visitors never sign in or contact the package registry.
+
+### One-time setup before deploying
+
+1. Confirm `@warkentien2/scroll-chart@0.1.0` has been published privately to GitHub Packages. Keep the public portfolio out of the package's **Manage Actions access** list. [GitHub warns that forks can inherit package access](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility#ensuring-workflow-access-to-your-package).
+2. In [Settings → Environments](https://github.com/warkentien2/warkentien2/settings/environments), create `chart-package`. Under **Deployment branches and tags**, select **Selected branches and tags** and add only the branch `master`.
+3. Add an environment secret named `CHART_PACKAGES_READ`. Use a classic GitHub token with only `read:packages` from an account that can read the package. Limit its lifetime and replace it before expiry. Keep the value out of source, chat, PRs and repository-wide secrets.
+4. After review and merge, run the existing manual Pages workflow on `master`. Only the installation step receives the token. It disables lifecycle scripts and uses a temporary npm cache. Validate the live sample on both localized pages after release.
+
+The private registry protects the source distribution and the install. Any visitor can inspect the compiled JavaScript and CSS sent to their browser. Keep credentials and sensitive data out of the client.
+
+### Local verification
+
+After `npm ci`, install the matching archive privately supplied by its maintainer from the repository root. Alternatively, use the scoped registry after authenticating locally with [GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry). Restart the dev server after changing the installed package.
+
+```sh
+npm install -w @portfolio/web --no-save --ignore-scripts --no-audit /absolute/path/to/warkentien2-scroll-chart-0.1.0.tgz
+PORTFOLIO_REQUIRE_CHART=1 npm run check
+npm run evidence:ux -- --name revenue --grep @revenue
+```
+
+The package stays in ignored dependencies. Keep the archive outside the repository. Running `npm ci` again restores the public build. For a new release, change the exact package version in the deployment workflow and verify the same archive locally.
+
 ## If the domain shows README text and /projects or /2026 return 404
 
 On October 24, 2026, Pages was found configured as **Deploy from a branch → master → /(root)**. GitHub's branch/Jekyll build rendered README.md because the source branch has no root index.html. It also did not run either app build, so neither expected route was published. Adding a CNAME file or redirects cannot fix this build-source mismatch.

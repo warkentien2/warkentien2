@@ -11,6 +11,7 @@ jobs:
   build:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    environment: chart-package
     permissions:
       contents: read
       pages: read
@@ -28,10 +29,21 @@ jobs:
       - uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          package-manager-cache: false
+          registry-url: https://npm.pkg.github.com/
+          scope: '@warkentien2'
       - run: npm ci
+      - name: Install the private chart for this build only
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.CHART_PACKAGES_READ }}
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/chart-npm-cache
+        run: |
+          test -n "$NODE_AUTH_TOKEN" || { echo "::error::Configure CHART_PACKAGES_READ in chart-package"; exit 1; }
+          npm install -w @portfolio/web --ignore-scripts --no-save --no-fund --no-audit @warkentien2/scroll-chart@0.1.0
       - run: npx playwright install --with-deps chromium
       - run: npm run check
+        env:
+          PORTFOLIO_REQUIRE_CHART: "1"
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: dist

@@ -17,3 +17,6 @@ docs/design/stitch-me-2026/*.zip
 # Local résumé source documents, answers, exports and transfer bundle.
 /resume-private/
 /Resume_Context.zip
+
+# Keep locally supplied chart archives out of source control.
+warkentien2-scroll-chart-*.tgz
