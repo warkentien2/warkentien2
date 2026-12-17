@@ -43,8 +43,8 @@ export const chartCopy = {
 export const chartScreenshotCopy = {
   en: {
     synchronized: {
-      alt: "Weekly order bars aligned with the matching week and order count in the table below",
-      caption: "Scrolling the table keeps each week and its bar aligned.",
+      alt: "Monthly revenue stacks with a year-over-year growth line, aligned with the growth rates and dollar amounts in the table",
+      caption: "Scroll the table and each monthly total stays aligned with its bar. The line tracks year-over-year growth.",
     },
     mobile: {
       alt: "Stacked revenue bars on a narrow screen, scrolled to the later months with the left value axis still visible",
@@ -53,8 +53,8 @@ export const chartScreenshotCopy = {
   },
   "pt-BR": {
     synchronized: {
-      alt: "Barras de pedidos por semana alinhadas às semanas e aos totais na tabela abaixo",
-      caption: "Ao rolar a tabela, cada semana permanece alinhada à sua barra.",
+      alt: "Barras empilhadas de receita mensal e linha de crescimento anual alinhadas aos percentuais e valores em dólares na tabela",
+      caption: "Ao rolar a tabela, o total de cada mês continua alinhado à barra. A linha mostra a variação em relação ao mesmo mês do ano anterior.",
     },
     mobile: {
       alt: "Barras empilhadas de receita em tela estreita, com os últimos meses e o eixo de valores à esquerda visíveis",
