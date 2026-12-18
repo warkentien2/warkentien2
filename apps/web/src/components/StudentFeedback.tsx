@@ -59,7 +59,11 @@ export function StudentFeedback({ labels }: { labels: Labels }) {
         }}>
         {studentFeedback.map(({ quote, author }) => (
           <figure key={quote}>
-            <blockquote lang="en">“{quote}”</blockquote>
+            <blockquote lang="en">
+              <span className="quote-mark">“</span>
+              <span className="quote-text">{quote}</span>
+              <span className="quote-mark">”</span>
+            </blockquote>
             <figcaption>{author && <strong>{author} · </strong>}{labels.student}</figcaption>
           </figure>
         ))}

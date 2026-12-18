@@ -415,6 +415,16 @@ html[data-hide-safari-tarantula="true"]
   color: var(--acid);
   background: transparent;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  padding-bottom: 4px;
+
+  @media (max-width: 767px) {
+    width: 36px;
+    height: 36px;
+  }
 }
 .feedback-controls button:hover {
   background: var(--acid);
@@ -428,6 +438,7 @@ html[data-hide-safari-tarantula="true"]
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: calc(100% / 3);
+  gap: 2.5rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
@@ -438,7 +449,7 @@ html[data-hide-safari-tarantula="true"]
   flex-direction: column;
   gap: 1rem;
   margin: 0;
-  padding: 0 1.5rem 1rem 0;
+  padding: 0 0 2rem 0;
 }
 #feedback-track figure:nth-child(3n + 1) {
   scroll-snap-align: start;
@@ -453,9 +464,24 @@ html[data-hide-safari-tarantula="true"]
   margin-top: auto;
   font-size: 0.85rem;
 }
+#feedback-track figcaption::before {
+  content: "— ";
+}
 #feedback-track figcaption strong,
 .student-feedback a {
   color: var(--acid);
+}
+.quote-mark {
+  color: var(--acid);
+  font-size: 2.5rem;
+  line-height: 0;
+  vertical-align: middle;
+  vertical-align: -moz-baseline-middle;
+  vertical-align: -webkit-baseline-middle;
+  margin: 0 0 0.5rem;
+}
+.quote-text {
+  margin-inline: 0.25rem;
 }
 .student-feedback a {
   font-size: 0.9rem;
