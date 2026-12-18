@@ -23,7 +23,7 @@ export interface HomeContent {
     body: string;
     recognition: string;
     metrics: { value: string; label: string }[];
-    feedback: { title: string; student: string; previous: string; next: string; archive: string };
+    feedback: { title: string; student: string; previous: string; next: string; play: string; pause: string; archive: string };
   };
   philosophy: {
     eyebrow: string;
@@ -76,6 +76,8 @@ export const home: Record<Locale, HomeContent> = {
       feedback: {
         title: "Student feedback",
         student: "Udacity student",
+        play: "Play slideshow",
+        pause: "Pause slideshow",
         previous: "Previous student feedback",
         next: "Next student feedback",
         archive: "All 42 reviews in the 2019 portfolio",
@@ -152,6 +154,8 @@ export const home: Record<Locale, HomeContent> = {
       feedback: {
         title: "O que dizem os alunos",
         student: "Estudante da Udacity",
+        play: "Iniciar apresentação",
+        pause: "Pausar apresentação",
         previous: "Depoimentos anteriores",
         next: "Próximos depoimentos",
         archive: "Ver os 42 depoimentos no portfólio de 2019",

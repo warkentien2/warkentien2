@@ -207,12 +207,12 @@ for (const [path, next] of [["/", "Next student feedback"], ["/pt-BR/", "Próxim
     await expect(feedback.getByRole("link")).toHaveAttribute("href", "/2019/#mentoring");
     await feedback.getByRole("button", { name: next }).click();
     await expect(status).toHaveText(`2 / ${pages}`);
-    await expect(quotes.nth(isMobile ? 1 : 3)).toBeInViewport();
+    await expect(quotes.nth(isMobile ? 1 : 3)).toBeInViewport({ ratio: 0.99 });
     await track.press("ArrowLeft");
     await expect(status).toHaveText(`1 / ${pages}`);
-    await feedback.getByRole("button").first().click();
+    await feedback.getByRole("button", { name: path === "/" ? "Previous student feedback" : "Depoimentos anteriores" }).click();
     await expect(status).toHaveText(`${pages} / ${pages}`);
-    await expect(quotes.last()).toBeInViewport();
+    await expect(quotes.last()).toBeInViewport({ ratio: 0.99 });
     await track.press("ArrowRight");
     await expect(status).toHaveText(`1 / ${pages}`);
     await expect(quotes.first()).toBeInViewport();
@@ -222,3 +222,40 @@ for (const [path, next] of [["/", "Next student feedback"], ["/pt-BR/", "Próxim
     expect((await new AxeBuilder({ page }).include("#teaching").analyze()).violations).toEqual([]);
   });
 }
+
+test("student feedback respects reduced motion, explicit play and pause", async ({ page, isMobile }) => {
+  await page.clock.install();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#teaching");
+  const feedback = page.locator(".student-feedback");
+  await feedback.scrollIntoViewIfNeeded();
+  const status = feedback.getByRole("status");
+  const play = feedback.getByRole("button", { name: "Play slideshow" });
+  const pause = feedback.getByRole("button", { name: "Pause slideshow" });
+  await expect(play).toBeVisible();
+  await page.clock.fastForward(20000);
+  await expect(status).toHaveText(/^1 \//);
+  await play.click();
+  await expect(pause).toBeVisible();
+  await page.clock.fastForward(20000);
+  await expect(status).toHaveText(/^2 \//);
+  await pause.click();
+  await page.clock.fastForward(20000);
+  await expect(status).toHaveText(/^2 \//);
+  await expect(feedback.locator("figure").nth(isMobile ? 1 : 5)).toBeInViewport({ ratio: 0.99 });
+});
+
+test("student feedback rotates automatically and stops on keyboard focus", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/#teaching");
+  const feedback = page.locator(".student-feedback");
+  await feedback.scrollIntoViewIfNeeded();
+  const status = feedback.getByRole("status");
+  await expect(status).toHaveAttribute("aria-live", "off");
+  await page.clock.fastForward(20000);
+  await expect(status).toHaveText(/^2 \//);
+  await feedback.locator("#feedback-track").focus();
+  await expect(feedback.getByRole("button", { name: "Play slideshow" })).toBeVisible();
+  await page.clock.fastForward(20000);
+  await expect(status).toHaveText(/^2 \//);
+});
