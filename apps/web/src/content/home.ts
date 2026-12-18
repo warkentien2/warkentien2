@@ -23,12 +23,7 @@ export interface HomeContent {
     body: string;
     recognition: string;
     metrics: { value: string; label: string }[];
-    testimonial: {
-      quote: string;
-      author: string;
-      context: string;
-      lang: Locale;
-    };
+    feedback: { title: string; student: string; previous: string; next: string; play: string; pause: string; archive: string };
   };
   philosophy: {
     eyebrow: string;
@@ -78,12 +73,14 @@ export const home: Record<Locale, HomeContent> = {
         { value: "250+", label: "students mentored" },
         { value: "5,000+", label: "projects reviewed" },
       ],
-      testimonial: {
-        // Existing public student feedback: apps/legacy/src/components/ReviewSlider/index.jsx.
-        quote: "Thanks so much, Philip! All respect for your kind reply and excellent explanation!",
-        author: "Marwa M.",
-        context: "Udacity student feedback",
-        lang: "en",
+      feedback: {
+        title: "Student feedback",
+        student: "Udacity student",
+        play: "Play slideshow",
+        pause: "Pause slideshow",
+        previous: "Previous student feedback",
+        next: "Next student feedback",
+        archive: "All 42 reviews in the 2019 portfolio",
       },
     },
     philosophy: {
@@ -154,11 +151,14 @@ export const home: Record<Locale, HomeContent> = {
         { value: "250+", label: "estudantes mentorados" },
         { value: "5.000+", label: "projetos revisados" },
       ],
-      testimonial: {
-        quote: "Thanks so much, Philip! All respect for your kind reply and excellent explanation!",
-        author: "Marwa M.",
-        context: "Feedback de estudante da Udacity · original em inglês",
-        lang: "en",
+      feedback: {
+        title: "O que dizem os alunos",
+        student: "Estudante da Udacity",
+        play: "Iniciar apresentação",
+        pause: "Pausar apresentação",
+        previous: "Depoimentos anteriores",
+        next: "Próximos depoimentos",
+        archive: "Ver os 42 depoimentos no portfólio de 2019",
       },
     },
     philosophy: {
