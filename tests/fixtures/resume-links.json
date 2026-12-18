@@ -1,0 +1,47 @@
+{
+  "auditedOn": "2026-12-18",
+  "variants": [
+    {
+      "id": "ui",
+      "name": "Staff UI Engineer",
+      "sourceDate": "2026-12-02",
+      "sourceEvidence": "Printed URLs in the latest identifiable saved generic UI PDF; this copy has no embedded hyperlink annotations.",
+      "urls": [
+        "https://warkentien2.com/",
+        "https://dev.to/warkentien2/series/26904"
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "Staff Software Engineer — UI/Frontend",
+      "sourceDate": "2026-12-05",
+      "sourceEvidence": "Actual hyperlink annotations in the saved generated audited PDF; nine annotations contain eight distinct public URLs.",
+      "urls": [
+        "https://warkentien2.com/",
+        "https://warkentien2.com/#mentoring",
+        "https://warkentien2.com/projects/",
+        "https://github.com/warkentien2",
+        "https://www.linkedin.com/in/warkentien2/",
+        "https://github.com/ten1seven/what-input/issues/123",
+        "https://dev.to/warkentien2/curious-geckos-the-most-precise-css-only-position-aware-mini-game-16i2",
+        "https://dev.to/warkentien2/desert-racer-worlds-first-css-only-swipe-aware-game-4j0h"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "Staff Design Engineer",
+      "sourceDate": "2026-12-05",
+      "sourceEvidence": "Actual hyperlink annotations in the saved generated audited PDF; eight distinct public URLs.",
+      "urls": [
+        "https://warkentien2.com/",
+        "https://warkentien2.com/#mentoring",
+        "https://warkentien2.com/projects/",
+        "https://github.com/warkentien2",
+        "https://www.linkedin.com/in/warkentien2/",
+        "https://github.com/ten1seven/what-input/issues/123",
+        "https://dev.to/warkentien2/curious-geckos-the-most-precise-css-only-position-aware-mini-game-16i2",
+        "https://dev.to/warkentien2/desert-racer-worlds-first-css-only-swipe-aware-game-4j0h"
+      ]
+    }
+  ]
+}
