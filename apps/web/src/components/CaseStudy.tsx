@@ -1,13 +1,17 @@
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { Locale } from "../content/site";
 import { cases } from "../content/cases";
 import { experimentLinks, type CaseSlug } from "../content/portfolio";
 import { ui } from "../content/interface";
 import { Artwork, RaceArtwork } from "./Artwork";
-import { ChartDemo } from "./ChartDemo";
+import { ChartScreenshots } from "./ChartScreenshots";
 import { chartCopy } from "../content/chart-demo";
 import { Workbench } from "./Workbench";
 import { ArrowIcon } from "./ArrowIcon";
+
+// Keep React/D3 out of the initial gallery bundle until the chart case study opens.
+const ChartDemo = dynamic(() => import("./ChartDemo").then(module => module.ChartDemo));
 
 export function CreativeLinks({ locale }: { locale: Locale }) {
   return (
@@ -60,7 +64,12 @@ export function CaseStudy({
           <p>{section.text}</p>
         </section>
       ))}
-      {slug === "data-visualization" && <ChartDemo locale={locale} />}
+      {slug === "data-visualization" && (
+        <>
+          <ChartScreenshots locale={locale} />
+          <ChartDemo locale={locale} />
+        </>
+      )}
       {slug === "design-systems" && <Workbench locale={locale} sectionId="case-workbench" />}
       {slug === "creative-engineering" && (
         <>

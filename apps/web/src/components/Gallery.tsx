@@ -36,6 +36,7 @@ function tileStyle(tile: TileDefinition): CSSProperties {
 }
 export function Gallery({ locale }: { locale: Locale }) {
   const t = ui[locale];
+  const imageLabels = { work: t.originalWork, illustration: t.conceptual, demo: t.demoScreenshot };
   const [filter, setFilter] = useState<Category | "all">("all");
   const [selected, setSelected] = useState<TileDefinition | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -144,7 +145,7 @@ export function Gallery({ locale }: { locale: Locale }) {
               <div className="tile-footer">
                 <span>
                   {tile.image
-                    ? imageAssets[tile.image].kind === "work" ? t.originalWork : t.conceptual
+                    ? imageLabels[imageAssets[tile.image].kind]
                     : content.label}
                 </span>
                 <span>{t.open} <ArrowIcon /></span>

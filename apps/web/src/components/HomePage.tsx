@@ -1,3 +1,4 @@
+import { StudentFeedback } from "./StudentFeedback";
 import Link from "next/link";
 import { home } from "../content/home";
 import { ui } from "../content/interface";
@@ -93,11 +94,8 @@ export function HomePage({ locale }: { locale: Locale }) {
             <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>
           ))}</dl>
           <p className="teaching-recognition">{t.teaching.recognition}</p>
-          <blockquote lang={t.teaching.testimonial.lang}>
-            <p>“{t.teaching.testimonial.quote}”</p>
-            <footer lang={locale}><strong>{t.teaching.testimonial.author}</strong><span>{t.teaching.testimonial.context}</span></footer>
-          </blockquote>
         </div>
+        <StudentFeedback labels={t.teaching.feedback} />
       </section>
 
       <section className="career-preview section-block" aria-labelledby="career-heading">

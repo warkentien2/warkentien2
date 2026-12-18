@@ -106,7 +106,7 @@ export const cases: Record<Locale, Record<CaseSlug, CaseStudyContent>> = {
         },
         {
           title: "Try an independent demonstration",
-          text: "The public diagram and interactive specimen use sample data and original portfolio code. They illustrate the interaction principles behind the work, with readable values alongside the visual representation.",
+          text: "The screenshots show a working, independent reconstruction with synthetic data. They are not captures of Apple software. The interactive example below lets you try the synchronized scrolling pattern.",
         },
       ],
     },
@@ -225,7 +225,7 @@ export const cases: Record<Locale, Record<CaseSlug, CaseStudyContent>> = {
         },
         {
           title: "Experimentar uma demonstração independente",
-          text: "O diagrama público e o exemplo interativo usam dados de exemplo e código original do portfólio. Eles ilustram princípios de interação do trabalho, com valores legíveis junto à representação visual.",
+          text: "As capturas mostram uma reconstrução independente e funcional com dados sintéticos. Não são imagens de um produto da Apple. No exemplo interativo abaixo, você pode experimentar a rolagem sincronizada.",
         },
       ],
     },
