@@ -17,7 +17,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       {process.env.NODE_ENV === "production" && (
         <script dangerouslySetInnerHTML={{ __html: String.raw`if (/Version\/[\d.]+.*Safari\//.test(navigator.userAgent) && !/(?:Chrome|Chromium|CriOS|FxiOS|Edg|OPR|OPiOS|DuckDuckGo|GSA)/i.test(navigator.userAgent)) document.documentElement.dataset.hideSafariTarantula = "true";` }} />
       )}
-      <section className="hero hero--portfolio" aria-labelledby="home-heading">
+      <section className="hero hero--portfolio" id="home" aria-labelledby="home-heading">
         <div className="hero-introduction">
           <p className="hero-role technical">{t.hero.role} <span>· {labels.location}</span></p>
           <div className="hero-title-box">
@@ -56,7 +56,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       </div>
       <Gallery locale={locale} />
 
-      <section className="story-section section-block" aria-labelledby="story-heading">
+      <section className="story-section section-block" id="about-me" aria-labelledby="story-heading">
         <div className="story-specimen">
           <CreatureSpecimen kind="moth" locale={locale} />
         </div>
@@ -83,6 +83,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       <section className="teaching-section section-block" id="teaching" aria-labelledby="teaching-heading">
+        <span className="legacy-section-anchor" id="mentoring" aria-hidden="true" />
         <div className="teaching-copy">
           <p className="technical">{t.teaching.eyebrow}</p>
           <h2 id="teaching-heading">{t.teaching.title}</h2>

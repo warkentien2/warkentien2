@@ -331,12 +331,21 @@ html[data-hide-safari-tarantula="true"]
   max-width: 43ch;
 }
 .teaching-section {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2rem clamp(2rem, 6vw, 6rem);
   padding-block: 3.5rem;
   background: var(--dark);
   color: var(--on-dark);
+}
+.legacy-section-anchor {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
 }
 .teaching-section .technical {
   color: inherit;
