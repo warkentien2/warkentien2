@@ -1,4 +1,5 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { hardenModernHtml } from './harden-modern-html.mjs';
 // Only generated output is removed. Neither app's sources are public wholesale.
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
@@ -16,3 +17,8 @@ if (!projects.equals(await readFile('apps/legacy/dist/projects/index.html'))) {
   throw new Error('Modern output must not replace the legacy /projects archive.');
 }
 await writeFile('dist/.nojekyll', '');
+const analytics = JSON.parse(await readFile('dist/analytics.json', 'utf8'));
+if (analytics.endpoint && !/^https:\/\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.goatcounter\.com\/count$/.test(analytics.endpoint)) {
+  throw new Error('Analytics must use the public HTTPS GoatCounter /count endpoint.');
+}
+await hardenModernHtml({ analyticsOrigin: analytics.aggregateOnlyConfirmed === true && analytics.endpoint ? new URL(analytics.endpoint).origin : '' });

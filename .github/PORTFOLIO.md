@@ -86,6 +86,7 @@ For live publishing, Pages must use **GitHub Actions**, followed by a manual run
 - [Owner preferences and PR workflow](../docs/preferences.md)
 - [Architecture and technology decision](../docs/architecture.md)
 - [Publishing, GoDaddy DNS, and rollback](../docs/deployment.md)
+- [Optional free analytics, privacy controls, and static-site security](../docs/analytics-and-security.md)
 - [Content, localization, accessibility, and motion](../docs/contributing.md)
 - [AI contributor guidance](../AGENTS.md)
 

@@ -23,6 +23,7 @@ export function ResumeRequest({
         popoverTarget={id}
         aria-haspopup="dialog"
         aria-controls={id}
+        data-analytics-event="resume-options"
       >
         {label} <ArrowIcon />
       </button>
@@ -42,10 +43,10 @@ export function ResumeRequest({
         </div>
         <p id={`${id}-description`}>{text.description}</p>
         <div className={styles.actions}>
-          <a className={styles.option} href={mailRequests.resume} autoFocus>
+          <a className={styles.option} href={mailRequests.resume} autoFocus data-analytics-event="link-resume-email">
             {text.email} <ArrowIcon />
           </a>
-          <a className={styles.option} href={contactLinks.linkedIn} target="_blank" rel="noopener noreferrer">
+          <a className={styles.option} href={contactLinks.linkedIn} target="_blank" rel="noopener noreferrer" data-analytics-event="link-linkedin">
             <span>{text.linkedIn}<span className="sr-only"> ({text.newTab})</span></span> <ArrowIcon />
           </a>
         </div>

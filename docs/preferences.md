@@ -11,6 +11,8 @@ These preferences come from the portfolio cleanup and PR requests. They apply to
 - Serve the modern portfolio in English at `warkentien2.com/`, without a language-selection gate. Forward `/me` application links to home. Preserve the original 2019 portfolio at `/2019/`, labeled as an archive, and retain its creatures. Keep `/projects/` available at its existing URL, unlisted and noindex; do not promote it in public navigation. Preserve old `/2026/` URLs as compatibility redirects. Avoid a full rewrite of archived components.
 - Keep hosting compatible with static publishing. GoDaddy manages the domain; GitHub Pages is the existing host. Domain registration and application hosting are separate concerns.
 - Separate production assets from development documentation, tests, and AI guidance. Publish only `dist/`.
+- Prefer free aggregate analytics or no analytics over visitor friction. Never add analytics cookies, session recording, visitor identification, permission prompts or blocker evasion. Keep the portfolio fully usable when analytics is blocked, and exclude unlisted work from collection.
+- Avoid adding traffic-metered backends or paid services for portfolio observability. The optional analytics configuration stays disabled until the owner's free account and aggregate-only settings are confirmed.
 
 English and Brazilian Portuguese are the foundation's initial locale choices, inferred during implementation from the existing site's USA/Brazil background. The owner requested multilingual support but did not specify this exact locale set.
 
