@@ -56,7 +56,8 @@ export function HomePage({ locale }: { locale: Locale }) {
       </div>
       <Gallery locale={locale} />
 
-      <section className="story-section section-block" id="about-me" aria-labelledby="story-heading">
+      <section className="story-section section-block" aria-labelledby="story-heading">
+        <span className="legacy-section-anchor" id="about-me" aria-hidden="true" />
         <div className="story-specimen">
           <CreatureSpecimen kind="moth" locale={locale} />
         </div>

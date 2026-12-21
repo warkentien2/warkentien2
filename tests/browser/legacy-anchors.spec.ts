@@ -74,3 +74,23 @@ test('old résumé mentoring links land on the current teaching section', { tag:
     });
   }
 });
+
+test.describe('native bookmarks with cold fonts', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the about bookmark stays aligned when fonts arrive separately on reload', async ({ page }) => {
+    let reloading = false;
+    await page.route('**/fonts/*.woff2', async route => {
+      if (reloading) {
+        const filename = new URL(route.request().url()).pathname.split('/').pop();
+        const delay = filename === 'hanken-grotesk.woff2' ? 130 : filename === 'syne.woff2' ? 40 : 80;
+        await new Promise(resolve => setTimeout(resolve, delay));
+      }
+      await route.continue();
+    });
+    await page.goto('/#about-me');
+    await expectLanding(page, 'about-me', '.story-section');
+    reloading = true;
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expectLanding(page, 'about-me', '.story-section');
+  });
+});
