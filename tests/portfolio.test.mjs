@@ -32,14 +32,14 @@ test("all engineering case studies and workbench pages have localized static HTM
     }
   }
 });
-test("both static revenue pages export the chart marks and synchronized table", async () => {
+test("both static revenue pages export the standalone chart marks", async () => {
   for (const locale of ["en", "pt-BR"]) {
     const html = await readFile(`dist/${locale}/work/data-visualization/index.html`, "utf8");
     for (const [mark, count] of [["bar", 36], ["line", 1], ["point", 12]]) {
       assert.equal(html.split(`data-mark="${mark}"`).length - 1, count,
         `${locale} export is missing revenue ${mark} marks. Verify the scroll-chart dependency and rebuild dist/.`);
     }
-    assert.match(html, /class="charts-table/);
+    assert.doesNotMatch(html, /class="charts-table/);
   }
 });
 test("modern production files are independent of design services and private references", async () => {

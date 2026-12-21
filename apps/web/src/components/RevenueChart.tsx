@@ -71,16 +71,7 @@ export function RevenueView({ locale, model }: RevenueProps) {
     data, seriesKeys: t.series, type: "stacked-bar-chart", variant: "inner-scroll", ui, scalarDomain: dollars,
   });
   const right = chart.scalarScale.copy().domain([-0.1, 0.2]);
-  const signed = (rate: number) => <span data-sign={Math.sign(rate)}>{percent(rate)}</span>;
   const chip = (key: string) => <i className={styles.chip} aria-hidden="true" style={{ background: chart.colorMap[key] }} />;
-  const rows: Charts.TableRow[] = [
-    { key: t.yoy, cells: new Map(months.map(m => [m.key, signed(m.rate)])), summary: signed(model.rate) },
-    ...t.series.map((key, i) => ({
-      key, label: <>{chip(key)}{key}</>, summary: money(model.totals[i]),
-      cells: new Map(months.map(m => [m.key, money(m.values[i])])),
-    })),
-    { key: t.total, cells: new Map(months.map(m => [m.key, money(m.total)])), summary: money(model.total) },
-  ];
 
   return (
     <div ref={panel} className={styles.panel}>
@@ -91,11 +82,7 @@ export function RevenueView({ locale, model }: RevenueProps) {
         </ul>
         <MonthNavigation chart={chart} locale={locale} />
       </div>
-      <Charts.Wrapper chart={chart} fixedChildren={<>
-        <Charts.SharedTooltip className={styles.tooltip} />
-        <Charts.DataTable rows={rows} highlightActive rowHeight={compact ? 33 : 36}
-          label={t.tableLabel} firstHeader={t.metric} lastHeader={t.total} />
-      </>}>
+      <Charts.Wrapper chart={chart} fixedChildren={<Charts.SharedTooltip className={styles.tooltip} />}>
         <Charts.YAxis hideLine={false} format={money} />
         <Charts.InnerScroll>
           <Charts.ContentWrapper label={t.chartLabel} keyboardInstructions={t.keyboard}

@@ -106,7 +106,7 @@ export const cases: Record<Locale, Record<CaseSlug, CaseStudyContent>> = {
         },
         {
           title: "Try an independent demonstration",
-          text: "The screenshots show a working, independent reconstruction with synthetic data. They are not captures of Apple software. The interactive example below lets you try the synchronized scrolling pattern.",
+          text: "The screenshots show a working, independent reconstruction with synthetic data. They are not captures of Apple software. The interactive example below lets you explore monthly revenue and year-over-year growth.",
         },
       ],
     },
@@ -225,7 +225,7 @@ export const cases: Record<Locale, Record<CaseSlug, CaseStudyContent>> = {
         },
         {
           title: "Experimentar uma demonstração independente",
-          text: "As capturas mostram uma reconstrução independente e funcional com dados sintéticos. Não são imagens de um produto da Apple. No exemplo interativo abaixo, você pode experimentar a rolagem sincronizada.",
+          text: "As capturas mostram uma reconstrução independente e funcional com dados sintéticos. Não são imagens de um produto da Apple. No exemplo interativo abaixo, você pode explorar a receita mensal e o crescimento anual.",
         },
       ],
     },
