@@ -6,7 +6,7 @@ GitHub Pages must use **GitHub Actions** to publish the assembled `dist/` artifa
 
 ## Live revenue sample
 
-The public site bundles the private React/D3 package and its stylesheet at build time. Both language routes must export the chart and table and pass interactive browser checks. The portfolio workspace pins the exact package version and the root npm lockfile pins its registry archive. Only the maintainer's scope resolves through GitHub Packages.
+The public site bundles the private React/D3 package and its stylesheet at build time. Both language routes must export the standalone chart and pass interactive browser checks. The portfolio workspace pins the exact package version and the root npm lockfile pins its registry archive. Only the maintainer's scope resolves through GitHub Packages.
 
 ### Developer authentication and startup
 

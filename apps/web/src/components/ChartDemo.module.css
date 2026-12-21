@@ -131,14 +131,9 @@
 }
 
 .panel { min-width: 0; }
-.panel :global(.charts-frame), .panel :global(.charts-table) { font-family: var(--font-body); }
-.panel :global(.charts-table) { margin-top: 12px; font-size: .86rem; }
-.panel :global(.charts-table) th { font-size: inherit; }
-.panel :global(.charts-table) th i { vertical-align: 1px; }
-.panel :global(.charts-table) tbody tr:last-child > * { font-weight: 750; border-top: 1px solid #a7b3ca; }
+.panel :global(.charts-frame) { font-family: var(--font-body); }
 .panel :global(.charts-scroll):focus-within { outline: 2px solid #5559d4; outline-offset: -2px; }
 .panel :global(.charts-plot):focus-visible { box-shadow: none; outline: none; }
-.panel :global(.charts-table) :global(.rail-end) { background: #eff3fb; }
 
 .disclosure { margin-top: 16px; font-size: .8rem; color: var(--charts-label); }
 
@@ -149,8 +144,5 @@
   .metric span { font-size: .77rem; padding: 2px 6px; }
   .switcher button { min-width: 46px; min-height: 40px; font-size: .8rem; }
   .legend { font-size: .8rem; margin: 0 5px; gap: 5px 14px; }
-  .panel :global(.charts-table) { font-size: .75rem; }
-  .panel :global(.charts-table) :global(.rail-start) { padding-left: 5px; }
-  .panel :global(.charts-table) .chip { margin-right: 4px; width: 7px; height: 7px; }
   .disclosure { padding: 0 5px; }
 }

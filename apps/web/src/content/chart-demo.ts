@@ -35,7 +35,6 @@ export function revenue(locale: Locale, year: Year) {
   const total = sum(current);
   return {
     months, total, rate: total / sum(previous) - 1, money: dollars.format, percent: growth.format,
-    totals: chartCopy[locale].series.map((_, i) => sum(months.map(month => month.values[i]))),
   };
 }
 
@@ -43,26 +42,24 @@ export type RevenueProps = { locale: Locale; model: ReturnType<typeof revenue> }
 
 export const chartCopy = {
   en: {
-    title: "Keep the chart and the numbers together.",
+    title: "Explore revenue and year-over-year growth.",
     sample: "Interactive sample",
-    instructions: "Scroll the chart or the table. Hover, tap or use the arrow keys to explore a month.",
+    instructions: "Scroll horizontally to explore each month. Hover, tap or use the arrow keys to inspect revenue and growth.",
     keyboard: "Use Left and Right to explore months, Up and Down to select a series, Home and End to jump, and Escape to dismiss.",
     chartLabel: "Monthly revenue and year-over-year growth",
-    tableLabel: "Monthly revenue by channel in US dollars and year-over-year growth",
-    metric: "Metric", series: ["Online", "Retail", "Partners"], total: "Total", yoy: "YoY",
+    series: ["Online", "Retail", "Partners"],
     previous: "Previous month", next: "Next month",
     year: "Year", annual: "Annual revenue", growth: "YoY growth", selected: "Selected", missing: "Missing",
     units: "USD", versus: "vs.", disclosure: "Illustrative revenue data. Growth compares each month with the same month a year earlier.",
     walkthrough: "Request a private animation walkthrough",
   },
   "pt-BR": {
-    title: "Mantenha o gráfico e os números juntos.",
-    sample: "Demonstração interativa",
-    instructions: "Role o gráfico ou a tabela. Passe o cursor, toque ou use as setas para explorar um mês.",
+    title: "Explore a receita e o crescimento anual.",
+    sample: "Exemplo interativo",
+    instructions: "Role horizontalmente para explorar cada mês. Passe o cursor, toque ou use as setas para consultar a receita e o crescimento.",
     keyboard: "Use as setas laterais para explorar os meses e as verticais para selecionar uma série. Home e End levam ao início e ao fim. Escape fecha os detalhes.",
     chartLabel: "Receita mensal e variação anual",
-    tableLabel: "Receita mensal por canal em dólares americanos e variação anual",
-    metric: "Indicador", series: ["Online", "Lojas", "Parceiros"], total: "Total", yoy: "Var. anual",
+    series: ["Online", "Lojas", "Parceiros"],
     previous: "Mês anterior", next: "Próximo mês",
     year: "Ano", annual: "Receita anual", growth: "Variação anual", selected: "Seleção", missing: "Sem dados",
     units: "USD", versus: "vs.", disclosure: "Receita fictícia. A variação compara cada mês com o mesmo mês do ano anterior.",
