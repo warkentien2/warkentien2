@@ -6,28 +6,43 @@ GitHub Pages must use **GitHub Actions** to publish the assembled `dist/` artifa
 
 ## Live revenue sample
 
-The public workspace and PR validation need only `npm ci`. They provide the same synthetic figures, year selector and accessible table. The trusted Pages build also installs the version pinned in [deploy.yml](../.github/workflows/deploy.yml) using GitHub Packages. Next.js chooses the corresponding TypeScript paths at build time. The release fails if the live component is missing. Site visitors never sign in or contact the package registry.
+The public site bundles the private React/D3 package and its stylesheet at build time. Both language routes must export the chart and table and pass interactive browser checks. The portfolio workspace pins the exact package version and the root npm lockfile pins its registry archive. Only the maintainer's scope resolves through GitHub Packages.
 
-### One-time setup before deploying
+### Developer authentication and startup
 
-1. Confirm `@warkentien2/scroll-chart@0.1.0` has been published privately to GitHub Packages. Keep the public portfolio out of the package's **Manage Actions access** list. [GitHub warns that forks can inherit package access](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility#ensuring-workflow-access-to-your-package).
-2. In [Settings → Environments](https://github.com/warkentien2/warkentien2/settings/environments), create `chart-package`. Under **Deployment branches and tags**, select **Selected branches and tags** and add only the branch `master`.
-3. Add an environment secret named `CHART_PACKAGES_READ`. Use a classic GitHub token with only `read:packages` from an account that can read the package. Limit its lifetime and replace it before expiry. Keep the value out of source, chat, PRs and repository-wide secrets.
-4. After review and merge, run the existing manual Pages workflow on `master`. Only the installation step receives the token. It disables lifecycle scripts and uses a temporary npm cache. Validate the live sample on both localized pages after release.
-
-The private registry protects the source distribution and the install. Any visitor can inspect the compiled JavaScript and CSS sent to their browser. Keep credentials and sensitive data out of the client.
-
-### Local verification
-
-After `npm ci`, install the matching archive privately supplied by its maintainer from the repository root. Alternatively, use the scoped registry after authenticating locally with [GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry). Restart the dev server after changing the installed package.
+Create an expiring GitHub classic PAT with `read:packages` on an account with read access to the package. In your terminal, run the login below, enter your personal GitHub username, and enter the PAT at the hidden password prompt. npm saves the registry-specific credential in your per-user configuration. Keep it outside the repository.
 
 ```sh
-npm install -w @portfolio/web --no-save --ignore-scripts --no-audit /absolute/path/to/warkentien2-scroll-chart-0.1.0.tgz
-PORTFOLIO_REQUIRE_CHART=1 npm run check
-npm run evidence:ux -- --name revenue --grep @revenue
+npm login --scope=@warkentien2 --auth-type=legacy --registry=https://npm.pkg.github.com/
 ```
 
-The package stays in ignored dependencies. Keep the archive outside the repository. Running `npm ci` again restores the public build. For a new release, change the exact package version in the deployment workflow and verify the same archive locally.
+From the portfolio root on Node 22.13+:
+
+```sh
+npm ci
+npm run dev
+```
+
+For release verification run `npx playwright install chromium`, `npm run check` and `npm run preview:built`. A 401, 403 or 404 for the private package requires checking the token, the account's package access and the existence of the pinned release.
+
+### Publishing and upgrading
+
+1. In the private scroll-chart checkout, increment its root package version and review the release via PR to main. Its main workflow builds and tests the packed consumer, publishes with restricted access and checks downloaded bytes and private visibility.
+2. For a local publication, use the library's pinned Node and pnpm, run `pnpm install --frozen-lockfile` and `pnpm exec playwright install chromium`. Follow its README to enter an expiring classic `write:packages` PAT at a hidden shell prompt and run `pnpm publish:lib`. Keep the publisher credential separate from install credentials.
+3. After publication, use `npm install -w @portfolio/web --save-exact @warkentien2/scroll-chart@VERSION` with the actual release number. Review the workspace manifest and root lockfile, including registry URL and integrity. Commit only metadata and consumer changes. Run a clean `npm ci` and `npm run check` on the reviewed revision before merging.
+4. To roll back an upgrade, restore the last verified package pin and matching lockfile in a reviewed revert, validate, then redeploy master through Pages. Keep released package versions available.
+
+### Trusted builds and credential rotation
+
+Restrict the `chart-package` environment to selected branches and tags with exactly one branch rule, `master`. Give that environment a separate, expiring classic token with only `read:packages`. Enter it at the hidden prompt:
+
+```sh
+gh secret set CHART_PACKAGES_READ --env chart-package --repo warkentien2/warkentien2
+```
+
+Public PRs receive a dependency-metadata check. Review all code before using a trusted machine to run the full suite for the exact PR commit. The full chart build needs a private package and is mandatory before publishing. Keep the public repository out of the private package's Manage Actions access list. The trusted master jobs disable shared npm caching and install locked packages with lifecycle scripts disabled while the token is available. They rebuild dependencies afterwards.
+
+After merging, dispatch `npm run deploy:production`, monitor both Pages jobs, confirm the deployed SHA and verify both live language routes in a fresh session. To rotate a local reader, repeat npm login and verify `npm ci`. For CI, replace the environment secret, validate on master, then revoke the old token. For a publisher, verify a matching existing release with the replacement before revocation.
 
 ## If the domain shows README text and /projects or /2026 return 404
 

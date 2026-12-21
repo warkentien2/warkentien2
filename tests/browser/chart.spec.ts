@@ -1,9 +1,5 @@
-import { existsSync } from 'node:fs';
 import { expect, test, type Locator } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-
-const live = process.env.PORTFOLIO_REQUIRE_CHART === '1' || ['apps/web', '.'].some(root =>
-  existsSync(`${root}/node_modules/@warkentien2/scroll-chart/index.js`));
 
 async function center(element: Locator) {
   return element.evaluate(el => {
@@ -16,7 +12,6 @@ for (const locale of ['en', 'pt-BR']) {
   test(`revenue sample switches years and reconciles every amount in ${locale}`, async ({ page }) => {
     await page.goto(`/${locale}/work/data-visualization/`);
     const demo = page.locator('[data-chart-demo]');
-    await expect(demo).toHaveAttribute('data-live', String(live));
     await demo.scrollIntoViewIfNeeded();
     const table = demo.getByRole('table');
     await expect(table.locator('thead th')).toHaveCount(14); // Two pinned cells and 12 months.
@@ -36,14 +31,13 @@ for (const locale of ['en', 'pt-BR']) {
       }
       expect(amount(total[12])).toBe(total.slice(0, 12).reduce((sum, value) => sum + amount(value), 0));
       await expect(demo.locator('header strong')).toHaveText(total[12]);
-      if (live) {
-        await expect(demo.locator('[data-label=total]')).toHaveText(total.slice(0, 12));
-        await expect(demo.locator('[data-mark=bar]')).toHaveCount(36);
-        await expect(demo.locator('[data-mark=point]')).toHaveCount(12);
-        await expect(demo.locator('.charts-plot')).toHaveAccessibleName(locale === 'en' ? /Left and Right/ : /setas laterais/);
-        await expect(demo.locator('.charts-y--left')).toContainText('$');
-        await expect(demo.locator('.charts-y--right')).toContainText('%');
-      }
+      await expect(demo.locator('[data-label=total]')).toHaveText(total.slice(0, 12));
+      await expect(demo.locator('[data-mark=bar]')).toHaveCount(36);
+      await expect(demo.locator('[data-mark=point]')).toHaveCount(12);
+      await expect(demo.locator('svg [data-mark=line]').first()).toBeVisible();
+      await expect(demo.locator('.charts-plot')).toHaveAccessibleName(locale === 'en' ? /Left and Right/ : /setas laterais/);
+      await expect(demo.locator('.charts-y--left')).toContainText('$');
+      await expect(demo.locator('.charts-y--right')).toContainText('%');
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect((await new AxeBuilder({ page }).include('[data-chart-demo]').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
@@ -51,7 +45,6 @@ for (const locale of ['en', 'pt-BR']) {
 }
 
 test('shared tooltip tracks the scrolled plot, table and keyboard @revenue', async ({ page }, info) => {
-  test.skip(!live, 'The public checkout has no private chart package.');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/en/work/data-visualization/');
   await page.evaluate(() => document.fonts.ready);
@@ -84,6 +77,9 @@ test('shared tooltip tracks the scrolled plot, table and keyboard @revenue', asy
   await expect(selected).toHaveText('Jan');
   await demo.getByRole('button', { name: 'Next month' }).click();
   await expect.poll(() => table.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
+  const bar = plot.locator('[data-mark=bar][data-key=Feb][data-series=Retail]');
+  await bar.hover();
+  await expect(tip.locator('[data-selected=true]')).toContainText('Retail');
   const feb = plot.locator('[data-mark=point][data-key=Feb]');
   await feb.hover();
   await expect(tip.locator('strong')).toHaveText('Feb');
@@ -111,3 +107,30 @@ test('shared tooltip tracks the scrolled plot, table and keyboard @revenue', asy
   await expect(tip).toHaveCount(0);
   await expect(selected).toHaveCount(0);
 });
+
+for (const locale of ['en', 'pt-BR']) {
+  test(`expanded revenue chart measures again after resize and reopen in ${locale} @revenue`, async ({ page }, info) => {
+    await page.goto(locale === 'en' ? '/' : '/pt-BR/');
+    const card = page.locator('[data-tile="data"] .tile-link');
+    const dialog = page.getByRole('dialog');
+    const plot = dialog.locator('.charts-scroll');
+    const widths = info.project.name === 'mobile' ? [390, 320] : [1440, 1024, 768];
+    await card.click();
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      await plot.scrollIntoViewIfNeeded();
+      await expect(dialog.locator('svg [data-mark=bar]')).toHaveCount(36);
+      await expect.poll(() => plot.evaluate(el => el.clientWidth > 0 && el.scrollWidth > el.clientWidth)).toBe(true);
+      await expect(dialog.locator('[data-mark=line]').first()).toBeVisible();
+      await expect(dialog.locator('[data-mark=bar]').first()).toBeVisible();
+      expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    }
+    await dialog.getByRole('button', { name: '2025' }).click();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await card.click();
+    await expect(dialog.locator('svg [data-mark=bar]').first()).toBeVisible();
+    await dialog.locator('.charts-plot').press('End');
+    await expect(dialog.locator('.charts-table thead [data-active=true]')).toHaveText(locale === 'en' ? 'Dec' : /dez/i);
+  });
+}

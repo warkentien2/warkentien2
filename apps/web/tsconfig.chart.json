@@ -1,7 +1,0 @@
-{
-  "extends": "./tsconfig.json",
-  "compilerOptions": {
-    "paths": { "@portfolio/revenue-view": ["./src/components/RevenueChart"] }
-  },
-  "exclude": ["node_modules"]
-}

@@ -1,0 +1,24 @@
+name: Install trusted portfolio dependencies
+description: Install the locked private chart on a trusted runner
+inputs:
+  token:
+    description: Environment-scoped GitHub Packages read token
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7.1.0
+      with:
+        node-version-file: .nvmrc
+        scope: '@warkentien2'
+        registry-url: https://npm.pkg.github.com/
+        package-manager-cache: false
+    - shell: bash
+      env:
+        NODE_AUTH_TOKEN: ${{ inputs.token }}
+        NPM_CONFIG_CACHE: ${{ runner.temp }}/private-npm-cache
+      run: |
+        test -n "$NODE_AUTH_TOKEN" || { echo "::error::Configure CHART_PACKAGES_READ in the master-only chart-package environment"; exit 1; }
+        npm ci --ignore-scripts --no-audit --no-fund
+    - shell: bash
+      run: npm rebuild

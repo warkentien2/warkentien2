@@ -8,6 +8,7 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@warkentien2/scroll-chart": "0.1.1",
     "embla-carousel-react": "^8.6.0",
     "next": "^16.4.5",
     "react": "^19.3.1",

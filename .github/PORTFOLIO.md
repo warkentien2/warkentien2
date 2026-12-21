@@ -6,7 +6,7 @@ The modern portfolio uses an editorial tile grid, four interchangeable palettes,
 
 ## Develop
 
-Use Node.js 22.13+ (Node 22 is pinned for CI) and npm. With nvm: `nvm install && nvm use`.
+First complete the [one-time GitHub Packages login](../docs/deployment.md#live-revenue-sample). Use Node.js 22.13+ (Node 22 is pinned for CI) and npm. With nvm: `nvm install && nvm use`.
 
 ```sh
 npm ci
