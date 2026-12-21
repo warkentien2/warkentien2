@@ -14,6 +14,10 @@ const currentAnchors = [
 ];
 
 async function expectLanding(page: Page, hash: string, section: string) {
+  // Reload restores a pixel offset. Check and save the landing only after the
+  // page and its web fonts have finished laying out the preceding sections.
+  await page.waitForLoadState('load');
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
   const target = page.locator(`#${hash}`);
   await expect(target).toHaveCount(1);
   await expect(page.locator(section)).toBeInViewport();

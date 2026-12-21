@@ -6,6 +6,8 @@ const evidenceDir = process.env.PORTFOLIO_EVIDENCE_DIR;
 const captureUI = process.env.PORTFOLIO_EVIDENCE_MODE === 'ui';
 export default defineConfig({
   testDir: './tests/browser',
+  // Keep concurrent Chromium pages within the same budget locally and on CI.
+  workers: 2,
   forbidOnly: Boolean(process.env.CI),
   ...(captureUI ? { testMatch: '**/*.evidence.ts' } : {}),
   outputDir: evidenceDir ? path.join(evidenceDir, 'test-results') : 'test-results',
