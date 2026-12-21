@@ -4,7 +4,6 @@ import "@warkentien2/scroll-chart/style.css";
 import { chartCopy, type RevenueProps } from "../content/chart-demo";
 import styles from "./ChartDemo.module.css";
 
-export const interactive = true;
 const up = "#08734e";
 const down = "#bd2540";
 const dollars: [number, number] = [0, 100000];

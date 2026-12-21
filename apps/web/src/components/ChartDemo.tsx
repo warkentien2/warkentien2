@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import { RevenueView, interactive } from "@portfolio/revenue-view";
+import { RevenueView } from "./RevenueChart";
 import type { Locale } from "../content/site";
 import { chartCopy, revenue, type Year } from "../content/chart-demo";
 import styles from "./ChartDemo.module.css";
@@ -13,10 +13,10 @@ export function ChartDemo({ locale }: { locale: Locale }) {
   const model = useMemo(() => revenue(locale, year), [locale, year]);
 
   return (
-    <section className={styles.demo} aria-labelledby={id} data-chart-demo data-live={interactive}>
+    <section className={styles.demo} aria-labelledby={id} data-chart-demo>
       <p className={styles.eyebrow}>{t.sample}</p>
       <h3 id={id}>{t.title}</h3>
-      {interactive && <p className={styles.instructions}>{t.instructions}</p>}
+      <p className={styles.instructions}>{t.instructions}</p>
       <div className={styles.paper}>
         <header className={styles.header}>
           <div>

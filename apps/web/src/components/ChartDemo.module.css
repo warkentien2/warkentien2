@@ -135,19 +135,12 @@
 .panel :global(.charts-table) { margin-top: 12px; font-size: .86rem; }
 .panel :global(.charts-table) th { font-size: inherit; }
 .panel :global(.charts-table) th i { vertical-align: 1px; }
-.panel :global(.charts-table) tbody tr:last-child > *,
-.fallback tbody tr:last-child > * { font-weight: 750; border-top: 1px solid #a7b3ca; }
+.panel :global(.charts-table) tbody tr:last-child > * { font-weight: 750; border-top: 1px solid #a7b3ca; }
 .panel :global(.charts-scroll):focus-within { outline: 2px solid #5559d4; outline-offset: -2px; }
 .panel :global(.charts-plot):focus-visible { box-shadow: none; outline: none; }
 .panel :global(.charts-table) :global(.rail-end) { background: #eff3fb; }
 
 .disclosure { margin-top: 16px; font-size: .8rem; color: var(--charts-label); }
-
-.fallback { margin-top: 20px; overflow: auto; }
-.fallback table { width: 100%; border-spacing: 0; font-size: .875rem; }
-.fallback :is(th, td) { padding: .55rem; text-align: right; border-bottom: 1px solid var(--charts-grid); }
-.fallback tr > :first-child { position: sticky; inset-inline-start: 0; text-align: left; background: #eff3fb; }
-.fallback thead { background: #eff3fb; }
 
 @container (max-width: 560px) {
   .paper { border-radius: 14px; }
