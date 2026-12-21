@@ -130,7 +130,12 @@ for (const locale of ['en', 'pt-BR']) {
     await expect(dialog).toBeHidden();
     await card.click();
     await expect(dialog.locator('svg [data-mark=bar]').first()).toBeVisible();
-    await dialog.locator('.charts-plot').press('End');
+    // Scroll the reopened card to the plot before keyboard input. Scrolling
+    // the surrounding dialog deliberately dismisses an active tooltip.
+    const reopenedPlot = dialog.locator('.charts-plot');
+    await reopenedPlot.scrollIntoViewIfNeeded();
+    await expect(reopenedPlot).toBeInViewport();
+    await reopenedPlot.press('End');
     await expect(dialog.locator('.charts-table thead [data-active=true]')).toHaveText(locale === 'en' ? 'Dec' : /dez/i);
   });
 }
