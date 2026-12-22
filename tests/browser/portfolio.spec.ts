@@ -52,7 +52,7 @@ for (const [locale, copy] of Object.entries(chartEvidence)) {
   });
 }
 
-test("six selected work cards show actual projects, filter, and expand by keyboard", { tag: "@journey" }, async ({ page }, testInfo) => {
+test("six selected work cards show actual projects, filter, and open by keyboard", { tag: "@journey" }, async ({ page }, testInfo) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator("[data-tile]")).toHaveCount(6);
@@ -74,28 +74,25 @@ test("six selected work cards show actual projects, filter, and expand by keyboa
     await test.step(`Inspect ${title} and return to its card`, async () => {
       const trigger = page.getByRole("link", { name: title, exact: true });
       await trigger.focus(); await page.keyboard.press("Enter");
-      const dialog = page.getByRole("dialog");
-      await expect(dialog).toBeVisible();
-      await expect(dialog.getByRole("heading", { name: title, exact: true })).toBeVisible();
-      await expect(page.getByRole("button", { name: "Close expanded card", exact: true })).toBeFocused();
+      await expect(page.locator("article.case-study h1")).toHaveText(title);
+      await expect(page.getByRole("dialog")).toHaveCount(0);
       expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);
       if (process.env.PORTFOLIO_EVIDENCE_MODE === "ux") await testInfo.attach(title, { body: await page.screenshot({ animations: "disabled" }), contentType: "image/png" });
-      await page.keyboard.press("Escape");
-      await expect(dialog).not.toBeVisible(); await expect(trigger).toBeFocused();
+      await page.goBack();
+      await expect(trigger).toBeVisible();
     });
   }
   await page.getByRole("button", { name: "All work (6)", exact: true }).click();
   await page.getByRole("link", { name: "Desert Racer", exact: true }).click();
-  await expect(page.getByRole("dialog").getByRole("heading", { name: "Desert Racer", exact: true })).toBeVisible();
-  await expect(page.getByRole("dialog").getByRole("link", { name: "Read the breakdown", exact: false })).toHaveAttribute("href", /desert-racer/);
-  await page.keyboard.press("Escape");
+  await expect(page.locator("article.case-study h1")).toBeVisible();
+  await expect(page).toHaveURL(/creative-engineering/);
+  await page.goBack();
   await page.getByRole("link", { name: "Help the next engineer.", exact: true }).click();
   const workbench = page.locator("#expanded-workbench");
   await workbench.getByRole("radio", { name: "Spacious", exact: true }).check();
   await expect(workbench.locator("pre")).toContainText("--demo-space: 2rem");
   await page.keyboard.press("Escape");
-  await page.getByRole("link", { name: "Keep charts and numbers together.", exact: true }).click();
-  await page.getByRole("dialog").getByRole("link", { name: "Read full case study", exact: false }).click();
+  await page.getByRole("link", { name: "One Chart to Solve Them All.", exact: true }).click();
   await expect(page).toHaveURL(/\/en\/work\/data-visualization\//); await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("One Chart to Solve Them All.");
 });
@@ -174,9 +171,8 @@ test("narrow layouts and reduced motion remain usable", async ({ page }) => {
   }))).toBe(true);
   await expect(page.locator('[data-creature="tarantula"]')).toHaveAttribute("data-playing", "false");
   await page.getByRole("link", { name: "Desert Racer", exact: true }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  expect(await page.getByRole("dialog").evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
-  await page.keyboard.press("Escape");
+  await expect(page.locator("article.case-study")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test("homepage presents identity and teaching while résumé remains a private request", async ({ page }) => {

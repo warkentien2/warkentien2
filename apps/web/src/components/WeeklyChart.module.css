@@ -1,0 +1,64 @@
+.panel {
+  background: #1c1c2c;
+  color: #edf0ff;
+  border: 1px solid #51536d;
+  margin: 2rem auto;
+  padding: clamp(.75rem, 2.5vw, 2rem);
+  font: .91rem/1.5 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+  accent-color: #9caeff;
+}
+.tools, .read, .tools label, .read span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.3rem;
+}
+.tools label, .read span { gap: .45rem; }
+.tools label { min-height: 42px; cursor: pointer; }
+.tools strong { margin-right: auto; }
+.tools input { cursor: pointer; max-width: 100%; }
+.read, .panel output {
+  display: flex;
+  padding: .9rem;
+  background: #282940;
+  margin-block: .8rem 1.5rem;
+}
+.read i { width: .8rem; height: .8rem; }
+.frame { display: flex; gap: .4rem; --height: clamp(160px, 25vw, 260px); }
+.axis, .plot, .sample { font: .76rem/1.65 var(--font-mono); }
+.axis { display: flex; flex-direction: column; justify-content: space-between; height: var(--height); color: #ccd4ef; }
+.scroll { flex: 1; overflow-x: auto; scrollbar-color: #878db9 #181824; }
+.plot {
+  position: relative;
+  display: flex;
+  min-width: 780px;
+  height: var(--height);
+  margin: 0 0 3.4rem;
+  background: repeating-linear-gradient(to bottom, #434462 0 1px, transparent 1px 25%);
+}
+.plot button {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  height: calc(100% + 2.8rem);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.plot button[aria-pressed=true] { background: #838fff25; box-shadow: inset 0 -2px #abc5ff; }
+.plot button:focus-visible { outline: 2px solid #c7dbff; outline-offset: -2px; }
+.bars { display: flex; flex-direction: column-reverse; width: min(53%, 48px); height: var(--height); margin-bottom: .25rem; }
+.bars[data-group=true] { flex-direction: row; align-items: end; gap: 2px; width: 83%; }
+.bars i { width: 100%; }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.point { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #222538; border: 2px solid #dfebff; transform: translate(-50%,-50%); pointer-events: none; }
+.sample { margin: 1rem auto; overflow-x: auto; display: flex; align-items: end; background: #161620; padding-block: 1rem; text-align: center; }
+.sample i { display: block; margin: 0 auto .5rem; background: #8198ff; }
+.panel figcaption { margin-top: 1rem; color: #c6c9e1; line-height: 1.6; }

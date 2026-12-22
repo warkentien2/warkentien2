@@ -114,34 +114,32 @@ test('shared tooltip tracks the scrolled plot and keyboard @revenue', async ({ p
 });
 
 for (const locale of ['en', 'pt-BR']) {
-  test(`expanded revenue chart measures again after resize and reopen in ${locale} @revenue`, async ({ page }, info) => {
+  test(`full-page revenue chart measures again after resize and reopen in ${locale} @revenue`, async ({ page }, info) => {
     await page.goto(locale === 'en' ? '/' : '/pt-BR/');
     const card = page.locator('[data-tile="data"] .tile-link');
-    const dialog = page.getByRole('dialog');
-    const plot = dialog.locator('.charts-scroll');
+    const sample = page.locator('[data-chart-demo]');
+    const plot = sample.locator('.charts-scroll');
     const widths = info.project.name === 'mobile' ? [390, 320] : [1440, 1024, 768];
     await card.click();
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
       await plot.scrollIntoViewIfNeeded();
-      await expect(dialog.locator('svg [data-mark=bar]')).toHaveCount(36);
+      await expect(sample.locator('svg [data-mark=bar]')).toHaveCount(36);
       await expect.poll(() => plot.evaluate(el => el.clientWidth > 0 && el.scrollWidth > el.clientWidth)).toBe(true);
-      await expect(dialog.locator('[data-mark=line]').first()).toBeVisible();
-      await expect(dialog.locator('[data-mark=bar]').first()).toBeVisible();
-      expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+      await expect(sample.locator('[data-mark=line]').first()).toBeVisible();
+      await expect(sample.locator('[data-mark=bar]').first()).toBeVisible();
+      expect(await sample.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     }
-    await dialog.getByRole('button', { name: '2025' }).click();
-    await page.keyboard.press('Escape');
-    await expect(dialog).toBeHidden();
+    await sample.getByRole('button', { name: '2025' }).click();
+    await page.goBack();
+    await expect(sample).toBeHidden();
     await card.click();
-    await expect(dialog.locator('svg [data-mark=bar]').first()).toBeVisible();
-    // Scroll the reopened card to the plot before keyboard input. Scrolling
-    // the surrounding dialog deliberately dismisses an active tooltip.
-    const reopenedPlot = dialog.locator('.charts-plot');
+    await expect(sample.locator('svg [data-mark=bar]').first()).toBeVisible();
+    const reopenedPlot = sample.locator('.charts-plot');
     await reopenedPlot.scrollIntoViewIfNeeded();
     await expect(reopenedPlot).toBeInViewport();
     await reopenedPlot.press('End');
-    await expect(dialog.getByRole('tooltip').locator('strong')).toHaveText(locale === 'en' ? 'Dec' : /dez/i);
+    await expect(sample.getByRole('tooltip').locator('strong')).toHaveText(locale === 'en' ? 'Dec' : /dez/i);
   });
 }
 
@@ -163,4 +161,21 @@ test('expanded card uses the same column centers as its numbers', async ({ page 
   await lab.locator('select').nth(1).selectOption('13');
   await expect(lab.locator('i')).toHaveCount(13);
   await expect.poll(drift).toBeLessThan(1);
+});
+
+test('weekly examples keep market identity and support narrow cards', async ({page}) => {
+  await page.goto('/en/work/data-visualization/');
+  await expect(page.locator('#weekly button')).toHaveCount(13);
+  await page.locator('#weekly button').first().click();
+  await expect(page.locator('#weekly [aria-live]')).toContainText('Week 1 · $7.0M');
+  const chart = page.locator('#composition');
+  await chart.getByLabel('Japan').uncheck();
+  await chart.getByLabel('Grouped bars').check();
+  await expect(chart.locator('pre')).toContainText('GroupedBars');
+  await expect(chart.locator('[aria-live]')).toContainText('Brazil $2.9M');
+  await chart.getByLabel('Growth line').uncheck();
+  await expect(chart.locator('svg')).toHaveCount(0);
+  await page.locator('#sizing input').first().press('End');
+  await page.locator('#sizing input').last().press('Home');
+  await expect(page.locator('#sizing output')).toContainText('Column 56 px');
 });

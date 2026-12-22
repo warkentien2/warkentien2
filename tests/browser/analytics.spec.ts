@@ -57,13 +57,13 @@ test('configured analytics counts fixed card/link labels and a scrolled-to foote
   await page.goto(`${origin}/?email=private@example.test#private-fragment`);
   await expect.poll(() => labels(counts)).toContain('/');
   expect(labels(counts)).not.toContain('page-bottom');
-  const card = page.locator('[data-tile="systems"] .tile-link');
+  const card = page.locator('[data-tile="architecture"] .tile-link');
   await card.click();
   await expect(page.locator('dialog[open]')).toBeVisible();
   await page.keyboard.press('Escape');
   await card.click();
   await page.keyboard.press('Escape');
-  await expect.poll(() => labels(counts).filter(label => label === 'card-systems').length).toBe(1);
+  await expect.poll(() => labels(counts).filter(label => label === 'card-architecture').length).toBe(1);
   await page.locator('[data-analytics-event="resume-options"]').first().click();
   await expect(page.locator('[popover]:popover-open')).toBeVisible();
   await expect.poll(() => labels(counts)).toContain('resume-options');
@@ -111,8 +111,8 @@ test('blocked analytics does not stop cards, résumé choices or navigation', { 
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(origin);
   await page.locator('[data-tile="data"] .tile-link').click();
-  await expect(page.locator('dialog[open]')).toBeVisible();
-  await page.keyboard.press('Escape');
+  await expect(page.locator('article.case-study')).toBeVisible();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
   await page.locator('[data-analytics-event="resume-options"]').first().click();
   const contact = page.locator('[popover]:popover-open');
   await expect(contact.getByRole('link', { name: /email/i })).toHaveAttribute('href', /^mailto:/);
@@ -139,7 +139,8 @@ for (const mode of ['dnt', 'gpc', 'stored-opt-out', 'storage-unavailable'] as co
     }, mode);
     await page.goto(origin);
     await page.locator('[data-tile="systems"] .tile-link').click();
-    await page.keyboard.press('Escape');
+  await expect(page.locator('article.case-study')).toBeVisible();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
     const privacy = await openPrivacy(page);
     await expect(privacy.getByRole('status')).toContainText(/excluded|privacy signal/);
     await page.waitForTimeout(100);
@@ -157,7 +158,8 @@ test('footer opt-out stops future counts and survives a reload in both languages
   await page.waitForTimeout(50);
   const before = counts.length;
   await page.locator('[data-tile="systems"] .tile-link').click();
-  await page.keyboard.press('Escape');
+  await expect(page.locator('article.case-study')).toBeVisible();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
   await page.reload();
   await openPrivacy(page);
   await expect(page.locator('.site-footer [role="status"]')).toContainText('Your visits are excluded');
@@ -196,8 +198,8 @@ test('even configured localhost previews send no collector requests', { tag: '@a
   await page.route('https://*.goatcounter.com/**', route => { counts.push(route.request().url()); return route.abort(); });
   await page.goto('/');
   await page.locator('[data-tile="systems"] .tile-link').click();
-  await expect(page.locator('dialog[open]')).toBeVisible();
-  await page.keyboard.press('Escape');
+  await expect(page.locator('article.case-study')).toBeVisible();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
   await openPrivacy(page);
   expect(counts).toEqual([]);
 });
@@ -210,8 +212,8 @@ test('an unavailable configuration file leaves the portfolio usable and analytic
   await page.route('**/analytics.json', route => route.abort('blockedbyclient'));
   await page.goto('/');
   await page.locator('[data-tile="systems"] .tile-link').click();
-  await expect(page.locator('dialog[open]')).toBeVisible();
-  await page.keyboard.press('Escape');
+  await expect(page.locator('article.case-study')).toBeVisible();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
   const privacy = await openPrivacy(page);
   await expect(privacy.getByRole('status')).toHaveText('Analytics are currently off on this site.');
   expect(requests).toEqual([]);
