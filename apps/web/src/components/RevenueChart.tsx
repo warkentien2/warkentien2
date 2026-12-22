@@ -51,7 +51,7 @@ export function RevenueView({ locale, model }: RevenueProps) {
   const compact = width < 560;
   const left = compact ? 76 : 108;
   const rightWidth = compact ? 68 : 92;
-  // Frame complete months at rest, even when the case study opens in a narrower dialog.
+  // Frame complete months at rest.
   const available = Math.max(0, width - left - rightWidth);
   const visible = Math.max(1, Math.floor(available / (compact ? 72 : 100)));
   const ui = useMemo<Charts.UIConfigType>(() => ({
@@ -82,7 +82,7 @@ export function RevenueView({ locale, model }: RevenueProps) {
         </ul>
         <MonthNavigation chart={chart} locale={locale} />
       </div>
-      <Charts.Wrapper chart={chart} fixedChildren={<Charts.SharedTooltip className={styles.tooltip} />}>
+      <Charts.Wrapper chart={chart} fixedChildren={<Charts.SharedTooltip className="case-chart-tip" uiVariant="dark" />}>
         <Charts.YAxis hideLine={false} format={money} />
         <Charts.InnerScroll>
           <Charts.ContentWrapper label={t.chartLabel} keyboardInstructions={t.keyboard}
@@ -103,3 +103,4 @@ export function RevenueView({ locale, model }: RevenueProps) {
     </div>
   );
 }
+

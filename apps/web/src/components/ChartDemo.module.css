@@ -128,7 +128,6 @@
   box-shadow: 0 0 0 1px white;
 }
 
-.tooltip { color: #17171c; }
 .panel { min-width: 0; }
 .panel :global(.charts-frame) { font-family: var(--font-body); }
 .panel :global(.charts-scroll):focus-within { outline: 2px solid #b5caff; outline-offset: -2px; }
@@ -145,3 +144,4 @@
   .legend { font-size: .8rem; margin: 0 5px; gap: 5px 14px; }
   .disclosure { padding: 0 5px; }
 }
+

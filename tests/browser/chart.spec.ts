@@ -144,39 +144,67 @@ for (const locale of ['en', 'pt-BR']) {
   });
 }
 
-test('expanded card uses the same column centers as its numbers', async ({ page }) => {
-  await page.goto('/en/work/data-visualization/');
-  const lab = page.locator('[data-alignment]');
-  await lab.getByLabel('Card').selectOption('1');
-  const drift = () => lab.evaluate(el => {
-    const center = (element: Element) => {
-      const box = element.getBoundingClientRect();
-      return box.left + box.width / 2;
-    };
-    const cells = el.querySelectorAll('span');
-    return Math.max(...Array.from(el.querySelectorAll('i'), (bar, i) => Math.abs(center(bar) - center(cells[i]))));
+for (const locale of ['en','pt-BR']) {
+  test(`weekly and monthly tooltip rows fit at 320px in ${locale}`, async ({page}) => {
+    await page.setViewportSize({width:320,height:780});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto(`/${locale}/work/data-visualization/`);
+    await page.evaluate(() => document.fonts.ready);
+    for (const root of ['#weekly','[data-chart-demo]']) {
+      const plot=page.locator(root+' .charts-plot');
+      await plot.scrollIntoViewIfNeeded();
+      await plot.focus();
+      await plot.press('Home');
+      const tip=page.getByRole('tooltip');
+      await expect(tip.locator('dt')).toHaveCount(4);
+      expect(await tip.evaluate(el=>{
+        const box=el.getBoundingClientRect();
+        return box.left>=0 && box.right<=innerWidth && Array.from(el.querySelectorAll('dt,dd')).every(cell=>{
+          const rect=cell.getBoundingClientRect();
+          return rect.height<=parseFloat(getComputedStyle(cell).lineHeight)+1 &&
+            cell.scrollWidth<=cell.clientWidth+1 && rect.left>=box.left && rect.right<=box.right;
+        });
+      })).toBe(true);
+      await plot.press('Escape');
+    }
   });
-  await expect.poll(drift).toBeGreaterThan(2);
-  await lab.getByLabel('Layout').selectOption('1');
-  await expect.poll(drift).toBeLessThan(1);
-  await lab.locator('select').nth(1).selectOption('13');
-  await expect(lab.locator('i')).toHaveCount(13);
-  await expect.poll(drift).toBeLessThan(1);
+}
+
+test('expanding the card reproduces drift until the table shares the plot width',async({page})=>{
+  await page.goto('/en/work/data-visualization/');
+  const lab=page.locator('#drift');
+  const difference=async()=>Math.abs(await center(lab.locator('[data-mark=bar]').first())-await center(lab.locator('td').first()));
+  await expect.poll(difference).toBeLessThan(1);
+  await lab.getByLabel('Expand card').check();
+  await expect.poll(difference).toBeGreaterThan(2);
+  await lab.getByLabel('Shared layout').check();
+  await expect.poll(difference).toBeLessThan(1);
 });
 
-test('weekly examples keep market identity and support narrow cards', async ({page}) => {
+test('weekly composition, sizing, missing data and scroll synchronization', async ({page})=>{
   await page.goto('/en/work/data-visualization/');
-  await expect(page.locator('#weekly button')).toHaveCount(13);
-  await page.locator('#weekly button').first().click();
-  await expect(page.locator('#weekly [aria-live]')).toContainText('Week 1 · $7.0M');
-  const chart = page.locator('#composition');
+  const hero=page.locator('#weekly');
+  await expect(hero.locator('[data-mark=bar]')).toHaveCount(39);
+  const chart=page.locator('#mix');
+  const brazil=chart.locator('[data-mark=bar][data-series=Brazil]').first();
+  const fill=await brazil.evaluate(el=>getComputedStyle(el).fill);
   await chart.getByLabel('Japan').uncheck();
-  await chart.getByLabel('Grouped bars').check();
-  await expect(chart.locator('pre')).toContainText('GroupedBars');
-  await expect(chart.locator('[aria-live]')).toContainText('Brazil $2.9M');
+  await chart.getByLabel('Group bars').check();
+  await expect(chart.locator('[data-mark=bar]')).toHaveCount(26);
+  await expect(brazil).toHaveCSS('fill',fill);
+  await expect(chart.locator('pre')).toContainText('GroupedBarChart');
+  await expect(chart.locator('tbody td').nth(6)).toContainText('$4.1M');
   await chart.getByLabel('Growth line').uncheck();
-  await expect(chart.locator('svg')).toHaveCount(0);
-  await page.locator('#sizing input').first().press('End');
-  await page.locator('#sizing input').last().press('Home');
-  await expect(page.locator('#sizing output')).toContainText('Column 56 px');
+  await expect(chart.locator('[data-mark=line]')).toHaveCount(0);
+  await page.locator('#layout input').first().press('End');
+  await page.locator('#layout input').last().press('Home');
+  await expect(page.locator('#layout output')).toContainText('Column 56 px');
+  await expect(page.locator('#sparse [data-mark=point]')).toHaveCount(12);
+  await page.locator('#sparse select').selectOption('zero');
+  await expect(page.locator('#sparse [data-mark=point]')).toHaveCount(13);
+  const strips=page.locator('.chart-strip');
+  await strips.first().evaluate(el=>el.scrollLeft=120);
+  await expect.poll(()=>strips.last().evaluate(el=>el.scrollLeft)).toBe(120);
+  await strips.last().evaluate(el=>el.scrollLeft=28);
+  await expect.poll(()=>strips.first().evaluate(el=>el.scrollLeft)).toBe(28);
 });
