@@ -138,8 +138,9 @@ for (const locale of ['en', 'pt-BR']) {
     const reopenedPlot = sample.locator('.charts-plot');
     await reopenedPlot.scrollIntoViewIfNeeded();
     await expect(reopenedPlot).toBeInViewport();
+    await reopenedPlot.focus();
     await reopenedPlot.press('End');
-    await expect(sample.getByRole('tooltip').locator('strong')).toHaveText(locale === 'en' ? 'Dec' : /dez/i);
+    await expect(page.getByRole('tooltip').locator('strong')).toHaveText(locale === 'en' ? 'Dec' : /dez/i);
   });
 }
 

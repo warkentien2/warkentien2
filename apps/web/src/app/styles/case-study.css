@@ -230,7 +230,7 @@
 }
 
 /* Page-scoped night mode leaves the saved homepage preference intact. */
-body:has(article.case-study) {
+.portfolio-app:has(article.case-study) {
   background-color: var(--surface);
   background-image: radial-gradient(#aaa2ea1a .8px, transparent 1px),
     radial-gradient(ellipse at 80% 0%, #483b8055, transparent 70%);

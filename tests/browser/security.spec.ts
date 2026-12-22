@@ -70,12 +70,10 @@ test("static CSP preserves hydration, palette choices, cards and Next links", { 
   const card = page.getByRole("link", { name: "A new system. A running product.", exact: true });
   await card.focus();
   await page.keyboard.press("Enter");
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("heading", { name: "A new system. A running product.", exact: true })).toBeVisible();
-  expect(await page.evaluate(() => window.__portfolioPolicyViolations)).toEqual([]);
-
-  await dialog.getByRole("link", { name: "Read full case study", exact: false }).click();
+  await expect(page.locator("article.case-study")).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.locator(".portfolio-app")).toHaveCSS("background-color", "rgb(21, 21, 29)");
+  await expect(page.locator(".portfolio-app")).toHaveCSS("background-image", /radial-gradient/);
   await expect(page).toHaveURL(/\/en\/work\/design-systems\//);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("A new system. A running product.");
   await expect(page.locator(".portfolio-app")).toHaveAttribute("data-palette", "paper");
