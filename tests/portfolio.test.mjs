@@ -35,8 +35,11 @@ test("all engineering case studies and workbench pages have localized static HTM
 test("both static revenue pages export the standalone chart marks", async () => {
   for (const locale of ["en", "pt-BR"]) {
     const html = await readFile(`dist/${locale}/work/data-visualization/index.html`, "utf8");
+    const monthly = html.match(/<section[^>]*data-chart-demo[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert.ok(monthly, "Expected the standalone monthly example");
+    assert.equal(html.split('data-mark="bar"').length - 1, 189);
     for (const [mark, count] of [["bar", 36], ["line", 1], ["point", 12]]) {
-      assert.equal(html.split(`data-mark="${mark}"`).length - 1, count,
+      assert.equal(monthly.split(`data-mark="${mark}"`).length - 1, count,
         `${locale} export is missing revenue ${mark} marks. Verify the scroll-chart dependency and rebuild dist/.`);
     }
     assert.doesNotMatch(html, /class="charts-table/);
@@ -71,3 +74,4 @@ test("modern production files are independent of design services and private ref
   assert.equal(images.length, 6);
   for (const [, image] of images) await readFile(`dist${image}`);
 });
+

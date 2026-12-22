@@ -19,36 +19,14 @@ for (const locale of ["en", "pt-BR"]) {
 }
 
 
-const chartEvidence = {
-  en: {
-    heroCaption: "Independent demonstration · Sample data",
-    scope: "They are not captures of Apple software.",
-  },
-  "pt-BR": {
-    heroCaption: "Demonstração independente · Dados de exemplo",
-    scope: "Não são imagens de um produto da Apple.",
-  },
-};
-for (const [locale, copy] of Object.entries(chartEvidence)) {
-  test(`${locale} chart case shows real reconstruction screenshots and keeps the live example`, async ({ page }) => {
+for (const locale of ["en", "pt-BR"]) {
+  test(`${locale} chart story uses the library throughout`, async ({ page }) => {
     await page.goto(`/${locale}/work/data-visualization/`);
-    const hero = page.locator('article > [data-artwork="demo"]');
-    await expect(hero.locator("figcaption")).toHaveText(copy.heroCaption);
-    await expect(hero.locator("img")).toHaveAttribute("src", "/images/chart-dual-axis-1280.webp");
-    await expect(page.getByText(copy.scope, { exact: false })).toBeVisible();
-
-    const examples = page.locator(".chart-screenshots img");
-    await expect(examples).toHaveCount(2);
-    await expect(examples.nth(0)).toHaveAttribute("src", "/images/chart-synchronized-960.webp");
-    await expect(examples.nth(1)).toHaveAttribute("src", "/images/chart-mobile-480.webp");
-    for (const img of [hero.locator("img"), ...await examples.all()]) {
-      await img.scrollIntoViewIfNeeded();
-      await expect(img).toHaveAttribute("alt", /\S/);
-      await expect.poll(() => img.evaluate((el: HTMLImageElement) =>
-        el.complete && el.naturalWidth > 0 && Math.abs(el.naturalWidth / el.naturalHeight - Number(el.getAttribute("width")) / Number(el.getAttribute("height"))) < 0.01
-      )).toBe(true);
-    }
-    await expect(page.locator("[data-chart-demo]")).toBeVisible();
+    const story = page.locator(".chart-story");
+    await expect(story.locator(":scope > section.case-section")).toHaveCount(14);
+    await expect(story.locator(".chart-lab .charts-plot")).toHaveCount(6);
+    await expect(page.locator("article.case-study img")).toHaveCount(0);
+    await expect(story.locator("[data-chart-demo]")).toBeVisible();
   });
 }
 
@@ -255,3 +233,4 @@ test("student feedback rotates automatically and stops on keyboard focus", async
   await page.clock.fastForward(20000);
   await expect(status).toHaveText(/^2 \//);
 });
+

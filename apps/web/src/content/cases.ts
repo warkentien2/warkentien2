@@ -85,19 +85,14 @@ export const cases: Record<Locale, Record<CaseSlug, CaseStudyContent>> = {
       title: "One Chart to Solve Them All.",
       organization: "Apple · Sales360 · 2024–2025",
       image: "visualization",
-      summary: "I built a charting system for four revenue dashboard projects at Apple. It started with a misaligned column.",
+      summary: "I was asked to align a chart with the table below it. The fix became a React and D3 charting system for four revenue dashboard projects at Apple.",
       metrics: [
         { label: "Architecture", value: "I built a shared layout API to keep charts and tables aligned through filtering, resizing and scrolling." },
         { label: "Interaction design", value: "I prototyped adaptive bar spacing and week-by-week tooltip snapping with our designers." },
         { label: "Delivery", value: "I identified features upcoming dashboards shared and delivered them incrementally in Storybook." },
         { label: "Adoption", value: "My teammates built charts for two projects independently. I helped two other teams adopt the library." },
       ],
-      sections: [
-        {
-          title: "Recreated examples",
-          text: "These screenshots use synthetic data to illustrate the layout and scrolling behavior. They are not captures of Apple software.",
-        },
-      ],
+      sections: [],
     },
     "creative-engineering": {
       title: "What else can the browser do?",
@@ -200,12 +195,7 @@ export const cases: Record<Locale, Record<CaseSlug, CaseStudyContent>> = {
         { label: "Entrega", value: "Identifiquei requisitos comuns aos próximos painéis e documentei mais de 20 configurações funcionais no Storybook." },
         { label: "Adoção", value: "Minha equipe implementou gráficos em dois projetos de forma independente. Apoiei a adoção da biblioteca em outras duas equipes." },
       ],
-      sections: [
-        {
-          title: "Exemplos recriados",
-          text: "As capturas usam dados fictícios para ilustrar o layout e a rolagem. Não são imagens de um produto da Apple.",
-        },
-      ],
+      sections: [],
     },
     "creative-engineering": {
       title: "O que mais o navegador pode fazer?",
@@ -237,3 +227,4 @@ export const cases: Record<Locale, Record<CaseSlug, CaseStudyContent>> = {
     },
   },
 };
+
