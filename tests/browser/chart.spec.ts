@@ -154,8 +154,13 @@ for (const locale of ['en','pt-BR']) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     for (const root of ['#weekly','[data-chart-demo]']) {
       const plot=page.locator(root+' .charts-plot');
-      await plot.scrollIntoViewIfNeeded();
-      await plot.focus();
+      // Let the page finish scrolling before Home scrolls the plot. The
+      // library intentionally dismisses tooltips on ancestor scroll events.
+      await plot.evaluate(async (el) => {
+        el.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
+        (el as HTMLElement).focus({preventScroll:true});
+        await new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done())));
+      });
       await plot.press('Home');
       const tip=page.getByRole('tooltip');
       await expect(tip.locator('dt')).toHaveCount(4);
@@ -177,7 +182,7 @@ test('expanding the card reproduces drift until the table shares the plot width'
   const lab=page.locator('#drift');
   const difference=async()=>Math.abs(await center(lab.locator('[data-mark=bar]').first())-await center(lab.locator('td').first()));
   await expect.poll(difference).toBeLessThan(1);
-  await lab.getByLabel('Expand card').check();
+  await lab.getByRole('button', {name:'Expand'}).click();
   await expect.poll(difference).toBeGreaterThan(2);
   await lab.getByLabel('Shared layout').check();
   await expect.poll(difference).toBeLessThan(1);
@@ -191,16 +196,13 @@ test('weekly composition, sizing, missing data and scroll synchronization', asyn
   const brazil=chart.locator('[data-mark=bar][data-series=Brazil]').first();
   const fill=await brazil.evaluate(el=>getComputedStyle(el).fill);
   await chart.getByLabel('Japan').uncheck();
-  await chart.getByLabel('Group bars').check();
+  await chart.getByRole('combobox').selectOption('grouped-bar-chart');
   await expect(chart.locator('[data-mark=bar]')).toHaveCount(26);
   await expect(brazil).toHaveCSS('fill',fill);
-  await expect(chart.locator('pre')).toContainText('GroupedBarChart');
+  await expect(chart.locator('[data-layer=bars]')).toContainText('GroupedBarChart');
   await expect(chart.locator('tbody td').nth(6)).toContainText('$4.1M');
-  await chart.getByLabel('Growth line').uncheck();
+  await chart.getByRole('button',{name:/Growth line/}).click();
   await expect(chart.locator('[data-mark=line]')).toHaveCount(0);
-  await page.locator('#layout input').first().press('End');
-  await page.locator('#layout input').last().press('Home');
-  await expect(page.locator('#layout output')).toContainText('Column 56 px');
   await expect(page.locator('#sparse [data-mark=point]')).toHaveCount(12);
   await page.locator('#sparse select').selectOption('zero');
   await expect(page.locator('#sparse [data-mark=point]')).toHaveCount(13);
@@ -209,4 +211,100 @@ test('weekly composition, sizing, missing data and scroll synchronization', asyn
   await expect.poll(()=>strips.last().evaluate(el=>el.scrollLeft)).toBe(120);
   await strips.last().evaluate(el=>el.scrollLeft=28);
   await expect.poll(()=>strips.first().evaluate(el=>el.scrollLeft)).toBe(28);
+});
+
+test('width and week count are independent comparisons', async ({ page }) => {
+  await page.goto('/en/work/data-visualization/');
+  const sizing = page.getByRole('group', { name: 'How wide should two bars get?' });
+  const density = page.getByRole('group', { name: 'When should the chart scroll?' });
+  const width = sizing.getByRole('slider', { name: 'Card width' });
+  const weeks = density.getByRole('slider', { name: 'Weeks displayed' });
+  await width.press('Home');
+  await expect(width).toHaveValue('220');
+  await width.press('ArrowRight');
+  await expect(width).toHaveValue('221');
+  await expect(density.locator('[data-mark=bar]')).toHaveCount(13);
+  await expect(density.locator('.slot-formula').last()).toContainText('56 px per week');
+  await weeks.press('Home');
+  await expect(density.locator('[data-mark=bar]')).toHaveCount(2);
+  await expect(width).toHaveValue('221');
+  await sizing.getByRole('button', { name: 'Expand' }).click();
+  await expect(weeks).toHaveValue('2');
+  await density.getByRole('button', { name: 'Reset' }).click();
+  await expect(weeks).toHaveValue('13');
+  await expect(sizing.locator('.expand-card')).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('JSX layers follow the plot and grouped scale tracks the visible markets', async ({
+  page,
+}) => {
+  await page.goto('/en/work/data-visualization/');
+  await expect(page.locator('.case-intro')).toContainText('Senior UI Engineer');
+  await expect(page.locator('.case-metrics dt')).toHaveCount(4);
+  const mix = page.locator('#mix');
+  const left = mix.locator('.charts-y--left text').last();
+  const right = mix.locator('.charts-y--right text').last();
+  await expect(mix.locator('.jsx-code .jsx-layer')).toHaveCount(9);
+  await expect(mix.locator('.jsx-code')).not.toContainText('Charts.');
+  await expect(left).toHaveText('$12M');
+  await mix.getByRole('combobox').selectOption('grouped-bar-chart');
+  await expect(left).toHaveText('$8M');
+  await mix.getByLabel('Include Japan').uncheck();
+  await expect(left).toHaveText('$4M');
+  await expect(right).toHaveText('20%');
+  await mix.getByRole('combobox').selectOption('bar-chart');
+  await expect(mix.locator('[data-mark=bar]')).toHaveCount(13);
+  await expect(left).toHaveText('$12M');
+  for (const [layer, selector] of [
+    ['left', '.charts-y--left'],
+    ['x', '.charts-x'],
+    ['right', '.charts-y--right'],
+    ['bars', '[data-mark=bar]'],
+    ['horizontal', '.charts-grid line[y1]'],
+  ]) {
+    const toggle = mix.locator('[data-layer=' + layer + ']');
+    await toggle.press('Space');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(mix.locator(selector)).toHaveCount(0);
+    await toggle.press('Enter');
+    await expect(mix.locator(selector).first()).toBeAttached();
+  }
+  await mix.locator('[data-layer=vertical]').click();
+  await expect(mix.locator('.charts-grid line[x1]')).toHaveCount(13);
+  await mix.locator('[data-layer=tooltip]').click();
+  await mix.locator('.charts-plot').press('Home');
+  await expect(page.getByRole('tooltip')).toHaveCount(0);
+  await expect(mix.locator('.charts-highlight')).toBeVisible();
+  await mix.locator('[data-layer=highlight]').click();
+  await mix.locator('.charts-plot').press('End');
+  await expect(mix.locator('.charts-highlight')).toHaveCount(0);
+});
+
+test('axis strokes and horizontal grid lines stay aligned', async ({ page }) => {
+  await page.goto('/en/work/data-visualization/');
+  const frames = page.locator('.charts-frame');
+  await expect(frames).toHaveCount(8);
+  for (const frame of await frames.all()) {
+    await expect(frame.locator('.charts-x > line')).toHaveCount(1);
+    const axes = frame.locator('.charts-y');
+    for (const axis of await axes.all()) await expect(axis.locator('g > line')).toHaveCount(1);
+    expect(
+      await frame.evaluate((node) => {
+        const grid = Array.from(
+          node.querySelectorAll('.charts-grid line[y1]'),
+          (line) => line.getBoundingClientRect().top,
+        );
+        return (
+          grid.length >= 5 &&
+          Array.from(node.querySelectorAll('.charts-y')).every((axis) => {
+            const ticks = Array.from(axis.querySelectorAll<SVGGElement>('g > g'));
+            return (
+              ticks.length === grid.length &&
+              ticks.every((tick, i) => Math.abs(tick.getScreenCTM()!.f - grid[i]) < 0.5)
+            );
+          })
+        );
+      }),
+    ).toBe(true);
+  }
 });
