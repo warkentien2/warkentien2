@@ -1,4 +1,4 @@
-import { AlignmentDemo } from "./AlignmentDemo";
+import { ChartStory } from "./ChartStory";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { Locale } from "../content/site";
@@ -28,21 +28,18 @@ export function CreativeLinks({ locale }: { locale: Locale }) {
 export function CaseStudy({
   slug,
   locale,
-  expanded = false,
 }: {
   slug: CaseSlug;
   locale: Locale;
-  expanded?: boolean;
 }) {
   const content = cases[locale][slug];
-  const Heading = expanded ? "h2" : "h1";
   const charts = slug === "data-visualization";
-  const Chapter = expanded || !charts ? "h3" : "h2";
+  const Chapter = !charts ? "h3" : "h2";
   return (
     <article className="case-study" data-charts={charts || undefined}>
       <div className="case-intro">
         <p className="technical">{content.organization}{charts && " · Senior UI Engineer · React / D3 / SVG"}</p>
-        <Heading>{content.title}</Heading>
+        <h1>{content.title}</h1>
         <p className="case-summary">{content.summary}</p>
       </div>
       <dl className="case-metrics">
@@ -53,7 +50,7 @@ export function CaseStudy({
           </div>
         ))}
       </dl>
-      {charts ? <ChartDemo locale={locale} /> : content.image ? (
+      {charts ? <ChartStory locale={locale} /> : content.image ? (
         <Artwork name={content.image} locale={locale} priority />
       ) : (
         <RaceArtwork locale={locale} />
@@ -65,11 +62,11 @@ export function CaseStudy({
             <Chapter>{section.title}</Chapter>
           </div>
           <p>{section.text}</p>
-          {charts && index === 0 && <AlignmentDemo locale={locale} />}
         </section>
       ))}
       {slug === "data-visualization" && (
         <>
+          <ChartDemo locale={locale} />
           <Artwork name="visualization" locale={locale} />
           <ChartScreenshots locale={locale} />
         </>
@@ -81,7 +78,6 @@ export function CaseStudy({
           <CreativeLinks locale={locale} />
         </>
       )}
-      {!expanded && (
         <nav className="case-navigation" aria-label={ui[locale].cases}>
           <Link href={`/${locale}/work/`}>← {ui[locale].back}</Link>
           <Link
@@ -90,7 +86,6 @@ export function CaseStudy({
             {ui[locale].cases} →
           </Link>
         </nav>
-      )}
     </article>
   );
 }

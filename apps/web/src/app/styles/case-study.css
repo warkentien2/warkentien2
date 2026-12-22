@@ -1,9 +1,7 @@
 .case-study {
   padding-block: 3rem 4rem;
 }
-.dialog-content > .case-study {
-  padding-top: 0;
-}
+
 .case-intro {
   padding-block: 1rem 3rem;
 }
@@ -231,14 +229,18 @@
   text-align: left;
 }
 
-/* Give the chart story a textured masthead without obscuring the data. */
-.case-study[data-charts] {
-  min-width: 0;
-  background:
-    linear-gradient(transparent, var(--surface)) top / 100% 38rem no-repeat,
-    radial-gradient(#9288c523 1px, transparent 1px) top / 6px 6px repeat,
-    radial-gradient(ellipse at 82% 0, color-mix(in srgb, var(--violet) 32%, transparent), transparent 70%) top / 100% 38rem no-repeat;
+/* Page-scoped night mode leaves the saved homepage preference intact. */
+body:has(article.case-study) {
+  background-color: var(--surface);
+  background-image: radial-gradient(#aaa2ea1a .8px, transparent 1px),
+    radial-gradient(ellipse at 80% 0%, #483b8055, transparent 70%);
+  background-size: 5px 5px, 100% 48rem;
+  background-repeat: repeat, no-repeat;
 }
+body:has(article.case-study) .palette-select { display: none; }
+.case-study .case-metrics > div { background: var(--surface-raised); color: var(--ink); }
+.case-study[data-charts] { min-width: 0; }
+.case-study[data-charts] .case-metrics > div { background: transparent; }
 [data-charts] .case-intro,
 [data-charts] .case-metrics,
 [data-charts] .case-section {
@@ -274,3 +276,14 @@
 @media (max-width: 720px) {
   [data-charts] .case-metrics { grid-template-columns: 1fr; gap: 1rem; }
 }
+
+.chart-story nav { display: flex; gap: .65rem 1.5rem; flex-wrap: wrap; margin: 2rem auto; width: min(94%,66rem); font: .9rem/1.5 var(--font-mono); }
+.chart-story a { color: #bdcaff; text-decoration: underline; text-underline-offset: .25em; }
+.chart-story .case-section h3 { margin-top: 2.5rem; font-size: 1.5rem; }
+.chart-story .case-section > p { color: #d4d3e0; }
+.chart-story strong { color: var(--ink); }
+.chart-story blockquote { margin: 2rem 0 0; max-width: 34ch; font: italic 400 clamp(1.7rem,3vw,2.5rem)/1.24 Georgia,serif; }
+.chart-story details { margin-top: 1.5rem; padding: 1rem; background: #222234; }
+.chart-story summary { cursor: pointer; padding-block: .5rem; color: #c6d4ff; }
+.chart-story pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; margin-block: 1rem; color: #cadaff; background: #121320; font: .9rem/1.6 var(--font-mono); }
+.chart-story :is(section,figure) { scroll-margin-top: 6rem; }

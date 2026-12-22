@@ -86,8 +86,8 @@ export const tileCopy: Record<Locale, Record<TileId, TileCopy>> = {
       label: "Design engineering",
     },
     data: {
-      title: "Keep charts and numbers together.",
-      description: "Built a React/SVG charting library used by four Sales360 projects and two additional engineering teams.",
+      title: "One Chart to Solve Them All.",
+      description: "A misaligned table column led me to build a charting system for four Apple revenue dashboards.",
       detail: "At Apple, I separated D3 calculations from React rendering, kept charts aligned with sales tables through scrolling and resizing, and documented 20+ working configurations. Public demonstrations use sample data.",
       label: "Apple Sales360 · Data Visualization",
     },
@@ -169,8 +169,8 @@ export const tileCopy: Record<Locale, Record<TileId, TileCopy>> = {
       label: "Design engineering",
     },
     data: {
-      title: "Gráficos e números juntos.",
-      description: "Criei uma biblioteca de gráficos React/SVG usada em quatro projetos Sales360 e por duas outras equipes de engenharia.",
+      title: "Um gráfico para resolver todos.",
+      description: "Uma coluna desalinhada me levou a criar um sistema de gráficos para quatro painéis de receita da Apple.",
       detail: "Na Apple, separei cálculos D3 da renderização React, mantive gráficos alinhados às tabelas durante rolagem e redimensionamento e documentei mais de 20 configurações funcionais. As demonstrações públicas usam dados de exemplo.",
       label: "Apple Sales360 · Visualização de dados",
     },

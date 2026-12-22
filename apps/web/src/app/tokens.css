@@ -99,7 +99,8 @@
   --on-mist: #101c39;
   --acid: #d9ff82;
 }
-:root[data-palette="night"] {
+:root[data-palette="night"],
+:root:has(article.case-study) {
   color-scheme: dark;
   --surface: #15151d;
   --surface-raised: #242430;

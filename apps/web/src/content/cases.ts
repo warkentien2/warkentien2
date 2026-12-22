@@ -87,40 +87,12 @@ export const cases: Record<Locale, Record<CaseSlug, CaseStudyContent>> = {
       image: "visualization",
       summary: "I built a charting system for four revenue dashboard projects at Apple. It started with a misaligned column.",
       metrics: [
-        { label: "Architecture", value: "I designed a React and D3 API that kept bars, lines and table columns aligned through filtering, resizing and scrolling." },
-        { label: "Interaction design", value: "I prototyped adaptive bar spacing and tooltips that snap to a week, then refined both with our designers." },
-        { label: "Delivery", value: "I mapped upcoming dashboard requirements to our first chart and documented more than 20 working configurations in Storybook." },
-        { label: "Adoption", value: "My teammates implemented charts for two projects independently. I helped engineers on two other teams adopt the library." },
+        { label: "Architecture", value: "I built a shared layout API to keep charts and tables aligned through filtering, resizing and scrolling." },
+        { label: "Interaction design", value: "I prototyped adaptive bar spacing and week-by-week tooltip snapping with our designers." },
+        { label: "Delivery", value: "I identified features upcoming dashboards shared and delivered them incrementally in Storybook." },
+        { label: "Adoption", value: "My teammates built charts for two projects independently. I helped two other teams adopt the library." },
       ],
       sections: [
-        {
-          title: "The chart changed size. The screen didn’t.",
-          text: "People could scan a quarter of sales, then look below a bar for the exact figure. Negative margins tuned to the tablet’s screen width stopped working when someone expanded a card. The chart gained space, but the media query stayed the same. Follow the first bar as you expand the card, then switch to shared columns.",
-        },
-        {
-          title: "How much should we build to fix one bug?",
-          text: "The main chart already needed to switch between grouped bars, stacks and multiple lines. I recognized those combinations on the roadmap for other screens. My engineering manager and I agreed to deliver each one as a working Storybook example, starting with bars and a line. During acceptance testing, my manager could show the replacement handling layouts that still broke on older screens.",
-        },
-        {
-          title: "Two weeks or thirteen?",
-          text: "The tablet mockup left the sizing rules open. A designer pointed out how wide two bars looked in a full card. I let each bar grow up to a configurable limit, then distributed the remaining space around it. Once columns reached their minimum width, the plot could scroll while the axes stayed visible.",
-        },
-        {
-          title: "Keep the numbers in view",
-          text: "In a small card, a tooltip following my pointer sometimes covered the value I wanted to inspect. I tested different placements and proposed snapping to a week. That kept the text steady as I moved across a stack. We reviewed the interaction together and adjusted placement near the edges.",
-        },
-        {
-          title: "One week, one shared position",
-          text: "A line point for Week 7 belongs at the center of the week, even when three bars share that space. I centralized the layout in a React hook. D3 calculated positions and separate scales for revenue and growth. React components used those measurements to render the SVG layers. The application handled filters and year-over-year calculations.",
-        },
-        {
-          title: "When one scrollbar was enough",
-          text: "I put the chart and table in one scrolling container and used sticky positioning for the outer columns and axes. Later, two charts in separate cards needed to move together. I wrote a bidirectional hook so either card could initiate a scroll without the other echoing updates back.",
-        },
-        {
-          title: "From demos to implementation guides",
-          text: "I walked engineers, designers and managers through the Storybook examples and paired with other teams on combinations we hadn’t documented. Engineers on my team went on to build charts for two projects without needing me to implement them.",
-        },
         {
           title: "Recreated examples",
           text: "These screenshots use synthetic data to illustrate the layout and scrolling behavior. They are not captures of Apple software.",
@@ -229,34 +201,6 @@ export const cases: Record<Locale, Record<CaseSlug, CaseStudyContent>> = {
         { label: "Adoção", value: "Minha equipe implementou gráficos em dois projetos de forma independente. Apoiei a adoção da biblioteca em outras duas equipes." },
       ],
       sections: [
-        {
-          title: "O gráfico mudou de tamanho. A tela continuou igual.",
-          text: "Para consultar as vendas de uma semana, bastava olhar o número abaixo da barra. Ao expandir um cartão, as margens negativas ajustadas à largura da tela deixavam de funcionar. O gráfico ganhava espaço, mas a media query continuava a mesma. Observe a primeira barra ao expandir o cartão e depois ative as colunas compartilhadas.",
-        },
-        {
-          title: "Até onde ir para corrigir um bug?",
-          text: "O gráfico principal precisava alternar entre barras agrupadas, pilhas e várias linhas. Identifiquei essas combinações em outras telas previstas no planejamento. Combinei com minha gerente que entregaríamos cada uma como exemplo funcional no Storybook, começando por barras e uma linha. Durante os testes de aceitação, ela pôde demonstrar a solução para falhas nas telas antigas.",
-        },
-        {
-          title: "Duas ou treze semanas?",
-          text: "O desenho para tablet deixava as regras de dimensionamento em aberto. Um designer apontou que duas barras ficavam largas demais. Defini uma largura máxima configurável e distribuí o espaço restante ao redor das barras. Ao atingir a largura mínima das colunas, o gráfico passava a rolar com os eixos fixos.",
-        },
-        {
-          title: "Valores sempre visíveis",
-          text: "Em cartões pequenos, o balão que seguia o cursor podia esconder o valor em análise. Testei posições e propus fixá-lo por semana para facilitar a leitura. Com a equipe de design, ajustei o posicionamento perto das bordas.",
-        },
-        {
-          title: "Uma posição para cada semana",
-          text: "O ponto da linha na semana 7 deve ficar no centro da semana mesmo com três barras lado a lado. Centralizei o cálculo em um hook do React. O D3 calculava as posições e as escalas de receita e crescimento. Os componentes React desenhavam as camadas em SVG. A aplicação cuidava dos filtros e da comparação anual.",
-        },
-        {
-          title: "Quando uma barra de rolagem bastava",
-          text: "Coloquei o gráfico e a tabela em um contêiner com rolagem e fixei os eixos e as colunas externas com CSS. Depois, dois gráficos em cartões separados precisavam rolar juntos. Criei um hook bidirecional para iniciar a rolagem em qualquer cartão sem gerar um ciclo de atualizações.",
-        },
-        {
-          title: "Dos exemplos à implementação",
-          text: "Apresentei os exemplos do Storybook a engenheiros, designers e gestores. Trabalhei com outras equipes em combinações ainda sem documentação. Na minha equipe, os engenheiros implementaram os gráficos de dois projetos sem depender de mim.",
-        },
         {
           title: "Exemplos recriados",
           text: "As capturas usam dados fictícios para ilustrar o layout e a rolagem. Não são imagens de um produto da Apple.",

@@ -17,7 +17,6 @@ import type { Locale } from "../content/site";
 import { ui } from "../content/interface";
 import { imageAssets } from "../content/assets";
 import { Artwork } from "./Artwork";
-import { CaseStudy } from "./CaseStudy";
 import { Workbench } from "./Workbench";
 import { ArrowIcon } from "./ArrowIcon";
 import { actionEvent } from "../content/analytics-actions";
@@ -127,7 +126,7 @@ export function Gallery({ locale }: { locale: Locale }) {
                   <Link
                     className="tile-link"
                     href={destination(tile, locale)}
-                    onClick={(event) => expand(event, tile)}
+                    onClick={tile.caseStudy ? undefined : (event) => expand(event, tile)}
                     data-analytics-event={`card-${tile.id}`}
                   >
                     {content.title}
@@ -148,7 +147,7 @@ export function Gallery({ locale }: { locale: Locale }) {
                     ? imageLabels[imageAssets[tile.image].kind]
                     : content.label}
                 </span>
-                <span>{t.open} <ArrowIcon /></span>
+                <span>{tile.caseStudy ? (locale === "en" ? "Read" : "Ler") : t.open} <ArrowIcon /></span>
               </div>
             </article>
           );
@@ -178,22 +177,7 @@ export function Gallery({ locale }: { locale: Locale }) {
               </button>
             </div>
             <div className="dialog-content">
-              {selected.caseStudy && selected.category !== "visual" ? (
-                <>
-                  <CaseStudy
-                    slug={selected.caseStudy}
-                    locale={locale}
-                    expanded
-                  />
-                  <Link
-                    className="action-button"
-                    href={destination(selected, locale)}
-                  >
-                    {t.fullCase} <ArrowIcon />
-                  </Link>
-                </>
-              ) : (
-                <article className="insight">
+              <article className="insight">
                   <p className="technical">
                     {tileCopy[locale][selected.id].label}
                   </p>
@@ -216,10 +200,9 @@ export function Gallery({ locale }: { locale: Locale }) {
                     className="text-link"
                     href={destination(selected, locale)}
                   >
-                    {selected.caseStudy ? t.fullCase : t.career} <ArrowIcon />
+                    {t.career} <ArrowIcon />
                   </Link>
                 </article>
-              )}
             </div>
           </>
         )}
