@@ -97,7 +97,7 @@ test("six selected work cards show actual projects, filter, and expand by keyboa
   await page.getByRole("link", { name: "Keep charts and numbers together.", exact: true }).click();
   await page.getByRole("dialog").getByRole("link", { name: "Read full case study", exact: false }).click();
   await expect(page).toHaveURL(/\/en\/work\/data-visualization\//); await page.reload();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Keep charts and numbers together.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("One Chart to Solve Them All.");
 });
 
 test("workbench starts in Kinetic Swiss and keeps a chosen palette", async ({ page, browser, baseURL }) => {

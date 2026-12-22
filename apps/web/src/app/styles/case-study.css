@@ -230,3 +230,47 @@
   padding: 0.5rem;
   text-align: left;
 }
+
+/* Give the chart story a textured masthead without obscuring the data. */
+.case-study[data-charts] {
+  min-width: 0;
+  background:
+    linear-gradient(transparent, var(--surface)) top / 100% 38rem no-repeat,
+    radial-gradient(#9288c523 1px, transparent 1px) top / 6px 6px repeat,
+    radial-gradient(ellipse at 82% 0, color-mix(in srgb, var(--violet) 32%, transparent), transparent 70%) top / 100% 38rem no-repeat;
+}
+[data-charts] .case-intro,
+[data-charts] .case-metrics,
+[data-charts] .case-section {
+  width: min(94%, 66rem);
+  margin-inline: auto;
+}
+[data-charts] .case-intro { padding-block: 1rem 1.5rem; }
+[data-charts] .case-intro :is(h1,h2) {
+  font: italic 400 clamp(2.4rem, 6vw, 5.25rem)/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.055em;
+  text-transform: none;
+  max-width: none;
+  text-wrap: balance;
+}
+[data-charts] .case-summary { font-size: clamp(1.12rem, 2vw, 1.45rem); }
+[data-charts] .case-metrics {
+  border-block: 1px solid var(--line);
+  padding-block: 1.4rem;
+  gap: 1.5rem 3rem;
+}
+[data-charts] .case-metrics > div {
+  flex-direction: column;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  gap: .4rem;
+}
+[data-charts] .case-metrics dt { font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; }
+[data-charts] .case-metrics dd { font: 400 1.07rem/1.45 var(--font-body); letter-spacing: 0; }
+[data-charts] .case-section { display: block; }
+[data-charts] .case-section :is(h2,h3) { text-transform: none; max-width: 28ch; text-wrap: balance; }
+[data-charts] .case-section > p { margin-top: 1.25rem; font-size: 1.125rem; }
+@media (max-width: 720px) {
+  [data-charts] .case-metrics { grid-template-columns: 1fr; gap: 1rem; }
+}
