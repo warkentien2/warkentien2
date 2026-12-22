@@ -74,7 +74,7 @@ test('shared tooltip tracks the scrolled plot and keyboard @revenue', async ({ p
   const rails = [left, right];
   const start = await Promise.all(rails.map(center));
   await proof('Annual revenue and monthly figures');
-  for (const [id, color] of [['Online', 'rgb(8, 18, 51)'], ['Retail', 'rgb(53, 127, 230)'], ['Partners', 'rgb(111, 59, 191)']]) {
+  for (const [id, color] of [['Online', 'rgb(118, 82, 204)'], ['Retail', 'rgb(115, 109, 234)'], ['Partners', 'rgb(113, 158, 255)']]) {
     await expect(plot.locator(`[data-mark=bar][data-key=Jan][data-series="${id}"]`)).toHaveCSS('fill', color);
     await expect(demo.locator('li').filter({ hasText: id }).locator('i')).toHaveCSS('background-color', color);
   }
@@ -144,3 +144,23 @@ for (const locale of ['en', 'pt-BR']) {
     await expect(dialog.getByRole('tooltip').locator('strong')).toHaveText(locale === 'en' ? 'Dec' : /dez/i);
   });
 }
+
+test('expanded card uses the same column centers as its numbers', async ({ page }) => {
+  await page.goto('/en/work/data-visualization/');
+  const lab = page.locator('[data-alignment]');
+  await lab.getByLabel('Card').selectOption('1');
+  const drift = () => lab.evaluate(el => {
+    const center = (element: Element) => {
+      const box = element.getBoundingClientRect();
+      return box.left + box.width / 2;
+    };
+    const cells = el.querySelectorAll('span');
+    return Math.max(...Array.from(el.querySelectorAll('i'), (bar, i) => Math.abs(center(bar) - center(cells[i]))));
+  });
+  await expect.poll(drift).toBeGreaterThan(2);
+  await lab.getByLabel('Layout').selectOption('1');
+  await expect.poll(drift).toBeLessThan(1);
+  await lab.locator('select').nth(1).selectOption('13');
+  await expect(lab.locator('i')).toHaveCount(13);
+  await expect.poll(drift).toBeLessThan(1);
+});

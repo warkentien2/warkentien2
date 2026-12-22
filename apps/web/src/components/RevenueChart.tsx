@@ -4,8 +4,8 @@ import "@warkentien2/scroll-chart/style.css";
 import { chartCopy, type RevenueProps } from "../content/chart-demo";
 import styles from "./ChartDemo.module.css";
 
-const up = "#08734e";
-const down = "#bd2540";
+const bands = ["#7652cc", "#736dea", "#719eff"];
+const trend = "#c2d2ff";
 const dollars: [number, number] = [0, 100000];
 
 function MonthNavigation({ chart, locale }: {
@@ -68,7 +68,7 @@ export function RevenueView({ locale, model }: RevenueProps) {
   })), [months, t]);
   const line = useMemo(() => months.map(({ key, rate }) => ({ key, value: rate })), [months]);
   const chart = Charts.useChart({
-    data, seriesKeys: t.series, type: "stacked-bar-chart", variant: "inner-scroll", ui, scalarDomain: dollars,
+    data, seriesKeys: t.series, customColors: bands, type: "stacked-bar-chart", variant: "inner-scroll", ui, scalarDomain: dollars,
   });
   const right = chart.scalarScale.copy().domain([-0.1, 0.2]);
   const chip = (key: string) => <i className={styles.chip} aria-hidden="true" style={{ background: chart.colorMap[key] }} />;
@@ -87,18 +87,18 @@ export function RevenueView({ locale, model }: RevenueProps) {
         <Charts.InnerScroll>
           <Charts.ContentWrapper label={t.chartLabel} keyboardInstructions={t.keyboard}
             selectedLabel={t.selected} missingLabel={t.missing}>
-            <Charts.HighlightBar color="#edf3ff" />
+            <Charts.HighlightBar color="#303350" />
             <Charts.YAxisLines numberOfTicks={5} />
             <Charts.Content>
               <Charts.StackedBarChart showTotal format={money} fontSize={12} fontWeight={650} radius={5} />
               <Charts.LineChart data={line} nestedKey={t.growth} axis="right" yScale={right}
-                color={up} negativeColor={down} format={percent} pointRadius={4.5} />
+                color={trend} format={percent} pointRadius={4.5} />
             </Charts.Content>
           </Charts.ContentWrapper>
           <Charts.XAxis hideLine={false} />
         </Charts.InnerScroll>
         <Charts.YAxis side="right" yScale={right} hideLine={false} format={percent}
-          tickColor={n => n > 0 ? up : n < 0 ? down : "currentColor"} />
+          tickColor={() => trend} />
       </Charts.Wrapper>
     </div>
   );

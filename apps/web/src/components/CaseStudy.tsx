@@ -1,3 +1,4 @@
+import { AlignmentDemo } from "./AlignmentDemo";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { Locale } from "../content/site";
@@ -35,10 +36,12 @@ export function CaseStudy({
 }) {
   const content = cases[locale][slug];
   const Heading = expanded ? "h2" : "h1";
+  const charts = slug === "data-visualization";
+  const Chapter = expanded || !charts ? "h3" : "h2";
   return (
-    <article className="case-study">
+    <article className="case-study" data-charts={charts || undefined}>
       <div className="case-intro">
-        <p className="technical">{content.organization}</p>
+        <p className="technical">{content.organization}{charts && " · Senior UI Engineer · React / D3 / SVG"}</p>
         <Heading>{content.title}</Heading>
         <p className="case-summary">{content.summary}</p>
       </div>
@@ -50,7 +53,7 @@ export function CaseStudy({
           </div>
         ))}
       </dl>
-      {content.image ? (
+      {charts ? <ChartDemo locale={locale} /> : content.image ? (
         <Artwork name={content.image} locale={locale} priority />
       ) : (
         <RaceArtwork locale={locale} />
@@ -59,15 +62,16 @@ export function CaseStudy({
         <section className="case-section" key={section.title}>
           <div>
             <span className="technical">0{index + 1} /</span>
-            <h3>{section.title}</h3>
+            <Chapter>{section.title}</Chapter>
           </div>
           <p>{section.text}</p>
+          {charts && index === 0 && <AlignmentDemo locale={locale} />}
         </section>
       ))}
       {slug === "data-visualization" && (
         <>
+          <Artwork name="visualization" locale={locale} />
           <ChartScreenshots locale={locale} />
-          <ChartDemo locale={locale} />
         </>
       )}
       {slug === "design-systems" && <Workbench locale={locale} sectionId="case-workbench" />}
