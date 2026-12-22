@@ -57,6 +57,7 @@ test('shared tooltip tracks the scrolled plot and keyboard @revenue', async ({ p
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/en/work/data-visualization/');
   await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   const demo = page.locator('[data-chart-demo]');
   const chart = demo.locator('.charts-scroll');
   const plot = demo.locator('.charts-plot');
@@ -150,6 +151,7 @@ for (const locale of ['en','pt-BR']) {
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.goto(`/${locale}/work/data-visualization/`);
     await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     for (const root of ['#weekly','[data-chart-demo]']) {
       const plot=page.locator(root+' .charts-plot');
       await plot.scrollIntoViewIfNeeded();

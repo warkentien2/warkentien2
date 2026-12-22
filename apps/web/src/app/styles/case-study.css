@@ -297,7 +297,8 @@ body:has(article.case-study) .palette-select { display: none; }
 .chart-key { margin: .75rem 0 1rem; color: #cbd4f6; font: .85rem/1.5 var(--font-mono); }
 .chart-key i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; }
 .chart-stage { min-width: min(100%, 180px); margin-inline: auto; }
-.chart-stage .charts-frame { font-family: var(--font-body); }
+/* Keep absolutely positioned table labels inside the scrollable grid. */
+.chart-stage .charts-frame { position: relative; font-family: var(--font-body); }
 .chart-stage .charts-frame:focus-within { outline: 2px solid #b5caff; outline-offset: -2px; }
 .chart-stage .charts-plot:focus-visible { outline: none; box-shadow: none; }
 .chart-stage .charts-frame::before, .chart-stage .charts-frame::after { grid-row: 2 / 4; bottom: auto; }
