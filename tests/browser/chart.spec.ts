@@ -272,10 +272,15 @@ test('JSX layers follow the plot and grouped scale tracks the visible markets', 
   await mix.locator('[data-layer=vertical]').click();
   await expect(mix.locator('.charts-grid line[x1]')).toHaveCount(13);
   await mix.locator('[data-layer=tooltip]').click();
+  // On mobile, focusing the plot from the controls can scroll the page.
+  // Page scrolling dismisses the highlight, so bring the chart into view first.
+  const stage = mix.locator('.chart-stage');
+  await stage.scrollIntoViewIfNeeded();
   await mix.locator('.charts-plot').press('Home');
   await expect(page.getByRole('tooltip')).toHaveCount(0);
   await expect(mix.locator('.charts-highlight')).toBeVisible();
   await mix.locator('[data-layer=highlight]').click();
+  await stage.scrollIntoViewIfNeeded();
   await mix.locator('.charts-plot').press('End');
   await expect(mix.locator('.charts-highlight')).toHaveCount(0);
 });
