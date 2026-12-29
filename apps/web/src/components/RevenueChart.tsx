@@ -6,7 +6,7 @@ import styles from "./ChartDemo.module.css";
 
 const bands = ["#7652cc", "#736dea", "#719eff"];
 const trend = "#c2d2ff";
-const dollars: [number, number] = [0, 100000];
+const dollars: [number, number] = [0, 120000];
 
 function MonthNavigation({ chart, locale }: {
   chart: ReturnType<typeof Charts.useChart>;
@@ -55,11 +55,11 @@ export function RevenueView({ locale, model }: RevenueProps) {
   const available = Math.max(0, width - left - rightWidth);
   const visible = Math.max(1, Math.floor(available / (compact ? 72 : 100)));
   const ui = useMemo<Charts.UIConfigType>(() => ({
-    leftSection: { width: left, numberOfTicks: 5 },
-    rightSection: { width: rightWidth, numberOfTicks: 5 },
+    leftSection: { width: left, numberOfTicks: 6 },
+    rightSection: { width: rightWidth, numberOfTicks: 6 },
     content: { width: months.length * (available / visible) },
     mainSection: { height: compact ? 218 : 262, columnWidth: 38, maxColumnWidth: 52, columnPadding: 12 },
-    margin: { top: 14, bottom: 9 },
+    margin: { top: 14, bottom: 0 },
     bottomSection: { height: 34 },
   }), [compact, left, rightWidth, months.length, available, visible]);
   const data = useMemo(() => months.map(month => ({
@@ -83,12 +83,12 @@ export function RevenueView({ locale, model }: RevenueProps) {
         <MonthNavigation chart={chart} locale={locale} />
       </div>
       <Charts.Wrapper chart={chart} fixedChildren={<Charts.SharedTooltip className="case-chart-tip" uiVariant="dark" />}>
-        <Charts.YAxis hideLine={false} format={money} />
+        <Charts.YAxis hideLine={false} tickInterval={20000} format={money} />
         <Charts.InnerScroll>
           <Charts.ContentWrapper label={t.chartLabel} keyboardInstructions={t.keyboard}
             selectedLabel={t.selected} missingLabel={t.missing}>
             <Charts.HighlightBar color="#303350" />
-            <Charts.YAxisLines numberOfTicks={5} />
+            <Charts.YAxisLines tickInterval={20000} />
             <Charts.Content>
               <Charts.StackedBarChart showTotal format={money} fontSize={12} fontWeight={650} radius={5} />
               <Charts.LineChart data={line} nestedKey={t.growth} axis="right" yScale={right}
@@ -97,7 +97,7 @@ export function RevenueView({ locale, model }: RevenueProps) {
           </Charts.ContentWrapper>
           <Charts.XAxis hideLine={false} />
         </Charts.InnerScroll>
-        <Charts.YAxis side="right" yScale={right} hideLine={false} format={percent}
+        <Charts.YAxis side="right" yScale={right} hideLine={false} tickInterval={0.05} format={percent}
           tickColor={() => trend} />
       </Charts.Wrapper>
     </div>

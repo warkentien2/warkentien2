@@ -24,7 +24,8 @@ for (const locale of ["en", "pt-BR"]) {
     await page.goto(`/${locale}/work/data-visualization/`);
     const story = page.locator(".chart-story");
     await expect(story.locator(":scope > section.case-section")).toHaveCount(14);
-    await expect(story.locator(".chart-lab .charts-plot")).toHaveCount(6);
+    await expect(story.locator(".chart-lab .charts-plot")).toHaveCount(7);
+    await expect(story.locator("#layout .fit-svg")).toHaveCount(2);
     await expect(page.locator("article.case-study img")).toHaveCount(0);
     await expect(story.locator("[data-chart-demo]")).toBeVisible();
   });
@@ -233,4 +234,3 @@ test("student feedback rotates automatically and stops on keyboard focus", async
   await page.clock.fastForward(20000);
   await expect(status).toHaveText(/^2 \//);
 });
-

@@ -93,7 +93,7 @@ export const chapters: Chapter[] = [
       {
         kind: "p",
         text: [
-          "I separated the space a week owns from the ink it needs. Try increasing the week count. Once the bar reaches its minimum, the chart keeps the remaining space readable by scrolling.",
+          "Try the same sizing rule on two weeks and on thirteen. If every bar fills 64% of its slot, two bars dominate the card and thirteen shrink to slivers. I gave each bar a minimum and a maximum width. Extra space goes into the gaps. When the weeks stop fitting, the plot scrolls between the axes.",
           "Separei o espaço reservado à semana da largura da barra. Aumente o número de semanas. Quando a barra chega à largura mínima e o espaço acaba, o gráfico permite a rolagem.",
         ],
       },
@@ -101,8 +101,8 @@ export const chapters: Chapter[] = [
         kind: "figure",
         demo: "layout",
         text: [
-          "Live measurements from the chart model. Try 13 weeks at half width. On narrow screens the demo keeps enough room to show both axes and a week.",
-          "Medidas do próprio gráfico. Experimente 13 semanas com metade da largura. Em telas estreitas, o exemplo preserva espaço para os eixos e uma semana.",
+          "The single SVGs illustrate a proportional sizing rule. I built these examples for comparison. My layout uses the chart library with the same data, scales and available width. The line tracks year-over-year growth.",
+          "Para comparar, desenhei um SVG por exemplo, com barras que ocupam 64% de cada faixa. Meu layout usa a biblioteca com os mesmos dados, escalas e largura. A linha mostra a variação anual.",
         ],
       },
       {
@@ -140,8 +140,8 @@ export const chapters: Chapter[] = [
       {
         kind: "p",
         text: [
-          "The hook measures the container. The layout function assigns a band to each week. React renders the axes and marks. I copy the revenue scale for growth, preserving its pixel range while replacing the domain. The line and the right axis both receive that copy.",
-          "O hook mede o contêiner. A função de layout reserva uma faixa para cada semana. O React renderiza eixos e marcas. Copio a escala de receita, preservo a faixa de pixels e troco o domínio. A linha e o eixo direito recebem a mesma cópia.",
+          "The hook measures the container. The layout function assigns a band to each week. React renders the axes and marks. I copy the revenue scale for growth, preserving its pixel range while replacing the domain. The line and the right axis both receive that copy. I divide both scales into four equal intervals. Every $3M on the left lines up with five percentage points on the right, regardless of how many weeks are visible.",
+          "O hook mede o contêiner. A função de layout reserva uma faixa para cada semana. O React renderiza eixos e marcas. Copio a escala de receita, preservo a faixa de pixels e troco o domínio. A linha e o eixo direito recebem a mesma cópia. Divido cada escala em quatro intervalos. A cada US$ 3 milhões à esquerda correspondem cinco pontos percentuais à direita, independentemente do número de semanas visíveis.",
         ],
       },
       {
@@ -189,23 +189,23 @@ export const chapters: Chapter[] = [
     id: "api",
     tag: ["Composition", "Composição"],
     title: [
-      "Change the marks. Keep the week.",
-      "Mude as barras. Preserve a semana.",
+      "Build a chart, one layer at a time.",
+      "Monte um gráfico por camadas.",
     ],
     blocks: [
       {
         kind: "p",
         text: [
-          "Turn on grouped bars, then hide Japan. Brazil keeps its blue. The total under Week 7 drops from $8.9M to $4.1M. The point stays at 14.2% because this particular comparison tracks growth across all markets.",
-          "Agrupe as barras e oculte o Japão. O Brasil mantém o azul. O total da semana 7 cai de US$ 8,9 milhões para US$ 4,1 milhões. O ponto permanece em 14,2% porque a comparação anual considera todos os mercados.",
+          "Switch from stacked to grouped bars. The tallest bar now represents one market, so I scale the left axis to the largest visible market value across all 13 weeks. Hide Japan and watch the scale adjust again. Brazil keeps its color. The total under Week 7 drops from $8.9M to $4.1M. The point stays at 14.2% because this particular comparison tracks growth across all markets.",
+          "Agrupe as barras. Cada barra agora representa um mercado. Ajusto a escala da esquerda ao maior valor entre os mercados exibidos nas 13 semanas. Oculte o Japão e observe a escala mudar novamente. O Brasil mantém a mesma cor. O total da semana 7 cai de US$ 8,9 milhões para US$ 4,1 milhões. O ponto permanece em 14,2% porque a comparação anual considera todos os mercados.",
         ],
       },
       {
         kind: "figure",
         demo: "mix",
         text: [
-          "The controls change the layout type, visible series and actual rendered components. The excerpt below the plot shows the selected layers and their Week 7 input.",
-          "Os controles alteram o layout, as séries visíveis e os componentes renderizados. O trecho de código mostra as camadas selecionadas e os dados da semana 7.",
+          "Select a JSX line to add or remove that layer. The nesting follows the component tree. I shortened the prop names for readability. The chart renders the actual components. Hiding an axis returns its space to the plot.",
+          "Selecione uma linha de JSX para ativar ou remover uma camada. A estrutura segue a árvore de componentes com propriedades abreviadas. O gráfico usa os componentes reais. Ao remover um eixo, o gráfico aproveita o espaço livre.",
         ],
       },
       {
@@ -214,14 +214,6 @@ export const chapters: Chapter[] = [
           "In a grouped chart each series needs a slot inside the week. With stacks, series share the same horizontal position and accumulate vertically. Changing only the drawing component would leave the wrong spacing. I pass the matching chart type to the layout hook as well.",
           "Cada série agrupada precisa de espaço próprio dentro da semana. Em uma pilha, as séries compartilham a posição horizontal e se acumulam na vertical. Trocar só o componente de desenho deixaria o espaçamento errado. Também passo o tipo correspondente ao hook de layout.",
         ],
-      },
-      {
-        kind: "code",
-        text: [
-          "See the live example’s layout call",
-          "Ver a configuração deste exemplo",
-        ],
-        code: 'const type = group ? "grouped-bar-chart" : "stacked-bar-chart";\nconst chart = Charts.useChart({\n  type, data, seriesKeys, colorMap, ui,\n  variant: "outer-scroll",\n  scalarDomain: [0, 12]\n});\nconst right = chart.scalarScale.copy().domain([0, 20]);',
       },
     ],
   },

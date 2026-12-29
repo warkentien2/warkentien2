@@ -322,3 +322,490 @@ body:has(article.case-study) .palette-select { display: none; }
   .chart-story .case-section { width: 100%; }
 }
 
+/* Compact chart examples */
+.chart-lab,
+.chart-cardbox {
+  --charts-axis: #a3a9ca;
+  --charts-grid: #474c69;
+  --charts-label: #c6cde6;
+  --charts-surface: #191b2c;
+  --charts-scrollbar: #7d88b2;
+  --charts-highlight: #363c5b;
+  --lab-rule: #3d4159;
+  --lab-ink: #e7ebff;
+  --lab-detail: #bbc5e1;
+  --lab-plot: #191b2c;
+  min-width: 0;
+  color: var(--lab-ink);
+  color-scheme: dark;
+}
+.chart-lab {
+  background: linear-gradient(122deg, #222438, #1d1f30 68%);
+  padding: clamp(13px, 2.8vw, 32px);
+  border: 1px solid var(--lab-rule);
+  container-type: inline-size;
+}
+.chart-lab .charts-frame,
+.chart-cardbox .charts-frame {
+  position: relative;
+}
+.chart-lab figcaption {
+  font: 400 0.92rem/1.62 var(--font-body);
+  color: var(--lab-detail);
+  padding-top: 1.15rem;
+  margin-top: 1.45rem;
+  border-top: 1px solid var(--lab-rule);
+  max-width: none;
+  text-wrap: pretty;
+}
+.chart-lab :is(button, select),
+.chart-cardbox .expand-card {
+  appearance: auto;
+  cursor: pointer;
+  margin: 0;
+  border: 1px solid #555b79;
+  border-radius: 6px;
+  background: #292d45;
+  color: #eaf0ff;
+  font: 500 0.85rem/1.25 var(--font-body);
+  min-height: 38px;
+  padding: 7px 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.chart-lab :is(button, select):hover,
+.chart-cardbox .expand-card:hover {
+  background: #333853;
+  border-color: #8f99c3;
+}
+.chart-lab :is(button, input, select):focus-visible,
+.chart-cardbox .expand-card:focus-visible {
+  outline: 2px solid #d6e0ff;
+  outline-offset: 3px;
+}
+.chart-lab :is(input, select) {
+  cursor: pointer;
+  accent-color: #a9baff;
+}
+.chart-lab input[type="checkbox"] {
+  margin: 0 8px 0 0;
+  width: 17px;
+  height: 17px;
+}
+.chart-lab label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 0.94rem;
+  min-height: 40px;
+  flex-wrap: wrap;
+}
+.chart-lab select {
+  margin-left: 8px;
+}
+.chart-lab .chart-sliders {
+  display: flex;
+  align-items: center;
+  gap: 0 28px;
+  flex-wrap: wrap;
+}
+.chart-sliders label {
+  flex: 1 1 200px;
+  justify-content: space-between;
+  gap: 4px 12px;
+  color: var(--lab-detail);
+}
+.chart-sliders b,
+.chart-lab .measure {
+  font: 500 0.86rem/1.5 var(--font-mono);
+  color: var(--lab-ink);
+}
+.chart-sliders input[type="range"] {
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: 30px;
+  flex-basis: 100%;
+  min-width: 0;
+}
+.lab-head,
+.lab-actions,
+.jsx-bar,
+.jsx-foot,
+.readout,
+.compare-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.lab-head {
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--lab-rule);
+}
+.lab-head strong,
+.compare-label,
+.assumption,
+.jsx-foot span {
+  font: 500 0.78rem/1.5 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #d2d9f6;
+}
+.lab-actions {
+  gap: 9px;
+}
+.weekly-demo,
+.weekly-row,
+.chart-viewport,
+.comparison,
+.chart-cardbox {
+  min-width: 0;
+  max-width: 100%;
+}
+.weekly-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 20px clamp(20px, 4cqw, 48px);
+}
+.weekly-row > .chart-note,
+.weekly-row > .jsx-editor {
+  flex: 1 1 min(100%, 338px);
+  min-width: 0;
+  max-width: 455px;
+}
+.chart-story .chart-note h3 {
+  font: 630 clamp(1.3rem, 3.3cqw, 2.1rem)/1.15 var(--font-body);
+  letter-spacing: -0.04em;
+  margin: 0 0 0.75rem;
+  text-wrap: balance;
+}
+.chart-note p {
+  margin: 0 0 14px;
+  font: 400 1rem/1.55 var(--font-body);
+  color: #c8cee6;
+  text-wrap: pretty;
+}
+.chart-note .chart-sliders {
+  display: block;
+}
+.chart-note .chart-sliders label + label {
+  margin-top: 12px;
+}
+.chart-viewport {
+  flex: none;
+  margin-inline: auto;
+}
+.weekly-row .chart-viewport,
+.comparison-cell {
+  box-shadow: 0 8px 24px #08091529;
+  outline: 1px solid var(--lab-rule);
+  background: var(--lab-plot);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.weekly-demo[data-expanded="true"] .weekly-row > .chart-note,
+.weekly-demo[data-expanded="true"] .weekly-row > .jsx-editor {
+  max-width: none;
+}
+.weekly-demo[data-expanded="true"] .chart-sliders {
+  display: flex;
+}
+.weekly-demo[data-expanded="true"] .chart-sliders label {
+  margin-top: 0;
+}
+.weekly-demo[data-expanded="true"] .chart-note p {
+  max-width: 70ch;
+}
+.chart-lab .chart-key {
+  padding: 12px 12px 7px;
+  margin: 0;
+  gap: 4px 12px;
+  justify-content: center;
+  font: 500 0.75rem/1.4 var(--font-body);
+  min-height: 38px;
+}
+.chart-lab .chart-key i {
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-radius: 2px;
+}
+.chart-stage td {
+  font-variant-numeric: tabular-nums;
+}
+.readout,
+.slot-formula,
+.week-note,
+.comparison-note {
+  font: 400 0.78rem/1.6 var(--font-mono);
+  color: var(--lab-detail);
+}
+.readout {
+  padding: 11px 12px;
+  border-top: 1px solid var(--lab-rule);
+  gap: 4px 7px;
+  justify-content: flex-start;
+}
+.readout span:last-child {
+  margin-left: auto;
+}
+.readout b,
+.comparison-note b,
+.week-note {
+  color: #e3eaff;
+}
+.week-note,
+.slot-formula {
+  padding: 0 12px 12px;
+  text-align: left;
+}
+.chart-lab .week-note {
+  font-size: 0.82rem;
+  text-align: center;
+}
+.chart-lab .assumption {
+  display: block;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.84rem;
+  color: #bfc8e1;
+  margin-top: 24px;
+}
+.chart-lab .comparison-note {
+  font-size: 0.88rem;
+  margin-block: 12px;
+}
+.comparison-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px clamp(12px, 3cqw, 34px);
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 17px;
+}
+.comparison + .comparison {
+  border-top: 1px solid var(--lab-rule);
+  margin-top: 21px;
+  padding-top: 22px;
+}
+.comparison-cell {
+  max-width: 100%;
+  min-width: 0;
+  flex: none;
+}
+.compare-label {
+  padding: 12px;
+  border-bottom: 1px solid var(--lab-rule);
+  color: #ccd3f6;
+}
+.compare-label b {
+  color: #fff;
+}
+.comparison-cell svg.fit-svg {
+  display: block;
+  font: 12px var(--font-body);
+  fill: var(--charts-label);
+}
+.comparison-cell .charts-frame {
+  scrollbar-width: thin;
+}
+.jsx-bar,
+.jsx-foot {
+  gap: 6px 10px;
+}
+.jsx-code {
+  margin: 0.6rem 0;
+  padding: 7px;
+  border: 1px solid var(--lab-rule);
+  background: #151726;
+  border-radius: 8px;
+}
+.chart-lab .jsx-foot span {
+  font-size: 0.7rem;
+}
+.chart-lab .jsx-foot label {
+  font-size: 0.86rem;
+}
+.chart-story .chart-lab details {
+  margin-top: 18px;
+  padding: 0;
+  background: none;
+}
+.chart-cardbox {
+  margin-top: 1.25rem;
+}
+.chart-story .chart-cardbox .chart-viewport {
+  margin-inline: auto;
+}
+@container (max-width:709px) {
+  .weekly-row > .chart-note,
+  .weekly-row > .jsx-editor {
+    max-width: none;
+  }
+}
+@container (max-width:350px) {
+  .lab-head {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .chart-lab .jsx-layer code {
+    font-size: 0.75rem;
+  }
+  .chart-lab .jsx-bar select {
+    padding: 5px;
+  }
+  .chart-lab .jsx-bar label {
+    font-size: 0.8rem;
+  }
+  .readout,
+  .slot-formula {
+    font-size: 0.72rem;
+  }
+}
+@media (max-width: 440px) {
+  .weekly-demo[data-expanded="true"],
+  .chart-cardbox[data-expanded="true"] {
+    width: calc(100% + 20px);
+    max-width: none;
+    margin-inline: -10px;
+  }
+}
+/* Let the bottom tick extend into the axis gutter without separating the x and y strokes. */
+.chart-lab .charts-y,
+.chart-cardbox .charts-y {
+  overflow: visible;
+  z-index: 4;
+}
+.chart-lab .charts-plot [data-series] path[stroke="white"],
+.chart-cardbox .charts-plot [data-series] path[stroke="white"] {
+  stroke: var(--charts-surface);
+  stroke-opacity: 0.6;
+}
+.chart-lab .charts-plot [data-mark="point"],
+.chart-cardbox .charts-plot [data-mark="point"] {
+  stroke: #e9efff;
+  stroke-width: 1.25px;
+}
+.chart-stage .charts-frame:has(.charts-plot):not(:has(.charts-x)) {
+  padding-bottom: 10px;
+}
+.chart-lab .charts-frame .charts-x {
+  background: transparent;
+}
+@media (max-width: 440px) {
+  .comparison[data-expanded="true"] {
+    width: calc(100% + 20px);
+    max-width: none;
+    margin-inline: -10px;
+  }
+  .comparison[data-expanded="true"] .lab-head {
+    padding-inline: 8px;
+  }
+}
+@container (max-width:709px) {
+  #weekly .chart-viewport {
+    order: -1;
+  }
+  .weekly-row > .chart-note {
+    flex-basis: 100%;
+  }
+}
+.chart-lab .jsx-instruction {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin: 12px 0;
+  color: #c5cbe1;
+}
+
+/* Keep the whole canvas dark even when the inherited site theme is light. */
+html:has(article[data-charts]),
+body:has(article[data-charts]),
+.portfolio-app:has(article[data-charts]) {
+  color-scheme: dark;
+  background-color: #15151d;
+}
+article[data-charts] {
+  --ink: #f0f2ff;
+  color: var(--ink);
+}
+.chart-story .comparison h3 {
+  margin: 0;
+  font: 600 clamp(1.1rem, 2.5cqw, 1.45rem)/1.25 var(--font-body);
+  letter-spacing: -0.025em;
+}
+.comparison .chart-sliders {
+  justify-content: space-between;
+}
+.comparison .chart-sliders label,
+.comparison .comparison-note {
+  flex: 1 1 270px;
+  max-width: 440px;
+}
+.chart-lab .comparison-note {
+  margin: 0;
+  font: 400 0.92rem/1.5 var(--font-body);
+}
+.comparison .lab-head {
+  margin-bottom: 14px;
+}
+.jsx-children {
+  margin-left: 0.35rem;
+  padding-left: clamp(6px, 1.4cqw, 16px);
+  border-left: 1px solid #393e55;
+}
+.chart-lab .jsx-code code {
+  display: block;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: 400 clamp(0.76rem, 1.6cqw, 0.9rem)/1.5 var(--font-mono);
+  color: #c2cff4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-transform: none;
+  letter-spacing: -0.025em;
+}
+.chart-lab button.jsx-layer {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 3px 0;
+  min-height: 31px;
+  border-radius: 3px;
+}
+.chart-lab button.jsx-layer:hover {
+  background: #313650;
+}
+.chart-lab .jsx-layer code span {
+  color: #adcaff;
+}
+.chart-lab .jsx-layer code .jsx-prop {
+  color: #e2c1fa;
+}
+.chart-lab button.jsx-layer[aria-pressed="false"] {
+  opacity: 0.7;
+  text-decoration: line-through;
+  text-decoration-color: #c0bcdc;
+}
+.chart-lab button.jsx-layer[aria-pressed="false"]:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+.chart-lab .jsx-code .jsx-wrap {
+  color: #dfe4ef;
+}
+@container (max-width:380px) {
+  .chart-lab .jsx-code code {
+    font-size: 0.72rem;
+  }
+  .chart-lab button.jsx-layer {
+    min-height: 34px;
+  }
+}
