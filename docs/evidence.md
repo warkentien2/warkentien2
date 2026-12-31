@@ -44,8 +44,6 @@ Outputs go to `artifacts/evidence/<name>/ux/`. The top-level HTML report links e
 
 Pull requests run the credential-free dependency contract. The maintainer reviews the PR revision and runs the full authenticated `npm run check` locally before merge. Validate repeats it on trusted master. A failed run uploads its Playwright report and traces for one day. To record the navigation, spider, résumé and privacy stories together, manually dispatch Validate. That run also uploads the evidence directories for one day. Attach selected evidence to the PR for longer-term review.
 
-The shared utility is maintained separately from this repository. Add its directory to `PATH` (for example, `export PATH="$HOME/Documents/projects/pr-evidence:$PATH"`) or invoke its `pr-evidence` executable by path; see its `README.md` for prerequisites and setup. If the utility is not present in your environment, use the fallback below.
-
-Use `pr-evidence policy` for the shared requirements and optimize selected PNGs and recordings with `pr-evidence optimize <file> --out-dir <dir>`. Attach them directly to GitHub; keep PR-only media out of commits. If the utility or CLI upload is unavailable, drag and drop the files into the GitHub PR editor. If no upload surface is available, report prepared paths and mark attachment pending. Link the CI run and artifact as useful supplements, not as the only visual evidence.
+Follow the [pinned write-pr skill](../.agents/skills/write-pr/SKILL.md) for optimization, upload and saved PR verification.
 
 `artifacts/`, browser reports, and test outputs are ignored and must never enter `public/` or `dist/`. Avoid capturing credentials or private data. All example stories here use the existing static portfolio content. Reports are not proof of screen-reader accessibility or performance; use the existing axe checks and task-specific measurements as appropriate.

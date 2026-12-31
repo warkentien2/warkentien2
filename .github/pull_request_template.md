@@ -11,7 +11,7 @@
 Attach labeled BEFORE and AFTER images from the actual base and proposed revisions, matching route, fixture, state, theme, viewport and crop.
 ## UX evidence
 Attach a short recording of the changed user story. Playwright reports and traces are useful supplements.
-See `pr-evidence policy`; if unavailable, drag and drop media into the GitHub PR editor. CI artifacts supplement direct attachments.
+Follow .agents/skills/write-pr/SKILL.md for the matched table and saved PR verification.
 ## Performance
 Measurements for performance-sensitive work; otherwise say no performance-sensitive area changed.
 ## Accessibility
