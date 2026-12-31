@@ -38,4 +38,4 @@ Repository skills:
 
 ## Shared PR evidence
 
-For PR evidence, run `pr-evidence policy` and use `pr-evidence optimize <file> --out-dir <dir>`; see the shared utility README for setup. Keep PR-only media out of Git. If the utility or CLI upload is unavailable, use GitHub’s drag-and-drop PR attachment editor; if no upload surface is available, report prepared paths and mark attachment pending.
+Use the pinned [write-pr skill](.agents/skills/write-pr/SKILL.md) for drafting, attaching evidence and checking the saved PR.
