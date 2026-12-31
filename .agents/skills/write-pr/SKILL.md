@@ -9,8 +9,8 @@ Review the actual base and head revisions, diff, existing description, review di
 
 For visible changes capture the actual base and head with the project's existing tests. Match route, state, fixture, browser, viewport, theme and crop. Label the closest prior state if the UI is new. Embed each matched pair directly in the saved description:
 
-| Before | After |
-| --- | --- |
+| Before                     | After                        |
+| -------------------------- | ---------------------------- |
 | ![Prior state](before.png) | ![Proposed state](after.png) |
 
 For interaction or software-flow changes record the trigger, real interaction and observable outcome. Put the video alone in a paragraph. For performance claims measure both revisions with matched environment, inputs and warmup. Give run count, aggregation, units, base, head and delta in a table and chart from the same samples. Disclose unavailable baselines. Mixed changes need every applicable evidence type. Maintenance-only changes can report checks alone.
